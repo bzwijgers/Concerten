@@ -835,12 +835,17 @@ function bandNews() {
 }
 function bandNewsSeen(list) { list.forEach(function (x) { BNSEEN[x.c.id] = TODAY; });
   Object.keys(BNSEEN).forEach(function (id) { if (!findC(id)) delete BNSEEN[id]; }); save("ca-bandnews", BNSEEN); }
+/* tekst op één regel houden: kleiner maken tot hij past (ook als de tekst op de telefoon groter is ingesteld) */
+function fitText(el) {
+  if (!el) return; el.style.fontSize = ""; var fs = parseFloat(getComputedStyle(el).fontSize) || 16, n = 0;
+  while (el.scrollWidth > el.clientWidth + 1 && fs > 11 && n++ < 20) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+}
 function openBandNews() {
   var bn = bandNews();
   $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2 class="bnh">🔔 Nieuw van jouw artiesten</h2><p class="bnp">Afgelopen twee weken aangekondigd, van artiesten die je zag of met een ster of kaartje.</p>' +
     bn.map(function (x) { return (x.c.seen ? "" : '<div class="bnwhy">' + esc(x.who) + " · " + esc(x.why) + "</div>") + row(x.c).replace('<span class="bd nw">nieuw</span>', ""); }).join("") +   /* hier is alles nieuw: geen labeltje 'nieuw' */
     '<button class="others" data-bnall style="margin-top:14px">Alles gezien</button></div>';
-  showSheet(); $("panel").scrollTop = 0;
+  showSheet(); $("panel").scrollTop = 0; fitText($("panel").querySelector(".bnh"));
 }
 function ticketList() {
   var out = [];
@@ -2331,6 +2336,7 @@ function render() {
   document.documentElement.style.setProperty("--hh", $("hdr").offsetHeight + "px");
   if (st.tab === "a" && st.aopen) loadAFiles(st.aopen);
   mineThumbs();
+  fitText(document.querySelector(".since .bn b"));
 }
 function gcal(c) {   /* opent Google Agenda met het concert al ingevuld */
   var v = venue(c), t = ((c.t || "").match(/\d\d:\d\d/) || ["20:00"])[0], s = c.d.replace(/-/g, "") + "T" + t.replace(":", "") + "00";

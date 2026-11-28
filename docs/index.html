@@ -103,6 +103,7 @@ header.sc{border-bottom-color:var(--line)}
 .ev .tm.none{font:500 11px var(--f-b);color:var(--faint)}
 .bd{display:inline-block;font:700 10px var(--f-b);text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:6px;margin-right:5px;vertical-align:1px}
 .bd.tk{background:var(--green);color:#06210f}.bd.so{background:rgba(255,107,107,.18);color:var(--red)}
+.bd.sn{text-transform:none;letter-spacing:0;font-size:11px}
 .seenbox{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(142,155,196,.12);color:#c9d1ee;font-size:13px;line-height:1.5}.seenbox b{display:block;color:#dfe5fb;margin-bottom:2px}
 .sin{width:100%;background:none;border:0;color:var(--fg);font:600 14px var(--f-b);outline:none;padding:2px 0}.steps{padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.5}.steps li{margin:6px 0}.steps b{color:var(--fg)}
 .ychips{margin-top:8px}.ychips.sub{margin-top:6px}.ychips.sub .chip{padding:4px 10px;font-size:12.5px}.ychips .chip{padding:6px 12px;font-size:13px}
@@ -2566,9 +2567,9 @@ function openSheet(id) {
   var c = findC(id); if (!c) return;
   st.open = id;
   var v = venue(c), d = parse(c.d), tt = travel(v.city), tk = has(id, "t"), it = has(id, "i"), big = c.th ? "" + c.th : "";
-  $("panel").innerHTML = '<div class="ph" style="' + (big ? "background-image:url(" + esc(big) + ")" : "") + '"><span class="grab"></span></div><div class="pb">' + lg(c) + "<h2>" + esc(nice(c.n)) + "</h2><div>" + (c.seen ? badges(c).replace(/<span class="bd sn">\d+× gezien<\/span>/, "") : badges(c)) + "</div>" +
+  $("panel").innerHTML = '<div class="ph" style="' + (big ? "background-image:url(" + esc(big) + ")" : "") + '"><span class="grab"></span></div><div class="pb">' + lg(c) + "<h2>" + esc(nice(c.n)) + "</h2><div>" + badges(c) + "</div>" +
     (!c.la && bandsOf(c).length ? '<div class="bandrow">' + bandsOf(c).map(function (n) { return '<button class="chip" data-band="' + esc(n) + '">' + esc(n) + " ›</button>"; }).join("") + "</div>" : "") +
-    (c.seen ? '<div class="seenbox"><b>Je zag <button class="band" data-band="' + esc(nice(c.seen.a)) + '"><u>' + esc(nice(c.seen.a)) + "</u></button> al " + c.seen.n + "×</b>" + c.seen.x.slice().sort(function (a, b) { return a[0] < b[0] ? 1 : -1; }).slice(0, 12).map(function (x) { var dd = parse(x[0]); return "<div>" + dd.getDate() + " " + MON[dd.getMonth()] + " " + dd.getFullYear() + " · " + esc(x[1]) + "</div>"; }).join("") + (c.seen.x.length > 12 ? "<div>… en nog " + (c.seen.x.length - 12) + " keer</div>" : "") + "</div>" : "") +
+    (c.seen ? '<div class="seenbox">' + c.seen.x.slice().sort(function (a, b) { return a[0] < b[0] ? 1 : -1; }).slice(0, 12).map(function (x) { var dd = parse(x[0]); return "<div>" + dd.getDate() + " " + MON[dd.getMonth()] + " " + dd.getFullYear() + " · " + esc(x[1]) + "</div>"; }).join("") + (c.seen.x.length > 12 ? "<div>… en nog " + (c.seen.x.length - 12) + " keer</div>" : "") + "</div>" : "") +
     '<div class="facts"><div class="fact"><span>Wanneer</span><b>' + DOW[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + yr(c.d) + (c.t ? " · " + esc(c.t.replace("deuren ", "")) + (/deuren/.test(c.t) ? " deur" : "") : " · tijd volgt") + "</b></div>" +
     '<div class="fact"><span>Waar</span><b>' + where(c) + "</b><br><span>" + esc(v.city) + flag(v.cc) + "</span></div>" +
     '<div class="fact"><span>Reistijd</span><b>' + (tt !== null ? "± " + fmtT(tt) : "–") + "</b></div>" +

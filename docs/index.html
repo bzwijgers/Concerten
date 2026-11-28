@@ -267,6 +267,8 @@ html.inapp #splash{background:transparent}
 .stat{background:var(--card);border-radius:14px;padding:12px 6px;text-align:center}
 .stat b{display:block;font:800 22px var(--f-d)}.stat span{font-size:12px;color:var(--muted)}
 .trow{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}.trow b{font-weight:700}
+/* telefoon: compactere lijst (kleinere logo's, naam en tijd; dag en aantal op één regel) */
+@media (max-width:600px){.ev{gap:10px;padding:7px 10px}.ev .lgw,.ev .lgw .lg{width:40px;height:40px;border-radius:10px}.ev .n{font-size:14px;line-height:1.22}.ev .s{font-size:12px}.tm{font-size:12.5px;min-width:38px}.tm small{font-size:10px}.day{flex-wrap:nowrap;padding:12px 0 4px;gap:8px}.day b{font-size:16px;white-space:nowrap}.day span{font-size:12px;white-space:nowrap}.mc .lgw,.mc .lgw .lg{width:36px;height:36px}}
 </style>
 </head>
 <body>

@@ -401,7 +401,7 @@ function supportOf(acts) { var h = acts.filter(function (x) { return x[1] !== "V
   return h.length ? "voorprogramma van " + h.join(" & ") : "voorprogramma"; }
 function buildSeen() {
   SEEN = {};
-  var add = function (n, d, w) { var k = normA(n); if (k.length < 2) return; var o = SEEN[k] = SEEN[k] || { n: 0, last: "", x: [] }; o.n++; o.x.push([d, w]); if (d > o.last) o.last = d; };
+  var add = function (n, d, w) { var k = akaA(normA(n)); if (k.length < 2) return; var o = SEEN[k] = SEEN[k] || { n: 0, last: "", x: [] }; o.n++; o.x.push([d, w]); if (d > o.last) o.last = d; };
   ((HIST && HIST.ev) || []).forEach(function (e) { e.acts.forEach(function (a) { add(a[0], e.d, (e.fn ? e.fn + " · " : "") + e.loc + " · " + e.city + (a[1] === "V" ? " (" + supportOf(e.acts) + ")" : "")); }); });
   Object.keys(marks).forEach(function (id) { var m = marks[id]; if (m.t && m.s && m.s.d < TODAY) { var v = mVen(m.s);
     var sa = seenActs(m); sa.forEach(function (a) { add(a[0], m.s.d, v.label + (v.city ? " · " + v.city : "") + (a[1] === "V" ? " (" + supportOf(sa) + ")" : "")); }); } });
@@ -434,8 +434,11 @@ function bandsOf(c) {
 /* overzicht van één band: wanneer je ze zag en al hun komende concerten (ook festivals waar ze op de line-up staan) */
 /* band zonder voorrang: je zag ze wel, maar ze hoeven niet meer bovenaan (marks["mute|<naam>"], gaat mee met synchroniseren) */
 function muted(k) { return !!marks["mute|" + k]; }
+/* dezelfde band onder een oude of andere naam: telt samen als "gezien" (Mammoth WVH heet nu Mammoth) */
+var AKA = { "mammoth wvh": "mammoth" };
+function akaA(k) { return AKA[k] || k; }
 function openBand(name) {
-  var k = normA(name), o = SEEN[k];
+  var k = akaA(normA(name)), o = SEEN[k];
   var up = ALL.filter(function (c) { return c.d >= TODAY && (actKeys(c).indexOf(k) >= 0 || (c.la && c.la.some(function (n) { return normA(n) === k; }))); });
   var dl = function (d0) { var d = parse(d0); return d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); };
   $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2>' + esc(name) + "</h2>" +
@@ -454,11 +457,11 @@ function openBand(name) {
 var TRIB = /\b(tribute|tributeband|eerbetoon|hommage|homage|salute to|plays the music of|the music of|celebrating the music|a celebration of)\b/i;
 var SEEN_STOP = /^(live|band|live band|full band|with band|met band|friends|special guests?|guests?|support|tour|solo|acoustic|unplugged|trio|quartet|kwartet|quintet|orchestra|orkest|dj|dj set|x|en|and|more|e a|ea|try out|tryout|premiere|release|album release|europe|europe tour|world tour)$/;
 function seenOf(c) {
-  var t = String(c.n), whole = normA(t), best = null;
+  var t = String(c.n), whole = akaA(normA(t)), best = null;
   if (TRIB.test(t)) { var ow = SEEN[whole]; return ow ? { n: ow.n, last: ow.last, x: ow.x, a: t.trim() } : null; }   /* tribute: telt niet als de echte artiest */
   var head = t.split(/\s+[-–—]\s+/)[0];
   var parts = [t, head].concat(head.split(/\s+(?:\+|&|w\/|with|met|x|support:?|feat\.?|ft\.?)\s+|\s*[,/|:]\s+/i));
-  parts.forEach(function (p) { var k = normA(p); if (!k || (k !== whole && (SEEN_STOP.test(k) || k.length < 3))) return; var o = muted(k) ? null : SEEN[k]; if (o && (!best || o.n > best.n)) best = { n: o.n, last: o.last, x: o.x, a: p.trim() }; });
+  parts.forEach(function (p) { var k = akaA(normA(p)); if (!k || (k !== whole && (SEEN_STOP.test(k) || k.length < 3))) return; var o = muted(k) ? null : SEEN[k]; if (o && (!best || o.n > best.n)) best = { n: o.n, last: o.last, x: o.x, a: p.trim() }; });
   return best;
 }
 /* back-up: kaartjes, interesses, notities, sterren, je zalen en (als je dat hebt) je archief, in één bestand */
@@ -815,7 +818,7 @@ function bandNews() {
   var cut = d0.getFullYear() + "-" + pad(d0.getMonth() + 1) + "-" + pad(d0.getDate()), out = [];
   ALL.forEach(function (c) {
     if (c.d < TODAY || c.o || !c.first || c.first === "base" || c.first < cut || marks[c.id] || BNSEEN[c.id]) return;
-    var hit = null; bandsOf(c).concat(c.la || []).some(function (n) { var kk = normA(n); if (keys[kk]) { hit = { who: nice(n), why: keys[kk] }; return true; } return false; });
+    var hit = null; bandsOf(c).concat(c.la || []).some(function (n) { var kk = akaA(normA(n)); if (keys[kk]) { hit = { who: nice(n), why: keys[kk] }; return true; } return false; });
     if (hit) out.push({ c: c, who: hit.who, why: hit.why });
   });
   out.sort(function (a, b) { return a.c.first > b.c.first ? -1 : a.c.first < b.c.first ? 1 : a.c.d < b.c.d ? -1 : 1; });
@@ -2563,7 +2566,7 @@ function openSheet(id) {
   var c = findC(id); if (!c) return;
   st.open = id;
   var v = venue(c), d = parse(c.d), tt = travel(v.city), tk = has(id, "t"), it = has(id, "i"), big = c.th ? "" + c.th : "";
-  $("panel").innerHTML = '<div class="ph" style="' + (big ? "background-image:url(" + esc(big) + ")" : "") + '"><span class="grab"></span></div><div class="pb">' + lg(c) + "<h2>" + esc(nice(c.n)) + "</h2><div>" + badges(c) + "</div>" +
+  $("panel").innerHTML = '<div class="ph" style="' + (big ? "background-image:url(" + esc(big) + ")" : "") + '"><span class="grab"></span></div><div class="pb">' + lg(c) + "<h2>" + esc(nice(c.n)) + "</h2><div>" + (c.seen ? badges(c).replace(/<span class="bd sn">\d+× gezien<\/span>/, "") : badges(c)) + "</div>" +
     (!c.la && bandsOf(c).length ? '<div class="bandrow">' + bandsOf(c).map(function (n) { return '<button class="chip" data-band="' + esc(n) + '">' + esc(n) + " ›</button>"; }).join("") + "</div>" : "") +
     (c.seen ? '<div class="seenbox"><b>Je zag <button class="band" data-band="' + esc(nice(c.seen.a)) + '"><u>' + esc(nice(c.seen.a)) + "</u></button> al " + c.seen.n + "×</b>" + c.seen.x.slice().sort(function (a, b) { return a[0] < b[0] ? 1 : -1; }).slice(0, 12).map(function (x) { var dd = parse(x[0]); return "<div>" + dd.getDate() + " " + MON[dd.getMonth()] + " " + dd.getFullYear() + " · " + esc(x[1]) + "</div>"; }).join("") + (c.seen.x.length > 12 ? "<div>… en nog " + (c.seen.x.length - 12) + " keer</div>" : "") + "</div>" : "") +
     '<div class="facts"><div class="fact"><span>Wanneer</span><b>' + DOW[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + yr(c.d) + (c.t ? " · " + esc(c.t.replace("deuren ", "")) + (/deuren/.test(c.t) ? " deur" : "") : " · tijd volgt") + "</b></div>" +

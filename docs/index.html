@@ -895,7 +895,7 @@ function renderAgenda() {
   if (!anyFilter()) html += bzReminder();
   if (!st.q.trim()) html += dayCards();
   var bn = bandNews(); if (st.q.trim() || st.venue || st.city) bn = [];   /* altijd rekenen: dit geeft ook je bands door aan de telefoon */
-  if (bn.length) html += '<div class="since"><button data-bandnews class="bn"><b>🔔 ' + (bn.length === 1 ? "Nieuw van " + esc(bn[0].who) : bn.length + " nieuwe concerten van jouw artiesten") + "</b><span>" +
+  if (bn.length) html += '<div class="since"><button data-bandnews class="bn"><b>🔔 Nieuw van jouw artiesten · ' + bn.length + "</b><span>" +
     esc(bn.slice(0, 3).map(function (x) { var d = parse(x.c.d); return x.who + " (" + d.getDate() + " " + MON[d.getMonth()] + yr(x.c.d) + ", " + venue(x.c).label + ")"; }).join(" · ")) + (bn.length > 3 ? " …" : "") +
     '</span></button><button class="x" data-bandnews-off aria-label="Gezien">✕</button></div>';
   var sl = st.sinceList || [];

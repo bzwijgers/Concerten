@@ -139,6 +139,7 @@ nav [data-tab].dot{position:relative}nav [data-tab].dot::after{content:"";positi
 .prijs span{color:var(--fg)}.prijs input{width:90px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
 .bzsteps{margin:-4px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;color:var(--muted)}.bzsteps ol{margin:0 0 8px 18px;padding:0}.bzsteps li{margin:4px 0}.bzsteps a{color:var(--acc)}
 .trwarn{margin:16px 0 6px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,107,107,.45);background:rgba(255,107,107,.08);font-size:13.5px;color:var(--fg)}.trwarn b{display:block;color:var(--red);margin-bottom:2px}
+.trev{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.trev a{flex:1;min-width:0;color:var(--fg);text-decoration:none}.trev a b{display:block;font-weight:600;font-size:14.5px}.trev a span{display:block;font-size:12.5px;color:var(--muted)}.trev em{font-style:normal;font-size:13px;color:var(--muted)}.trplus{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:17px;cursor:pointer;flex:none}
 .trl{display:block;padding:10px 12px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none}.trl b{display:block;font-weight:600}.trl span{font-size:12.5px;color:var(--muted)}
 .pmiss{margin:2px 0 6px 10px;padding-left:10px;border-left:2px solid var(--line)}.pmiss .lnk{display:block;text-align:left;margin:4px 0}
 .clubfee{width:64px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
@@ -2886,6 +2887,10 @@ $("sheet").addEventListener("click", function (e) {
   var mu = e.target.closest("[data-mute]");
   if (mu) { var mk = "mute|" + mu.getAttribute("data-mute"); if (marks[mk]) delete marks[mk]; else marks[mk] = { mute: 1 }; save("ca-marks", marks);
     try { buildSeen(); } catch (x) {} var ys = scrollY; render(); window.scrollTo(0, ys); openBand(mu.getAttribute("data-mname")); return; }
+  if (e.target.closest("[data-tripsearch]")) { tripSearch(); return; }
+  var tro = e.target.closest("[data-trown]"); if (tro && TRES) { var ev_ = TRES.events[+tro.getAttribute("data-trown")]; openOwn("");
+    $("ow_n").value = ev_.n; $("ow_d").value = ev_.d; $("ow_t").value = ev_.t || ""; $("ow_v").value = ev_.zaal; $("ow_c").value = ev_.plaats; $("ow_u").value = ev_.u;
+    if (ev_.cc) { if (![].some.call($("ow_cc").options, function (o) { return o.value === ev_.cc; })) $("ow_cc").insertAdjacentHTML("beforeend", '<option value="' + ev_.cc + '">' + ev_.cc + "</option>"); $("ow_cc").value = ev_.cc; } return; }
   if (e.target.closest("[data-tripadd]")) { var tr_ = load("ca-trip", {}) || {}; openOwn("");
     if (tr_.c) { $("ow_c").value = tr_.c; $("ow_c").dispatchEvent(new Event("input", { bubbles: true })); } if (tr_.f) $("ow_d").value = tr_.f; return; }
   if (e.target.closest("[data-ownedit]")) { openOwn(st.open); return; }
@@ -2988,16 +2993,20 @@ function openTrip() {
   $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2>Op reis</h2><p style="color:var(--muted);margin:4px 0 6px">Ga je naar een andere stad? Vul de stad en je data in; je krijgt de zoekpagina\'s voor concerten daar. Kaartje gekocht? Zet het erin met <b>＋ Concert toevoegen</b>.</p><div class="ownf">' +
     f("Stad", '<input type="text" id="tr_c" value="' + esc(tr.c || "") + '" placeholder="bijv. Montreal" autocomplete="off">') +
     '<div class="ownr">' + f("Van", '<input type="date" id="tr_f" value="' + esc(tr.f || "") + '">') + f("Tot en met", '<input type="date" id="tr_t" value="' + esc(tr.t || "") + '">') + "</div>" +
-    '</div><div id="tr_out"></div></div>';
+    f("Ook in de omgeving", '<select id="tr_r">' + [[25, "tot 25 km"], [50, "tot 50 km"], [100, "tot 100 km"], [200, "tot 200 km"]].map(function (x) { return '<option value="' + x[0] + '"' + (+(tr.r || 50) === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select>") +
+    '<div class="acts" style="margin-top:14px"><button class="btn pri wide" data-tripsearch>🔎 Zoek concerten</button></div><div class="pstat" id="tr_st"></div>' +
+    '</div><div id="tr_res"></div><div id="tr_out"></div></div>';
+  TRES = null; tripLoad(false);
   showSheet(); $("panel").scrollTop = 0; tripOut();
 }
 function tripOut() {
   var o = $("tr_out"); if (!o) return;
-  var c = String($("tr_c").value || "").trim(), fr = $("tr_f").value, to = $("tr_t").value || fr; save("ca-trip", { c: c, f: fr, t: to });
+  var c = String($("tr_c").value || "").trim(), fr = $("tr_f").value, to = $("tr_t").value || fr; save("ca-trip", { c: c, f: fr, t: to, r: +(($("tr_r") || {}).value || 50) });
   if (!c) { o.innerHTML = ""; return; }
   var ec = encodeURIComponent(c), dd = function (k) { var d = parse(k); return d.getDate() + " " + MONL[d.getMonth()] + yr(k); };
   var when = fr ? (to && to !== fr ? dd(fr) + " – " + dd(to) : dd(fr)) : "";
   var mon = fr ? MONL[parse(fr).getMonth()] + " " + fr.slice(0, 4) : "";
+  if (TRES && !(TRES.vraag.c === c && TRES.vraag.f === fr && TRES.vraag.t === to)) { TRES = null; if ($("tr_res")) $("tr_res").innerHTML = ""; }
   var L = [["Google", "concerten in " + c + (when ? ", " + when : "") + "; meestal staat bovenaan een lijst met datums", "https://www.google.com/search?q=" + encodeURIComponent("concerts " + c + (fr ? " " + when.replace(" – ", " to ") : ""))],
     ["Songkick", "komende concerten in " + c + " (niet op datum gesorteerd)", "https://www.songkick.com/search?query=" + ec + "&type=upcoming"],
     ["Setlist.fm", "wie er onlangs speelde, en in welke zalen", "https://www.setlist.fm/search?query=" + encodeURIComponent('city:"' + c + '"')]];   /* Bandsintown en Ticketmaster gaven geen bruikbare uitkomst op een stadsnaam */
@@ -3012,7 +3021,41 @@ function tripOut() {
     (been.length ? '<p class="pstat">Je was in ' + esc(c) + " al eens bij " + been.length + (been.length === 1 ? " concert" : " concerten") + " (laatst " + fmtDY(been.map(function (e) { return e.d; }).sort().pop()) + ").</p>" : "") +
     '<div class="acts" style="margin-top:14px"><button class="btn pri wide" data-tripadd>＋ Concert toevoegen in ' + esc(c) + "</button></div>";
 }
-["input", "change", "keyup"].forEach(function (ev) { $("panel").addEventListener(ev, function (e) { if (/^tr_/.test(e.target.id || "")) tripOut(); }); });   /* datumkiezers op telefoons geven soms alleen "change" */
+["input", "change", "keyup"].forEach(function (ev) { $("panel").addEventListener(ev, function (e) { if (/^tr_/.test(e.target.id || "")) tripOut(); }); });
+/* zoeken via je privé-opslag: de app zet reis/vraag.json neer, GitHub zoekt bij Ticketmaster (stad + straal + dagen) en zet reis/uitkomst.json terug */
+var TRES = null, TRPOLL = 0;
+function tripSearch() {
+  var tr = load("ca-trip", {}) || {}, stt = $("tr_st");
+  if (!tr.c || !tr.f) { stt.textContent = "Vul eerst een stad en je eerste dag in."; return; }
+  if (!SYNC || !SYNC.token) { stt.textContent = "Zoeken loopt via je privé-opslag: zet eerst Synchroniseren aan (menu ⋯)."; return; }
+  var q = { c: tr.c, f: tr.f, t: tr.t || tr.f, r: tr.r || 50, at: new Date().toISOString() };
+  stt.textContent = "Bezig met zoeken… dit duurt meestal 1 à 2 minuten.";
+  ghGet("reis/vraag.json").catch(function () { return null; }).then(function (r) { return ghPut("reis/vraag.json", JSON.stringify(q), r && r.sha); })
+    .then(function () { clearInterval(TRPOLL); var n = 0; TRPOLL = setInterval(function () { n++; if (n > 24 || !$("tr_st")) { clearInterval(TRPOLL); if ($("tr_st") && !TRES) $("tr_st").textContent = "Nog geen antwoord. Open dit scherm straks opnieuw."; return; } tripLoad(q.at); }, 10000); })
+    .catch(function (e) { stt.textContent = "Zoeken lukte niet: " + (e && e.message || e); });
+}
+function tripLoad(at) {
+  if (!SYNC || !SYNC.token) return;
+  ghGet("reis/uitkomst.json").then(function (r) {
+    if (!r || !$("tr_res")) return; var u = JSON.parse(r.txt), tr = load("ca-trip", {}) || {};
+    if (at ? u.vraag.at !== at : !(u.vraag.c === tr.c && u.vraag.f === tr.f && u.vraag.t === (tr.t || tr.f))) return;
+    clearInterval(TRPOLL); TRES = u; tripRender();
+  }).catch(function () {});
+}
+function tripRender() {
+  var u = TRES, box = $("tr_res"); if (!u || !box) return; $("tr_st").textContent = "";
+  if (u.fout) { box.innerHTML = '<div class="trwarn"><b>Zoeken lukte niet</b>' + esc(u.fout) + "</div>"; return; }
+  var tix = ticketList(), byd = {}, html = '<div class="hl" style="margin-top:16px">' + u.events.length + " concerten tot " + (u.vraag.r || 50) + " km rond " + esc(u.vraag.c) + '</div><div class="hcap">Van Ticketmaster; kleine zalen die zelf kaarten verkopen staan er niet bij. Tik voor kaarten.</div>';
+  if (!u.events.length) html += '<p class="pstat">Niets gevonden in die dagen. Probeer een grotere straal of kijk via Google en Songkick hieronder.</p>';
+  u.events.forEach(function (e, i) {
+    if (!byd[e.d]) { byd[e.d] = 1; var d = parse(e.d), mine_ = tix.filter(function (x) { return x.d === e.d; });
+      html += '<div class="day"><b>' + DOWL[d.getDay()].replace(/^./, function (x) { return x.toUpperCase(); }) + " " + d.getDate() + " " + MONL[d.getMonth()] + yr(e.d) + "</b></div>" +
+        (mine_.length ? '<div class="trwarn"><b>⚠ Die dag heb je al een kaartje</b>' + mine_.map(function (x) { return esc(nice(x.n)) + " · " + esc(venue(x).label) + ", " + esc(venue(x).city); }).join("<br>") + "</div>" : ""); }
+    var seen = SEEN[normA(e.acts[0] || e.n)];
+    html += '<div class="trev"><a href="' + esc(e.u) + '" target="_blank" rel="noopener"><b>' + esc(e.n) + (seen ? ' <span class="bd sn">' + seen.n + "× gezien</span>" : "") + "</b><span>" + esc(e.zaal) + " · " + esc(e.plaats) + flag(e.cc) + (e.genre ? " · " + esc(e.genre) : "") + "</span></a><em>" + esc(e.t || "") + '</em><button class="trplus" data-trown="' + i + '" aria-label="Kaartje gekocht: toevoegen">＋</button></div>';
+  });
+  box.innerHTML = html;
+}   /* datumkiezers op telefoons geven soms alleen "change" */
 function openVenues() {   /* mijn zalen kiezen: per plaats, aangevinkt = in 'Mijn zalen' */
   var cnt = {}; ALL.forEach(function (c) { if (c.d >= TODAY) countV(cnt, c); });
   var ks = Object.keys(VENUES).filter(function (k) { return cnt[k] || VENUES[k].fest; }).sort(function (a, b) {

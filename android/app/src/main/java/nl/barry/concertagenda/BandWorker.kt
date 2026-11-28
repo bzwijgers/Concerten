@@ -67,7 +67,7 @@ class BandWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val title = if (lines.size == 1) "Nieuw van jouw bands" else "${lines.size} nieuwe concerten van jouw bands"
         val style = NotificationCompat.InboxStyle(); lines.take(6).forEach { style.addLine(it) }; if (lines.size > 6) style.setSummaryText("en nog ${lines.size - 6}")
-        val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(android.R.drawable.ic_popup_reminder).setContentTitle(title).setContentText(lines.first())
+        val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_stat_guitar).setContentTitle(title).setContentText(lines.first())
             .setStyle(style).setContentIntent(open).setAutoCancel(true).build()
         try { NotificationManagerCompat.from(ctx).notify(42, n) } catch (e: SecurityException) { }
     }

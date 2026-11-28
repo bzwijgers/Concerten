@@ -39,7 +39,7 @@ class DayWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
         val open = PendingIntent.getActivity(ctx, 2, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val title = if (lines.size == 1) "Vandaag: " + lines[0].first else "Vandaag: ${lines.size} concerten"
-        val b = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(android.R.drawable.ic_popup_reminder).setContentTitle(title)
+        val b = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_stat_guitar).setContentTitle(title)
             .setContentText(if (lines.size == 1) lines[0].second else lines.joinToString(" · ") { it.first }).setContentIntent(open).setAutoCancel(true)
         if (lines.size > 1) { val st = NotificationCompat.InboxStyle(); lines.forEach { st.addLine(it.first + " — " + it.second) }; b.setStyle(st) }
         else if (note.isNotEmpty()) b.setStyle(NotificationCompat.BigTextStyle().bigText(lines[0].second + "\n✎ " + note))   // je notitie (parkeren, trein, met wie)

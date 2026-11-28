@@ -837,7 +837,7 @@ function bandNewsSeen(list) { list.forEach(function (x) { BNSEEN[x.c.id] = TODAY
   Object.keys(BNSEEN).forEach(function (id) { if (!findC(id)) delete BNSEEN[id]; }); save("ca-bandnews", BNSEEN); }
 function openBandNews() {
   var bn = bandNews();
-  $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2 class="bnh">🔔 Nieuws van jouw artiesten</h2><p class="bnp">Afgelopen twee weken aangekondigd, van artiesten die je zag of met een ster of kaartje.</p>' +
+  $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2 class="bnh">🔔 Nieuw van jouw artiesten</h2><p class="bnp">Afgelopen twee weken aangekondigd, van artiesten die je zag of met een ster of kaartje.</p>' +
     bn.map(function (x) { return (x.c.seen ? "" : '<div class="bnwhy">' + esc(x.who) + " · " + esc(x.why) + "</div>") + row(x.c); }).join("") +
     '<button class="others" data-bnall style="margin-top:14px">Alles gezien</button></div>';
   showSheet(); $("panel").scrollTop = 0;

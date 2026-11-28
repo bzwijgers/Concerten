@@ -123,7 +123,7 @@ header.sc{border-bottom-color:var(--line)}
 #pview img{flex:1;min-height:0;width:100%;object-fit:contain;padding:calc(env(safe-area-inset-top, 0px) + 54px) 10px 10px}
 #pview .pvbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px 12px calc(env(safe-area-inset-bottom, 0px) + 16px)}#pview .pvbar .btn{min-width:110px}#pview .pvbar [hidden]{display:none}
 #pview .xclose{position:absolute;top:calc(env(safe-area-inset-top, 0px) + 10px);right:12px;float:none;margin:0}
-.since .bn{flex:1;text-align:left;border:1px solid rgba(242,184,75,.55);background:rgba(242,184,75,.12);color:var(--fg);border-radius:14px;padding:10px 12px;cursor:pointer;font:500 13px var(--f-b)}.since .bn b{display:block;font:700 14.5px var(--f-d)}.since .bn span{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.since .bn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bnh{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bnp{color:var(--muted);margin:2px 0 8px;font-size:12.5px;line-height:1.4}
+.since .bn{flex:1;text-align:left;border:1px solid rgba(242,184,75,.55);background:rgba(242,184,75,.12);color:var(--fg);border-radius:14px;padding:10px 12px;cursor:pointer;font:500 13px var(--f-b)}.since .bn b{display:block;font:700 14.5px var(--f-d)}.since .bn span{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.since .bn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panel h2.bnh{font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:46px}.bnp{color:var(--muted);margin:2px 0 8px;font-size:12.5px;line-height:1.4}
 .bnwhy{font-size:12px;color:var(--gold);margin:10px 0 -4px;font-weight:600}
 .since{display:flex;align-items:stretch;gap:6px;margin:12px 0 2px}.since [data-since]{flex:1;text-align:left;border:1px solid rgba(142,155,196,.35);background:rgba(142,155,196,.12);color:var(--fg);border-radius:14px;padding:10px 12px;cursor:pointer;font:500 13px var(--f-b)}
 .since [data-since] b{display:block;font:700 14.5px var(--f-d)}.since [data-since] span{color:var(--muted)}.since .x{border:0;background:none;color:var(--faint);font-size:16px;cursor:pointer;padding:0 6px}
@@ -838,7 +838,7 @@ function bandNewsSeen(list) { list.forEach(function (x) { BNSEEN[x.c.id] = TODAY
 function openBandNews() {
   var bn = bandNews();
   $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2 class="bnh">🔔 Nieuw van jouw artiesten</h2><p class="bnp">Afgelopen twee weken aangekondigd, van artiesten die je zag of met een ster of kaartje.</p>' +
-    bn.map(function (x) { return (x.c.seen ? "" : '<div class="bnwhy">' + esc(x.who) + " · " + esc(x.why) + "</div>") + row(x.c); }).join("") +
+    bn.map(function (x) { return (x.c.seen ? "" : '<div class="bnwhy">' + esc(x.who) + " · " + esc(x.why) + "</div>") + row(x.c).replace('<span class="bd nw">nieuw</span>', ""); }).join("") +   /* hier is alles nieuw: geen labeltje 'nieuw' */
     '<button class="others" data-bnall style="margin-top:14px">Alles gezien</button></div>';
   showSheet(); $("panel").scrollTop = 0;
 }

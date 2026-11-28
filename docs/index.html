@@ -752,7 +752,8 @@ function chips() {
     '<button class="chip" data-clear aria-pressed="' + !anyFilter() + '">' + (st.tab === "ov" ? "Alles" : "Agenda") + "</button>" +   /* op Overzicht: de filters gelden voor de kaart */
     CHIPS.map(function (c) {
       if (c[0] === "date") return '<button class="chip" data-date aria-pressed="' + !!st.from + '">' + (st.from ? fmtD(st.from) + (st.to && st.to !== st.from ? " – " + fmtD(st.to) : st.to ? "" : " →") + " ✕" : "Datum ▾") + "</button>";
-      return '<button class="chip" data-f="' + c[0] + '" aria-pressed="' + !!st.f[c[0]] + '">' + c[1] + "</button>"; }).join("");
+      return '<button class="chip" data-f="' + c[0] + '" aria-pressed="' + !!st.f[c[0]] + '">' + c[1] + "</button>"; }).join("") +
+    (st.tab === "agenda" ? '<button class="chip" data-tripchip>✈ Op reis</button>' : "");   /* concerten in een andere stad (zelfde scherm als in het menu) */
 }
 function yr(d0) { return String(d0).slice(0, 4) !== TODAY.slice(0, 4) ? " " + String(d0).slice(0, 4) : ""; }   /* jaartal erbij als het niet dit jaar is (verplaatst naar 2028 e.d.) */
 function fmtD(k) { var d = parse(k); return DOW[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + yr(k); }
@@ -2901,6 +2902,7 @@ $("sheet").addEventListener("click", function (e) {
   toggle(st.open, a.getAttribute("data-a"));
 });
 $("chips").addEventListener("click", function (e) {
+  if (e.target.closest("[data-tripchip]")) { openTrip(); return; }
   if (e.target.closest("[data-clear]")) { st.venue = ""; st.cc = ""; st.f = {}; st.q = ""; $("q").value = ""; $("qx").style.display = "none"; st.city = ""; st.month = ""; st.from = st.to = ""; render(); window.scrollTo(0, 0); return; }   /* Agenda: alle concerten, alle filters uit */
   if (e.target.closest("[data-since-x]")) { st.f.since = false; render(); return; }
   if (e.target.closest("[data-city-x]")) { st.city = ""; render(); return; }

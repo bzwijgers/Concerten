@@ -267,6 +267,23 @@ html.inapp #splash{background:transparent}
 .stat{background:var(--card);border-radius:14px;padding:12px 6px;text-align:center}
 .stat b{display:block;font:800 22px var(--f-d)}.stat span{font-size:12px;color:var(--muted)}
 .trow{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}.trow b{font-weight:700}
+/* proef breed (computer): tegels per dag en een vaste kolom rechts */
+body.wide .wrap{max-width:1320px}
+body.wide .wl{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+body.wide .wside{position:sticky;top:calc(var(--hh,150px) + 14px);max-height:calc(100vh - var(--hh,150px) - 90px);overflow:auto;padding-bottom:20px}
+body.wide .wside .mc{margin:6px 0}
+body.wide .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:8px 0 14px}
+body.wide .dg .sub{grid-column:1/-1;margin:4px 0 0}
+body.wide .dg .ev{flex-direction:column;align-items:stretch;margin:0;padding:10px;gap:8px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:transform .15s,border-color .15s}
+body.wide .dg .ev:hover{transform:translateY(-2px);border-color:var(--soft)}
+body.wide .dg .ev.tk,body.wide .dg .ev.star{grid-column:span 2;border-color:rgba(242,184,75,.55)}
+body.wide .dg .ev .lgw,body.wide .dg .ev .lgw .lg{width:100%;height:auto;aspect-ratio:16/9;border-radius:11px}
+body.wide .dg .ev .lg{object-fit:contain;background:var(--card2)}body.wide .dg .ev .lgw.pth .lg{object-fit:cover}
+body.wide .dg .ev .lgw::before{font-size:44px}
+body.wide .dg .ev .b{min-width:0}body.wide .dg .ev .n{font-size:15px}
+body.wide .dg .ev .tm{position:absolute;top:16px;right:16px;background:rgba(10,10,18,.72);padding:3px 8px;border-radius:8px;min-width:0;font-size:13px}
+body.wide .dg .ev .tm small{display:inline;margin-left:4px}
+body.wide .day{padding-top:20px}
 /* telefoon: compactere lijst (kleinere logo's, naam en tijd; dag en aantal op één regel) */
 @media (max-width:600px){.ev{gap:10px;padding:7px 10px}.ev .lgw,.ev .lgw .lg{width:40px;height:40px;border-radius:10px}.ev .n{font-size:14px;line-height:1.22}.ev .s{font-size:12px}.tm{font-size:12.5px;min-width:38px}.tm small{font-size:10px}.day{flex-wrap:nowrap;padding:12px 0 4px;gap:8px}.day b{font-size:16px;white-space:nowrap}.day span{font-size:12px;white-space:nowrap}.mc .lgw,.mc .lgw .lg{width:36px;height:36px}}
 </style>
@@ -741,7 +758,7 @@ function where(c) { var v = venue(c), o = otherVenue(c);
   return (c.v === "rotown" || c.v === "bird") && c.r && c.r.toLowerCase() !== v.label.toLowerCase() ? esc(c.r) + " · via " + esc(v.label) : esc(v.label); }
 function row(c) {
   var v = venue(c), t = (c.t || "").replace("deuren ", "");
-  return '<div class="ev' + (has(c.id, "i") ? " star" : "") + '" data-id="' + esc(c.id) + '">' + lg(c) +
+  return '<div class="ev' + (has(c.id, "i") ? " star" : "") + (has(c.id, "t") ? " tk" : "") + '" data-id="' + esc(c.id) + '">' + lg(c) +
     '<div class="b"><div class="n">' + esc(nice(c.n)) + '</div><div class="s">' + badges(c) + where(c) + " · " + esc(v.city) + flag(v.cc) + "</div>" +
     (st.tab === "mine" && (marks[c.id] || {}).note ? '<div class="s" style="font-style:italic">✎ ' + esc(marks[c.id].note) + "</div>" : "") + "</div>" +
     (v.fest && c.e && c.e > c.d ? '<div class="tm">' + (Math.round((parse(c.e) - parse(c.d)) / 864e5) + 1) + "<small>dagen</small></div>" :   /* festival: hoe lang het duurt */
@@ -918,12 +935,24 @@ function renderAgenda() {
     var top = anyFilter() || st.more[d] ? all : all.filter(function (c) { return score(c) > 0; }).slice(0, 10);
     if (top.length < 5) top = all.slice(0, Math.min(all.length, 5));
     var split = top === all && all.length > 6 ? all.filter(function (c) { return score(c) > 0; }).length : 0;
-    html += dayHead(d, all.length) + (split && split < all.length ? top.slice(0, split).map(row).join("") + '<div class="sub">Overige concerten</div>' + top.slice(split).map(row).join("") : top.map(row).join(""));
+    html += dayHead(d, all.length) + '<div class="dg">' + (split && split < all.length ? top.slice(0, split).map(row).join("") + '<div class="sub">Overige concerten</div>' + top.slice(split).map(row).join("") : top.map(row).join("")) + "</div>";
     if (top.length < all.length) html += '<button class="others" data-more="' + d + '">nog ' + (all.length - top.length) + " andere concerten</button>";
     shown += top.length;
   });
-  return html;
+  return wideOn() ? '<div class="wl"><div class="wmain">' + html + '</div><aside class="wside">' + wideSide() + "</aside></div>" : html;
 }
+/* ===== proef: bredere weergave voor de computer (tegels per dag + vaste kolom rechts); aan met ?breed, uit met ?breed=0 ===== */
+var WIDE = (function () { var m = /[?&]breed(=([01]))?/.exec(location.search); if (m) save("ca-breed", m[2] !== "0"); return load("ca-breed", false); })();
+function wideOn() { return WIDE && st.tab === "agenda" && innerWidth >= 1100; }
+function wideSide() {
+  var tix = ticketList(), wk = ALL.filter(function (c) { return isNew(c) && !c.o && mine.indexOf(c.v) >= 0 && c.d >= TODAY; }).length, h = "";
+  h += tix.length ? '<div class="hl">Jouw volgende concert</div>' + card(tix[0], true) : '<div class="hl">Kaartjes</div><p class="pstat">Nog geen kaartjes.</p>';
+  if (tix.length > 1) h += '<div class="hl" style="margin-top:16px">Daarna</div>' + tix.slice(1, 7).map(function (c) { return card(c, false); }).join("") + (tix.length > 7 ? '<button class="others" data-wtab="mine">alle ' + tix.length + " kaartjes</button>" : "");
+  h += '<div class="hl" style="margin-top:16px">Deze week</div><button class="trl" data-wzn style="width:100%;text-align:left;cursor:pointer"><b>' + wk + " nieuw in je zalen ›</b><span>nieuw aangekondigd in Mijn zalen</span></button>" +
+    '<button class="trl" data-tripside style="width:100%;text-align:left;cursor:pointer"><b>✈ Op reis ›</b><span>concerten in een andere stad</span></button>';
+  return h;
+}
+addEventListener("resize", function () { if (WIDE && st.tab === "agenda") { clearTimeout(window.__wr); window.__wr = setTimeout(render, 200); } });
 /* Nieuw: per dag waarop het concert is aangekondigd (eerste keer gezien), nieuwste dag eerst.
    Per dag eerst wat bij jou past (eerder gezien, interesse, je zalen), dan de rest; lange dagen ingeklapt.
    Rechts staat de concertdatum in plaats van de aanvangstijd, want de concerten in één groep vallen op verschillende dagen. */
@@ -2318,6 +2347,7 @@ function render() {
   $("q").placeholder = inA ? "Zoek artiest, festival, zaal, plaats of datum (bv. 1985)" : "Zoek artiest, zaal of stad";
   if ($("otherlbl")) $("otherlbl").textContent = st.other ? "Alleen concerten tonen" : "Ook overige activiteiten tonen";
   Array.prototype.forEach.call(document.querySelectorAll(".flagb"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cc") === st.cc)); });
+  document.body.classList.toggle("wide", wideOn());
   document.querySelector(".brand").classList.toggle("cc", !!st.cc); document.querySelector(".brand").classList.toggle("hist", inA);
   chips(); $("chips").style.display = st.tab === "a" || st.tab === "mine" ? "none" : "";
   try { $("main").innerHTML = st.tab === "mine" ? renderMine() : st.tab === "a" ? renderArchive() : st.tab === "ov" ? renderOv() : renderAgenda(); }
@@ -2765,6 +2795,9 @@ $("main").addEventListener("click", function (e) {
   if (t.closest("[data-city]") && OV.dragged) { OV.dragged = false; return; }
   if (t.closest("[data-city]")) { openCity(t.closest("[data-city]").getAttribute("data-city")); return; }
   if (t.closest("[data-month]")) { var m = t.closest("[data-month]").getAttribute("data-month"); st.month = !m || st.month === m ? "" : m; st.f.today = st.f.weekend = false; st.from = st.to = ""; render(); return; }
+  if (t.closest("[data-tripside]")) { openTrip(); return; }
+  if (t.closest("[data-wzn]")) { location.hash = "zalennieuw"; return; }
+  var wt = t.closest("[data-wtab]"); if (wt) { st.tab = wt.getAttribute("data-wtab"); st.sub = "t"; setNav(); render(); window.scrollTo(0, 0); return; }
   var r = t.closest("[data-id]"); if (r) openSheet(r.getAttribute("data-id"));
 });
 (function () {   /* overzicht: met twee vingers knijpen om te zoomen, met één vinger slepen */

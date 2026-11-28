@@ -58,7 +58,17 @@ class MainActivity : AppCompatActivity() {
         if (r != null) { if (ok) r.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) else r.deny() }
     }
     // meldingen 'Nieuw van jouw bands' (Android 13+ vraagt eenmalig toestemming)
-    private val notifPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    private val notifPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { askCal() }   // daarna pas de agenda vragen
+    // je kaartjes in de agenda van de telefoon (eenmalig toestemming; zeg je nee, dan gebeurt er niets)
+    private val calPerm = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r -> if (r.values.all { it }) syncCal() }
+    private fun askCal() {
+        val p = getSharedPreferences("bandnews", MODE_PRIVATE)
+        if (CalendarSync.allowed(this)) { syncCal(); return }
+        if (p.getBoolean("calasked", false)) return
+        p.edit().putBoolean("calasked", true).apply()
+        calPerm.launch(arrayOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR))
+    }
+    private fun syncCal() { val ctx = applicationContext; Thread { try { CalendarSync.sync(ctx) } catch (e: Exception) { } }.start() }
     // back-up opslaan: de gebruiker kiest zelf waar (Downloads, Drive, ...)
     private val saveDoc = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         val uri = r.data?.data; val txt = pendingSave; pendingSave = null
@@ -117,7 +127,7 @@ class MainActivity : AppCompatActivity() {
                         !getSharedPreferences("bandnews", MODE_PRIVATE).getBoolean("asked", false)) {
                         getSharedPreferences("bandnews", MODE_PRIVATE).edit().putBoolean("asked", true).apply()
                         notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    }
+                    } else askCal()
                 }
                 val req = PeriodicWorkRequestBuilder<BandWorker>(6, TimeUnit.HOURS)
                     .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).build()

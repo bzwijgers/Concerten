@@ -821,7 +821,8 @@ function bandNews() {
     var t60 = iso(new Date(NOW.getTime() + 60 * 864e5)), tix = ticketList().filter(function (c) { return c.d <= t60; }).map(function (c) { var v = venue(c); var tt = travel(v.city);
       return { d: c.d, n: nice(c.n), w: (otherVenue(c) || v).label + ", " + v.city, t: (c.t || "").replace("deuren ", ""), rt: tt !== null ? "± " + fmtT(tt) + " rijden" : "", note: String((marks[c.id] || {}).note || "").slice(0, 300) }; });
     var zl = {}; mine.forEach(function (k) { if (VENUES[k]) zl[k] = VENUES[k].label; });   /* wekelijkse melding 'nieuw in je zalen' */
-    var w = JSON.stringify({ keys: Object.keys(keys).sort(), seen: Object.keys(BNSEEN).concat(skip), tix: tix, zalen: zl }); if (w !== BNWATCH) { BNWATCH = w; try { AndroidApp.setWatch(w); } catch (e) {} } }
+    var cal = ticketList().map(function (c) { var v = venue(c); return { id: c.id, d: c.d, t: ((c.t || "").match(/\d{1,2}:\d\d/) || [""])[0], n: nice(c.n), w: (otherVenue(c) || v).label + (v.city ? ", " + v.city : ""), u: c.u || "" }; });   /* alle kaartjes: voor de agenda van de telefoon */
+    var w = JSON.stringify({ keys: Object.keys(keys).sort(), seen: Object.keys(BNSEEN).concat(skip), tix: tix, zalen: zl, cal: cal }); if (w !== BNWATCH) { BNWATCH = w; try { AndroidApp.setWatch(w); } catch (e) {} } }
   return out;
 }
 function bandNewsSeen(list) { list.forEach(function (x) { BNSEEN[x.c.id] = TODAY; });

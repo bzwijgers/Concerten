@@ -1,9 +1,5 @@
 {
-"_last": [
-"helvete",
-"studiogonz",
-"walhalla"
-],
+"_last": [],
 "ab": {
 "good": 219
 },
@@ -35,11 +31,10 @@
 "good": 7
 },
 "boerderij": {
-"good": 60,
-"since": "2026-11-29"
+"good": 59
 },
 "bolwerk": {
-"good": 47
+"good": 46
 },
 "bos": {
 "good": 26
@@ -87,8 +82,7 @@
 "good": 20
 },
 "dynamo": {
-"good": 38,
-"since": "2026-11-29"
+"good": 37
 },
 "effenaar": {
 "good": 104
@@ -133,7 +127,7 @@
 "good": 0
 },
 "fest_itg": {
-"good": 0
+"good": 1
 },
 "fest_itgwo": {
 "good": 1
@@ -172,7 +166,7 @@
 "good": 1
 },
 "fest_soh": {
-"good": 0
+"good": 1
 },
 "fest_suikerrock": {
 "good": 1
@@ -196,8 +190,7 @@
 "good": 0
 },
 "fluor": {
-"good": 57,
-"since": "2026-11-29"
+"good": 56
 },
 "gashouder": {
 "good": 27
@@ -221,8 +214,7 @@
 "good": 62
 },
 "helvete": {
-"good": 14,
-"since": "2026-11-28"
+"good": 14
 },
 "hof": {
 "good": 24
@@ -313,12 +305,10 @@
 "good": 414
 },
 "patronaat": {
-"good": 135,
-"since": "2026-11-29"
+"good": 134
 },
 "pul": {
-"good": 58,
-"since": "2026-11-29"
+"good": 57
 },
 "qfactory": {
 "good": 34
@@ -348,8 +338,7 @@
 "good": 186
 },
 "studiogonz": {
-"good": 16,
-"since": "2026-11-28"
+"good": 15
 },
 "tbeest": {
 "good": 21
@@ -397,8 +386,7 @@
 "good": 17
 },
 "walhalla": {
-"good": 38,
-"since": "2026-11-28"
+"good": 38
 },
 "worm": {
 "good": 6

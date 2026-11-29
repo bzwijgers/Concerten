@@ -1,7 +1,8 @@
-@bzwijgers, ochtendcontrole 2026-11-25:
+@bzwijgers, ochtendcontrole 2026-11-29:
 
-- **Melkweg**: opgehaald vanuit de cloud (264 concerten) en doorgegeven; de agenda van vanochtend gebruikt die lijst.
-- **Bitterzoet**: levert sinds 17 november geen concerten meer. De website van Bitterzoet geeft nu op elke pagina (ook de voorpagina en de sitemap) "403 Forbidden" terug voor automatische bezoeken. Dat is een blokkade tegen programma's; die ga ik niet omzeilen en andere sites als bron gebruiken mag niet. Ik heb de code dus niet aangepast. De laatst bekende concerten blijven in de agenda staan. Mogelijk helpt het om Bitterzoet te vragen of ze een open agenda of feed hebben, of de zaal toe te voegen aan de lijst die op jouw eigen pc wordt opgehaald.
-- Zelfherstel van vandaag: alleen Concertgebouw (19 concerten via de algemene methode); die werkt, maar een eigen reparatie in de code staat nog open.
+- **Melkweg**: vanochtend opgehaald (254 concerten) en klaargezet voor de update.
+- **Helvete**: de melding was "0 concerten". Ik heb de scraper nagelopen vanuit mijn eigen omgeving en hij werkt gewoon (30 concerten). Er is dus niets aan de pagina veranderd; waarschijnlijk was dit een tijdelijke storing of blokkade van de GitHub-server. Code niet aangepast.
+- **StudioGonz**: zelfde melding, maar de scraper geeft hier 15 concerten met nette titels en datums. Code niet aangepast; ik verwacht dat het morgen vanzelf weer goed gaat.
+- **Theater Walhalla**: foutmelding "Expecting value" (leeg antwoord van de site). Bij mijn test werkt het wel (49 voorstellingen). Waarschijnlijk weigert de site de GitHub-server tijdelijk. Ik heb niets omzeild en niets aangepast.
 
-Alles is in orde, behalve Bitterzoet (geblokkeerd door de site zelf).
+Alle drie de zalen werken buiten GitHub dus wel; als de melding morgen terugkomt, is het een blokkade van GitHub zelf en moet er een andere route komen (bijvoorbeeld ophalen via jouw pc). Verder is alles in orde.

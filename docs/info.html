@@ -113,7 +113,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-.
 <div id="alerts" style="display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,107,107,.45);background:rgba(255,107,107,.08);font-size:13px"></div>
 <script>(function(){try{var u=localStorage.getItem("ca-updated");if(u){var d=new Date(u),M=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],p=function(n){return(n<10?"0":"")+n};
 document.getElementById("upd").textContent=d.getDate()+" "+M[d.getMonth()]+", "+p(d.getHours())+":"+p(d.getMinutes());}}catch(e){}
-var a=/ConcertAgendaApp\/([0-9.]+)/.exec(navigator.userAgent);if(a)document.getElementById("appv").textContent=" · app "+a[1];})();</script>
+var a=/ConcertAgendaApp\/([0-9.]+)/.exec(navigator.userAgent);if(a)document.getElementById("appv").textContent=" · app versie "+a[1];})();</script>
 <h2>Back-up</h2>
 <p>Met <b>synchroniseren</b> (menu ⋯) staan je gegevens al veilig op je eigen GitHub. Een losse back-up kan daarnaast handig zijn, bijvoorbeeld voordat je iets groots verandert.</p>
 <p><button class="bkb" id="bk-make">Back-up maken</button> <label class="bkb">Back-up terugzetten<input type="file" id="bk-restore" accept=".json,application/json,text/plain,application/octet-stream" hidden></label></p>

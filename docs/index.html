@@ -842,7 +842,7 @@ function fitText(el) {
 }
 function openBandNews() {
   var bn = bandNews();
-  $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2 class="bnh">🔔 Nieuw van jouw artiesten</h2><p class="bnp">Afgelopen twee weken aangekondigd, van artiesten die je zag of met een ster of kaartje.</p>' +
+  $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2 class="bnh">🎸 Nieuw van jouw artiesten</h2><p class="bnp">Afgelopen twee weken aangekondigd, van artiesten die je zag of met een ster of kaartje.</p>' +
     bn.map(function (x) { return (x.c.seen ? "" : '<div class="bnwhy">' + esc(x.who) + " · " + esc(x.why) + "</div>") + row(x.c).replace('<span class="bd nw">nieuw</span>', ""); }).join("") +   /* hier is alles nieuw: geen labeltje 'nieuw' */
     '<button class="others" data-bnall style="margin-top:14px">Alles gezien</button></div>';
   showSheet(); $("panel").scrollTop = 0; fitText($("panel").querySelector(".bnh"));
@@ -900,7 +900,7 @@ function renderAgenda() {
   if (!anyFilter()) html += bzReminder();
   if (!st.q.trim()) html += dayCards();
   var bn = bandNews(); if (st.q.trim() || st.venue || st.city) bn = [];   /* altijd rekenen: dit geeft ook je bands door aan de telefoon */
-  if (bn.length) html += '<div class="since"><button data-bandnews class="bn"><b>🔔 Nieuw van jouw artiesten · ' + bn.length + "</b><span>" +
+  if (bn.length) html += '<div class="since"><button data-bandnews class="bn"><b>🎸 Nieuw van jouw artiesten · ' + bn.length + "</b><span>" +
     esc(bn.slice(0, 3).map(function (x) { var d = parse(x.c.d); return x.who + " (" + d.getDate() + " " + MON[d.getMonth()] + yr(x.c.d) + ", " + venue(x.c).label + ")"; }).join(" · ")) + (bn.length > 3 ? " …" : "") +
     '</span></button><button class="x" data-bandnews-off aria-label="Gezien">✕</button></div>';
   var sl = st.sinceList || [];

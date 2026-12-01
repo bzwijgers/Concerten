@@ -890,6 +890,15 @@ function bzReminder() {
       "<li>De pc-taak leest het in; binnen een dag staan de concerten in de agenda.</li></ol>" +
       '<button class="others" data-bzdone>Klaar, gedaan</button></div>' : "");
 }
+/* nieuwe versie van de Android-app: balk bovenaan; tikken = downloaden (via github.com, dan opent de telefoon de download buiten de app) */
+var APKV = null;
+function appVer() { var m = /ConcertAgendaApp\/([0-9.]+)/.exec(navigator.userAgent); return m ? m[1] : ""; }
+function newerVer(a, b) { var x = String(a).split("."), y = String(b).split("."); for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; } return false; }
+function apkBanner() {
+  var have = appVer(); if (!have || !APKV || !newerVer(APKV, have)) return "";
+  return '<div class="since"><a class="bn" style="text-decoration:none" href="https://github.com/bzwijgers/Concerten/raw/main/docs/barrys-concert-agenda.apk"><b>📲 Nieuwe app-versie ' + esc(APKV) + "</b><span>Je hebt " + esc(have) + ". Tik om te downloaden en te installeren.</span></a></div>";
+}
+if (appVer()) fetch("apk.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.v) { APKV = j.v; if (st.tab === "agenda" && ALL.length) render(); } }).catch(function () {});
 function renderAgenda() {
   var list = ALL.filter(function (c) { return c.d >= TODAY && pass(c); });
   var html = "", days = {}, order = [];
@@ -897,7 +906,7 @@ function renderAgenda() {
   var shown = 0;
   if (newVer) html += '<div class="since"><button data-newver><b>↻ Nieuwe versie van de agenda</b><span>Tik om te verversen; je blijft op dezelfde plek.</span></button></div>';
   if (SYNC && SYNC.token && SYNC.err) html += '<div class="since"><button data-syncfix style="border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)"><b style="color:var(--red)">⚠ Synchroniseren werkt niet meer</b><span>' + esc(SYNC.err) + " Tik om het te herstellen.</span></button></div>";
-  if (!anyFilter()) html += bzReminder();
+  if (!anyFilter()) html += bzReminder() + apkBanner();
   if (!st.q.trim()) html += dayCards();
   var bn = bandNews(); if (st.q.trim() || st.venue || st.city) bn = [];   /* altijd rekenen: dit geeft ook je bands door aan de telefoon */
   if (bn.length) html += '<div class="since"><button data-bandnews class="bn"><b>🎸 Nieuw van jouw artiesten · ' + bn.length + "</b><span>" +

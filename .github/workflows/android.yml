@@ -23,7 +23,8 @@ jobs:
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk docs/barrys-concert-agenda.apk
           git config user.name "concert-agenda-bot"; git config user.email "bot@users.noreply.github.com"
-          git add -f docs/barrys-concert-agenda.apk
+          v=$(grep -o 'versionName = "[^"]*"' android/app/build.gradle.kts | cut -d'"' -f2); echo "{\"v\":\"$v\"}" > docs/apk.json   # de app ziet zo dat er een nieuwe versie is
+          git add -f docs/barrys-concert-agenda.apk docs/apk.json
           git diff --cached --quiet || git commit -m "APK bijgewerkt"
           git pull --rebase -q origin main || true
           git push

@@ -23,8 +23,12 @@ import java.util.Locale
 /* Dagelijks (op de achtergrond): nieuw aangekondigde concerten van bands die je zag of waarvoor je interesse hebt.
    De lijst met bands komt van de app zelf (AndroidApp.setWatch); hier alleen de openbare agenda ophalen en vergelijken. */
 class BandWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
-    override fun doWork(): Result {
+    override fun doWork(): Result = try { work() } catch (e: Exception) {   // fout onthouden voor de infopagina
+        applicationContext.getSharedPreferences("bandnews", Context.MODE_PRIVATE).edit().putString("lasterr", e.toString().take(200)).apply(); Result.success()
+    }
+    private fun work(): Result {
         val prefs = applicationContext.getSharedPreferences("bandnews", Context.MODE_PRIVATE)
+        prefs.edit().putString("lastrun", SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(java.util.Date())).apply()   // voor de infopagina
         val watch = prefs.getString("watch", null) ?: return Result.success()
         val w = JSONObject(watch)
         val keys = HashSet<String>(); w.optJSONArray("keys")?.let { for (i in 0 until it.length()) keys.add(it.getString(i)) }
@@ -48,8 +52,8 @@ class BandWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
             val who = names.firstOrNull { normA(it) in keys } ?: continue
             hits.add(id to who.trim() + " · " + dayLabel(d))
         }
-        if (hits.isNotEmpty() && canNotify()) {
-            notify(hits.map { it.second })
+        prefs.edit().putInt("lasthits", hits.size).apply()
+        if (hits.isNotEmpty() && canNotify() && notify(hits.map { it.second })) {
             told.addAll(hits.map { it.first })
             prefs.edit().putStringSet("told", told.filter { it.split("|").getOrElse(1) { "" } >= today }.toSet()).apply()
         }
@@ -59,17 +63,16 @@ class BandWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     private fun canNotify(): Boolean = Build.VERSION.SDK_INT < 33 ||
         applicationContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    private fun notify(lines: List<String>) {
+    private fun notify(lines: List<String>): Boolean {
         val ctx = applicationContext
-        val nm = ctx.getSystemService(NotificationManager::class.java)
-        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(NotificationChannel(CHANNEL, "Nieuw van jouw bands", NotificationManager.IMPORTANCE_DEFAULT))
+        Notify.channel(ctx, CHANNEL, "Nieuw van jouw artiesten", NotificationManager.IMPORTANCE_DEFAULT)
         val open = PendingIntent.getActivity(ctx, 1, Intent(ctx, MainActivity::class.java).putExtra("open", "bandnews").addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val title = if (lines.size == 1) "Nieuw van jouw bands" else "${lines.size} nieuwe concerten van jouw bands"
+        val title = if (lines.size == 1) "Nieuw van jouw artiesten" else "${lines.size} nieuwe concerten van jouw artiesten"
         val style = NotificationCompat.InboxStyle(); lines.take(6).forEach { style.addLine(it) }; if (lines.size > 6) style.setSummaryText("en nog ${lines.size - 6}")
-        val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_stat_guitar).setContentTitle(title).setContentText(lines.first())
-            .setStyle(style).setContentIntent(open).setAutoCancel(true).build()
-        try { NotificationManagerCompat.from(ctx).notify(42, n) } catch (e: SecurityException) { }
+        val b = NotificationCompat.Builder(ctx, CHANNEL).setContentTitle(title).setContentText(lines.first())
+            .setStyle(style).setContentIntent(open).setAutoCancel(true)
+        return Notify.send(ctx, 42, b)
     }
 
     private fun fetch(u: String): String {

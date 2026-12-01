@@ -119,6 +119,27 @@ class MainActivity : AppCompatActivity() {
             @JavascriptInterface fun shareText(text: String) {
                 runOnUiThread { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Delen")) }
             }
+            // infopagina: werken de meldingen? (toestemming, laatste controle, laatste melding, fout)
+            @JavascriptInterface fun notifStatus(): String {
+                val p = getSharedPreferences("bandnews", MODE_PRIVATE)
+                return org.json.JSONObject().put("aan", Notify.allowed(this@MainActivity)).put("agenda", CalendarSync.allowed(this@MainActivity))
+                    .put("run", p.getString("lastrun", "")).put("hits", p.getInt("lasthits", -1)).put("note", p.getString("lastnote", "")).put("err", p.getString("lasterr", "")).toString()
+            }
+            @JavascriptInterface fun testNotify() {
+                runOnUiThread {
+                    if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) { notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS); return@runOnUiThread }
+                    Notify.channel(this@MainActivity, BandWorker.CHANNEL, "Nieuw van jouw artiesten", android.app.NotificationManager.IMPORTANCE_DEFAULT)
+                    Notify.send(this@MainActivity, 45, androidx.core.app.NotificationCompat.Builder(this@MainActivity, BandWorker.CHANNEL)
+                        .setContentTitle("Testmelding").setContentText("Zo zien de meldingen van je concertagenda eruit 🎸").setAutoCancel(true))
+                }
+            }
+            @JavascriptInterface fun notifSettings() {
+                runOnUiThread { try { startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)) } catch (e: Exception) { } }
+            }
+            @JavascriptInterface fun checkNow() {   // nu meteen naar nieuwe concerten kijken (in plaats van op de volgende ronde te wachten)
+                WorkManager.getInstance(this@MainActivity).enqueue(androidx.work.OneTimeWorkRequestBuilder<BandWorker>()
+                    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).build())
+            }
             // lijst met jouw bands (die je zag of met interesse) en wat je al gezien hebt; de achtergrondtaak kijkt elke 6 uur naar nieuwe concerten
             @JavascriptInterface fun setWatch(json: String) {
                 getSharedPreferences("bandnews", MODE_PRIVATE).edit().putString("watch", json).apply()

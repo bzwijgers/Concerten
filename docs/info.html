@@ -114,6 +114,15 @@ h1{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-.
 <script>(function(){try{var u=localStorage.getItem("ca-updated");if(u){var d=new Date(u),M=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],p=function(n){return(n<10?"0":"")+n};
 document.getElementById("upd").textContent=d.getDate()+" "+M[d.getMonth()]+", "+p(d.getHours())+":"+p(d.getMinutes());}}catch(e){}
 var a=/ConcertAgendaApp\/([0-9.]+)/.exec(navigator.userAgent);if(a)document.getElementById("appv").textContent=" · app versie "+a[1];})();</script>
+<div id="notif" style="display:none"><h2>Meldingen</h2><p class="rooms" id="nstat"></p>
+<p><button class="bkb" id="n-test">Stuur testmelding</button> <button class="bkb" id="n-now">Nu kijken</button> <button class="bkb" id="n-set">Instellingen</button></p></div>
+<script>(function(){var A=window.AndroidApp;if(!A||!A.notifStatus)return;document.getElementById("notif").style.display="";
+var M=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],f=function(t){var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(t||"");return m?(+m[3])+" "+M[+m[2]-1]+", "+m[4]+(t.length>16?t.slice(16):""):"nog niet"};
+function show(){var j={};try{j=JSON.parse(A.notifStatus())}catch(e){}
+document.getElementById("nstat").innerHTML=(j.aan?"Meldingen staan <b>aan</b>":"Meldingen staan <b style=\"color:#c0392b\">uit</b>: tik op Instellingen en zet ze aan")+"<br>Laatst gekeken: "+f(j.run)+(j.hits>=0?" · "+j.hits+" nieuw":"")+"<br>Laatste melding: "+f(j.note)+(j.err?"<br>Fout: "+j.err.replace(/</g,"&lt;"):"")+(j.agenda?"<br>Kaartjes in je agenda: aan":"")}
+show();document.getElementById("n-test").onclick=function(){A.testNotify();setTimeout(show,800)};
+document.getElementById("n-now").onclick=function(){A.checkNow();document.getElementById("nstat").insertAdjacentHTML("beforeend","<br>Bezig met kijken… (even geduld, dan opnieuw openen)")};
+document.getElementById("n-set").onclick=function(){A.notifSettings()};})();</script>
 <h2>Back-up</h2>
 <p>Met <b>synchroniseren</b> (menu ⋯) staan je gegevens al veilig op je eigen GitHub. Een losse back-up kan daarnaast handig zijn, bijvoorbeeld voordat je iets groots verandert.</p>
 <p><button class="bkb" id="bk-make">Back-up maken</button> <label class="bkb">Back-up terugzetten<input type="file" id="bk-restore" accept=".json,application/json,text/plain,application/octet-stream" hidden></label></p>

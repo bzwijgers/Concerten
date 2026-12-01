@@ -51,9 +51,9 @@ class VenueWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) 
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val title = if (total == 1) "1 nieuw concert in je zalen" else "$total nieuwe concerten in je zalen"
         val style = NotificationCompat.InboxStyle(); lines.take(7).forEach { style.addLine(it) }; if (lines.size > 7) style.setSummaryText("en nog ${lines.size - 7} zalen")
-        val n = NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_stat_guitar).setContentTitle(title)
-            .setContentText(lines.take(3).joinToString(" · ")).setStyle(style).setContentIntent(open).setAutoCancel(true).build()
-        try { NotificationManagerCompat.from(ctx).notify(44, n) } catch (e: SecurityException) { }
+        val n = NotificationCompat.Builder(ctx, CHANNEL).setContentTitle(title)
+            .setContentText(lines.take(3).joinToString(" · ")).setStyle(style).setContentIntent(open).setAutoCancel(true)
+        if (!Notify.send(ctx, 44, n)) return Result.success()
         prefs.edit().putString("zalenlast", today).apply()
         return Result.success()
     }

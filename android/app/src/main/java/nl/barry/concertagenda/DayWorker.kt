@@ -43,7 +43,7 @@ class DayWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
             .setContentText(if (lines.size == 1) lines[0].second else lines.joinToString(" · ") { it.first }).setContentIntent(open).setAutoCancel(true)
         if (lines.size > 1) { val st = NotificationCompat.InboxStyle(); lines.forEach { st.addLine(it.first + " — " + it.second) }; b.setStyle(st) }
         else if (note.isNotEmpty()) b.setStyle(NotificationCompat.BigTextStyle().bigText(lines[0].second + "\n✎ " + note))   // je notitie (parkeren, trein, met wie)
-        try { NotificationManagerCompat.from(ctx).notify(43, b.build()) } catch (e: SecurityException) { }
+        if (!Notify.send(ctx, 43, b)) return Result.success()
         told.add(d)
         prefs.edit().putStringSet("daytold", told.filter { it >= d.take(4) + "-01-01" }.toSet()).apply()
         return Result.success()

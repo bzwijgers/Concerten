@@ -1,7 +1,7 @@
 {
 "_last": [],
 "ab": {
-"good": 220
+"good": 219
 },
 "acu": {
 "good": 12
@@ -25,7 +25,7 @@
 "good": 65
 },
 "bird": {
-"good": 19
+"good": 20
 },
 "bitterzoet": {
 "good": 7
@@ -40,7 +40,7 @@
 "good": 26
 },
 "bosuil": {
-"good": 58
+"good": 57
 },
 "botanique": {
 "good": 3
@@ -73,13 +73,13 @@
 "good": 47
 },
 "depot": {
-"good": 92
+"good": 91
 },
 "doornroosje": {
-"good": 177
+"good": 176
 },
 "druckluft": {
-"good": 20
+"good": 21
 },
 "dynamo": {
 "good": 36
@@ -91,7 +91,7 @@
 "good": 55
 },
 "engel": {
-"good": 94
+"good": 93
 },
 "fest_alcatraz": {
 "good": 1
@@ -196,10 +196,10 @@
 "good": 28
 },
 "gebouwt": {
-"good": 57
+"good": 58
 },
 "gigant": {
-"good": 33
+"good": 32
 },
 "grenswerk": {
 "good": 48
@@ -211,10 +211,10 @@
 "good": 104
 },
 "helling": {
-"good": 61
+"good": 60
 },
 "helvete": {
-"good": 15
+"good": 17
 },
 "hof": {
 "good": 23
@@ -232,7 +232,7 @@
 "good": 55
 },
 "kroepoek": {
-"good": 24
+"good": 23
 },
 "kulttempel": {
 "good": 52
@@ -268,13 +268,13 @@
 "good": 137
 },
 "mezz": {
-"good": 131
+"good": 130
 },
 "musicon": {
 "good": 48
 },
 "muziekgieterij": {
-"good": 86
+"good": 85
 },
 "n9": {
 "good": 15
@@ -290,32 +290,31 @@
 "good": 137
 },
 "occii": {
-"good": 15
+"good": 16
 },
 "olt": {
 "good": 4
 },
 "p3": {
-"good": 56,
-"since": "2026-11-30"
+"good": 56
 },
 "paard": {
-"good": 132
+"good": 131
 },
 "paradiso": {
-"good": 416
+"good": 414
 },
 "patronaat": {
 "good": 135
 },
 "pul": {
-"good": 56
+"good": 55
 },
 "qfactory": {
 "good": 34
 },
 "reflektor": {
-"good": 64
+"good": 65
 },
 "roma": {
 "good": 20
@@ -330,22 +329,22 @@
 "good": 53
 },
 "sounddog": {
-"good": 20
+"good": 21
 },
 "sowhat": {
 "good": 24
 },
 "spot": {
-"good": 185
+"good": 184
 },
 "studiogonz": {
 "good": 15
 },
 "tbeest": {
-"good": 22
+"good": 23
 },
 "ticketmaster": {
-"good": 685
+"good": 684
 },
 "tivoli": {
 "good": 324
@@ -354,7 +353,7 @@
 "good": 8
 },
 "trix": {
-"good": 96
+"good": 94
 },
 "turbinenhalle": {
 "good": 42
@@ -378,7 +377,7 @@
 "good": 24
 },
 "vorst": {
-"good": 61
+"good": 62
 },
 "vorstin": {
 "good": 63

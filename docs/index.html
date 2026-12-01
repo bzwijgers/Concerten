@@ -430,7 +430,7 @@ function actKeys(c) {
 }
 /* de bands van een concert om op te tikken: 'Brian Fallon & The Painkillers + Chris Farren' -> twee namen (& blijft heel) */
 function bandsOf(c) {
-  var head = nice(String(c.n)).split(/\s+[-–—]\s+|:\s+/)[0];
+  var head = nice(String(c.n)).split(/\s+[-–—]\s+|:\s+/)[0].replace(/^(?:an?\s+)?(?:(?:intimate|special|acoustic|exclusive)\s+)?(?:evening|night|avond)\s+(?:with|met)\s+/i, "");   /* 'An Evening With Nicko McBrain' -> Nicko McBrain */
   return head.split(/\s+(?:\+|w\/|with|met|x|support:?|feat\.?|ft\.?)\s+|\s*[,/|]\s+/i).map(function (x) { return x.replace(/\s*\((?:[A-Z]{2,3}|[a-z]{2})\)\s*$/, "").trim(); })
     .filter(function (x) { return x.length > 1 && !SEEN_STOP.test(normA(x)); });
 }
@@ -458,7 +458,7 @@ function openBand(name) {
    gesplitst op +, &, ',', w/, with, met; losse woorden als 'live' of 'band' tellen niet */
 /* tribute-acts horen niet bij de echte artiest: niet als 'die zag je al', niet bij hun concerten, niet in de zoekresultaten op die artiest */
 var TRIB = /\b(tribute|tributeband|eerbetoon|hommage|homage|salute to|plays the music of|the music of|celebrating the music|a celebration of)\b/i;
-var SEEN_STOP = /^(live|band|live band|full band|with band|met band|friends|special guests?|guests?|support|tour|solo|acoustic|unplugged|trio|quartet|kwartet|quintet|orchestra|orkest|dj|dj set|x|en|and|more|e a|ea|try out|tryout|premiere|release|album release|europe|europe tour|world tour)$/;
+var SEEN_STOP = /^(an evening|evening|a night|night|an intimate evening|avond|live|band|live band|full band|with band|met band|friends|special guests?|guests?|support|tour|solo|acoustic|unplugged|trio|quartet|kwartet|quintet|orchestra|orkest|dj|dj set|x|en|and|more|e a|ea|try out|tryout|premiere|release|album release|europe|europe tour|world tour)$/;
 function seenOf(c) {
   var t = String(c.n), whole = akaA(normA(t)), best = null;
   if (TRIB.test(t)) { var ow = SEEN[whole]; return ow ? { n: ow.n, last: ow.last, x: ow.x, a: t.trim() } : null; }   /* tribute: telt niet als de echte artiest */

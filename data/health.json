@@ -1,7 +1,7 @@
 {
 "_last": [],
 "ab": {
-"good": 207
+"good": 218
 },
 "acu": {
 "good": 11
@@ -40,7 +40,7 @@
 "good": 27
 },
 "bosuil": {
-"good": 57
+"good": 56
 },
 "botanique": {
 "good": 3
@@ -61,10 +61,10 @@
 "good": 14
 },
 "cinetol": {
-"good": 48
+"good": 47
 },
 "concertgebouw": {
-"good": 22
+"good": 23
 },
 "corneel": {
 "good": 25
@@ -73,16 +73,16 @@
 "good": 49
 },
 "depot": {
-"good": 92
+"good": 91
 },
 "doornroosje": {
-"good": 179
+"good": 178
 },
 "druckluft": {
 "good": 21
 },
 "dynamo": {
-"good": 37
+"good": 33
 },
 "effenaar": {
 "good": 105
@@ -208,7 +208,7 @@
 "good": 67
 },
 "hedon": {
-"good": 104
+"good": 103
 },
 "helling": {
 "good": 61
@@ -268,13 +268,13 @@
 "good": 140
 },
 "mezz": {
-"good": 132
+"good": 131
 },
 "musicon": {
 "good": 49
 },
 "muziekgieterij": {
-"good": 85
+"good": 84
 },
 "n9": {
 "good": 15
@@ -299,13 +299,13 @@
 "good": 56
 },
 "paard": {
-"good": 134
+"good": 133
 },
 "paradiso": {
-"good": 420
+"good": 417
 },
 "patronaat": {
-"good": 140
+"good": 139
 },
 "pul": {
 "good": 58
@@ -335,7 +335,7 @@
 "good": 24
 },
 "spot": {
-"good": 185
+"good": 184
 },
 "studiogonz": {
 "good": 15
@@ -377,7 +377,7 @@
 "good": 24
 },
 "vorst": {
-"good": 62
+"good": 61
 },
 "vorstin": {
 "good": 63
@@ -389,6 +389,6 @@
 "good": 38
 },
 "worm": {
-"good": 8
+"good": 7
 }
 }

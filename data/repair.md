@@ -1,8 +1,6 @@
-@bzwijgers, ochtendcontrole 2026-11-29:
+@bzwijgers, ochtendcontrole 2026-12-04:
 
-- **Melkweg**: vanochtend opgehaald (254 concerten) en klaargezet voor de update.
-- **Helvete**: de melding was "0 concerten". Ik heb de scraper nagelopen vanuit mijn eigen omgeving en hij werkt gewoon (30 concerten). Er is dus niets aan de pagina veranderd; waarschijnlijk was dit een tijdelijke storing of blokkade van de GitHub-server. Code niet aangepast.
-- **StudioGonz**: zelfde melding, maar de scraper geeft hier 15 concerten met nette titels en datums. Code niet aangepast; ik verwacht dat het morgen vanzelf weer goed gaat.
-- **Theater Walhalla**: foutmelding "Expecting value" (leeg antwoord van de site). Bij mijn test werkt het wel (49 voorstellingen). Waarschijnlijk weigert de site de GitHub-server tijdelijk. Ik heb niets omzeild en niets aangepast.
+- **N9 (Eeklo)**: levert 0 concerten. De site n9.be heeft sinds kort een "Human verification"-scherm (Anubis) voor bezoekers die geen mens zijn. Dat omzeilen mag niet volgens jouw regels, dus ik heb de code niet aangepast. De laatst bekende N9-concerten blijven in de agenda staan. Misschien kun je N9 vragen of er een open agenda-feed bestaat, of het via je eigen pc laten ophalen.
+- Melkweg is vanochtend gewoon opgehaald (255 concerten).
 
-Alle drie de zalen werken buiten GitHub dus wel; als de melding morgen terugkomt, is het een blokkade van GitHub zelf en moet er een andere route komen (bijvoorbeeld ophalen via jouw pc). Verder is alles in orde.
+Niet alles is in orde: alleen N9 blijft voorlopig stuk.

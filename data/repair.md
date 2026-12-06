@@ -1,6 +1,6 @@
-@bzwijgers, ochtendcontrole 2026-12-05:
+@bzwijgers, ochtendcontrole 2026-12-06:
 
-- **N9 (Eeklo)**: levert nog steeds 0 concerten. De site n9.be laat alleen bezoekers door die een "Human verification"-scherm (Anubis) doorstaan. Dat omzeilen mag niet volgens jouw regels, dus ik heb de code niet aangepast. De laatst bekende N9-concerten blijven in de agenda staan. Misschien kun je N9 vragen om een open agenda-feed, of het via je eigen pc laten ophalen.
-- Melkweg is vanochtend gewoon opgehaald (258 concerten).
+- **N9** (Eeklo): de site heeft sinds 3 december een "Checking if you're human"-controle (Anubis) voor bezoekers die geen gewone browser zijn. Daardoor haalt de scraper 0 concerten op. Zo'n beveiliging omzeil ik niet, dus ik heb niets aangepast. De laatst bekende N9-concerten blijven in de agenda staan. Mogelijke oplossing: N9 vragen of ze de agenda-pagina (of een feed) vrij willen geven, of de agenda handmatig bijhouden.
+- Melkweg is vanochtend gewoon opgehaald (252 concerten).
 
-Niet alles is in orde: alleen N9 blijft voorlopig stuk.
+Alles is in orde, behalve N9.

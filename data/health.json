@@ -45,7 +45,7 @@
 "good": 56
 },
 "botanique": {
-"good": 1
+"good": 3
 },
 "bridges": {
 "good": 21
@@ -231,7 +231,7 @@
 "good": 10
 },
 "kreun": {
-"good": 53
+"good": 52
 },
 "kroepoek": {
 "good": 22
@@ -258,7 +258,7 @@
 "good": 0
 },
 "manifesto": {
-"good": 15
+"good": 14
 },
 "meester": {
 "good": 16
@@ -299,7 +299,7 @@
 "good": 5
 },
 "p3": {
-"good": 56
+"good": 57
 },
 "paard": {
 "good": 125
@@ -368,7 +368,7 @@
 "good": 14
 },
 "vera": {
-"good": 49
+"good": 50
 },
 "victorie": {
 "good": 93
@@ -386,7 +386,7 @@
 "good": 63
 },
 "w2": {
-"good": 18
+"good": 19
 },
 "walhalla": {
 "good": 38

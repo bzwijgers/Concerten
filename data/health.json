@@ -3,10 +3,10 @@
 "n9"
 ],
 "ab": {
-"good": 206
+"good": 207
 },
 "acu": {
-"good": 9
+"good": 10
 },
 "afasdome": {
 "good": 30
@@ -196,7 +196,7 @@
 "good": 53
 },
 "gashouder": {
-"good": 23
+"good": 24
 },
 "gebouwt": {
 "good": 58
@@ -277,14 +277,14 @@
 "good": 45
 },
 "muziekgieterij": {
-"good": 81
+"good": 82
 },
 "n9": {
 "good": 16,
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 84
+"good": 85
 },
 "nobel": {
 "good": 96
@@ -297,7 +297,7 @@
 "good": 18
 },
 "olt": {
-"good": 5
+"good": 8
 },
 "p3": {
 "good": 56
@@ -306,7 +306,7 @@
 "good": 127
 },
 "paradiso": {
-"good": 406
+"good": 407
 },
 "patronaat": {
 "good": 139

@@ -3,7 +3,7 @@
 "n9"
 ],
 "ab": {
-"good": 207
+"good": 206
 },
 "acu": {
 "good": 9
@@ -15,7 +15,8 @@
 "good": 12
 },
 "amare": {
-"good": 24
+"good": 24,
+"since": "2026-12-07"
 },
 "annabel": {
 "good": 6
@@ -33,7 +34,7 @@
 "good": 7
 },
 "boerderij": {
-"good": 61
+"good": 62
 },
 "bolwerk": {
 "good": 44
@@ -51,34 +52,34 @@
 "good": 20
 },
 "burgerweeshuis": {
-"good": 48
+"good": 49
 },
 "cacao": {
 "good": 20
 },
 "capsloc": {
-"good": 10
+"good": 11
 },
 "casino": {
-"good": 12
+"good": 13
 },
 "cinetol": {
-"good": 47
+"good": 48
 },
 "concertgebouw": {
 "good": 22
 },
 "corneel": {
-"good": 23
+"good": 24
 },
 "dbs": {
-"good": 48
+"good": 53
 },
 "depot": {
-"good": 87
+"good": 88
 },
 "doornroosje": {
-"good": 182
+"good": 183
 },
 "druckluft": {
 "good": 19
@@ -147,7 +148,7 @@
 "good": 1
 },
 "fest_lowlands": {
-"good": 0
+"good": 1
 },
 "fest_motel": {
 "good": 1
@@ -162,7 +163,7 @@
 "good": 1
 },
 "fest_pukkelpop": {
-"good": 1
+"good": 0
 },
 "fest_roadburn": {
 "good": 1
@@ -201,19 +202,19 @@
 "good": 58
 },
 "gigant": {
-"good": 32
+"good": 33
 },
 "grenswerk": {
 "good": 48
 },
 "ha": {
-"good": 64
+"good": 62
 },
 "hedon": {
-"good": 104
+"good": 106
 },
 "helling": {
-"good": 59
+"good": 60
 },
 "helvete": {
 "good": 16
@@ -225,13 +226,13 @@
 "good": 37
 },
 "kade": {
-"good": 7
+"good": 11
 },
 "klokgebouw": {
 "good": 10
 },
 "kreun": {
-"good": 52
+"good": 53
 },
 "kroepoek": {
 "good": 21
@@ -249,7 +250,7 @@
 "good": 11
 },
 "lottoarena": {
-"good": 25
+"good": 29
 },
 "luxor": {
 "good": 116
@@ -267,10 +268,10 @@
 "good": 252
 },
 "metropool": {
-"good": 136
+"good": 137
 },
 "mezz": {
-"good": 131
+"good": 134
 },
 "musicon": {
 "good": 45
@@ -286,7 +287,7 @@
 "good": 84
 },
 "nobel": {
-"good": 95
+"good": 96
 },
 "nor": {},
 "o13": {
@@ -302,28 +303,28 @@
 "good": 56
 },
 "paard": {
-"good": 124
+"good": 127
 },
 "paradiso": {
-"good": 403
+"good": 406
 },
 "patronaat": {
-"good": 136
+"good": 139
 },
 "pul": {
-"good": 55
+"good": 56
 },
 "qfactory": {
-"good": 34
+"good": 33
 },
 "reflektor": {
-"good": 63
+"good": 64
 },
 "roma": {
-"good": 20
+"good": 19
 },
 "rotown": {
-"good": 115
+"good": 116
 },
 "rwa": {
 "good": 25
@@ -338,16 +339,16 @@
 "good": 23
 },
 "spot": {
-"good": 179
+"good": 180
 },
 "studiogonz": {
 "good": 14
 },
 "tbeest": {
-"good": 23
+"good": 22
 },
 "ticketmaster": {
-"good": 693
+"good": 699
 },
 "tivoli": {
 "good": 324
@@ -383,7 +384,7 @@
 "good": 62
 },
 "vorstin": {
-"good": 62
+"good": 63
 },
 "w2": {
 "good": 19

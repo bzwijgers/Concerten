@@ -1,9 +1,10 @@
 {
 "_last": [
+"amare",
 "n9"
 ],
 "ab": {
-"good": 207
+"good": 210
 },
 "acu": {
 "good": 10
@@ -25,7 +26,7 @@
 "good": 31
 },
 "bibelot": {
-"good": 67
+"good": 62
 },
 "bird": {
 "good": 17
@@ -76,7 +77,7 @@
 "good": 53
 },
 "depot": {
-"good": 88
+"good": 86
 },
 "doornroosje": {
 "good": 183
@@ -94,7 +95,7 @@
 "good": 54
 },
 "engel": {
-"good": 90
+"good": 89
 },
 "fest_alcatraz": {
 "good": 1
@@ -199,7 +200,7 @@
 "good": 24
 },
 "gebouwt": {
-"good": 58
+"good": 60
 },
 "gigant": {
 "good": 33
@@ -211,10 +212,10 @@
 "good": 62
 },
 "hedon": {
-"good": 106
+"good": 105
 },
 "helling": {
-"good": 60
+"good": 59
 },
 "helvete": {
 "good": 16
@@ -241,7 +242,7 @@
 "good": 51
 },
 "lantaren": {
-"good": 65
+"good": 64
 },
 "littledevil": {
 "good": 17
@@ -250,10 +251,10 @@
 "good": 11
 },
 "lottoarena": {
-"good": 29
+"good": 30
 },
 "luxor": {
-"good": 116
+"good": 117
 },
 "maassilo": {
 "good": 0
@@ -271,13 +272,13 @@
 "good": 137
 },
 "mezz": {
-"good": 134
+"good": 135
 },
 "musicon": {
-"good": 45
+"good": 44
 },
 "muziekgieterij": {
-"good": 82
+"good": 85
 },
 "n9": {
 "good": 16,
@@ -287,14 +288,14 @@
 "good": 85
 },
 "nobel": {
-"good": 96
+"good": 97
 },
 "nor": {},
 "o13": {
-"good": 137
+"good": 136
 },
 "occii": {
-"good": 18
+"good": 17
 },
 "olt": {
 "good": 8
@@ -303,16 +304,16 @@
 "good": 56
 },
 "paard": {
-"good": 127
+"good": 126
 },
 "paradiso": {
-"good": 407
+"good": 405
 },
 "patronaat": {
 "good": 139
 },
 "pul": {
-"good": 56
+"good": 57
 },
 "qfactory": {
 "good": 33
@@ -336,10 +337,10 @@
 "good": 20
 },
 "sowhat": {
-"good": 23
+"good": 24
 },
 "spot": {
-"good": 180
+"good": 178
 },
 "studiogonz": {
 "good": 14
@@ -348,7 +349,7 @@
 "good": 22
 },
 "ticketmaster": {
-"good": 699
+"good": 696
 },
 "tivoli": {
 "good": 324
@@ -372,7 +373,7 @@
 "good": 50
 },
 "victorie": {
-"good": 91
+"good": 90
 },
 "vierad": {
 "good": 14
@@ -384,7 +385,7 @@
 "good": 62
 },
 "vorstin": {
-"good": 63
+"good": 62
 },
 "w2": {
 "good": 19

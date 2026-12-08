@@ -1,6 +1,8 @@
-@bzwijgers, ochtendcontrole 2026-12-07:
+@bzwijgers, ochtendcontrole 2026-12-08:
 
-- **Melkweg**: vanochtend opnieuw opgehaald (248 concerten) en in de agenda gezet.
-- **N9 (Eeklo)**: levert sinds 3 december geen concerten meer. De website heeft nu een controle "Checking if you're human" (Anubis) die automatische bezoekers tegenhoudt. Dat omzeil ik niet, dus ik heb de code niet aangepast. De laatst bekende concerten blijven in de agenda staan. Mogelijke oplossing: N9 vragen of ze een open agenda-feed hebben, of N9 later op je eigen pc laten ophalen.
+- **Melkweg**: vanochtend vanuit mijn eigen omgeving opgehaald (252 concerten) en klaargezet voor de update. Dat is gelukt.
+- **Amare**: de website geeft een "403 Forbidden" omdat er een beveiliging (Bunny Shield) voor staat die controleert of je een echte bezoeker bent. Die beveiliging omzeil ik niet, dus ik heb niets aan de code veranderd. De laatst bekende concerten blijven in de agenda staan. Oplossing kan alleen via Amare zelf of via een ophaalmanier die zij toestaan.
+- **N9**: de agendapagina toont nu een "Human verification"-scherm (Anubis) in plaats van de agenda, daarom zijn er 0 concerten. Ook die beveiliging omzeil ik niet; code ongewijzigd. De laatst bekende concerten blijven staan.
+- Geen zalen die zichzelf vandaag hebben hersteld.
 
-Verder is alles in orde, behalve N9.
+Let op: Amare en N9 hebben jouw aandacht nodig (of een besluit om ze via de eigen pc op te halen).

@@ -23,13 +23,13 @@
 "good": 6
 },
 "baroeg": {
-"good": 31
+"good": 32
 },
 "bibelot": {
 "good": 67
 },
 "bird": {
-"good": 19
+"good": 21
 },
 "bitterzoet": {
 "good": 7
@@ -38,7 +38,7 @@
 "good": 62
 },
 "bolwerk": {
-"good": 44
+"good": 45
 },
 "bos": {
 "good": 20
@@ -74,13 +74,13 @@
 "good": 26
 },
 "dbs": {
-"good": 53
+"good": 54
 },
 "depot": {
 "good": 86
 },
 "doornroosje": {
-"good": 185
+"good": 186
 },
 "druckluft": {
 "good": 19
@@ -218,7 +218,7 @@
 "good": 59
 },
 "helvete": {
-"good": 18
+"good": 19
 },
 "hof": {
 "good": 20
@@ -254,13 +254,13 @@
 "good": 32
 },
 "luxor": {
-"good": 119
+"good": 120
 },
 "maassilo": {
 "good": 0
 },
 "manifesto": {
-"good": 14
+"good": 13
 },
 "meester": {
 "good": 16
@@ -304,16 +304,16 @@
 "good": 56
 },
 "paard": {
-"good": 127
+"good": 128
 },
 "paradiso": {
-"good": 410
+"good": 412
 },
 "patronaat": {
 "good": 141
 },
 "pul": {
-"good": 56
+"good": 57
 },
 "qfactory": {
 "good": 33
@@ -343,13 +343,13 @@
 "good": 181
 },
 "studiogonz": {
-"good": 14
+"good": 15
 },
 "tbeest": {
 "good": 23
 },
 "ticketmaster": {
-"good": 703
+"good": 702
 },
 "tivoli": {
 "good": 324
@@ -382,7 +382,7 @@
 "good": 24
 },
 "vorst": {
-"good": 61
+"good": 62
 },
 "vorstin": {
 "good": 64

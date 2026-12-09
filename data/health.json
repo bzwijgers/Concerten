@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 200
+"good": 209
 },
 "acu": {
 "good": 9
@@ -65,7 +65,7 @@
 "good": 14
 },
 "cinetol": {
-"good": 49
+"good": 48
 },
 "concertgebouw": {
 "good": 22
@@ -77,7 +77,7 @@
 "good": 54
 },
 "depot": {
-"good": 92
+"good": 91
 },
 "doornroosje": {
 "good": 185
@@ -266,7 +266,7 @@
 "good": 16
 },
 "melkweg": {
-"good": 256
+"good": 246
 },
 "metropool": {
 "good": 140
@@ -304,7 +304,7 @@
 "good": 56
 },
 "paard": {
-"good": 130
+"good": 129
 },
 "paradiso": {
 "good": 418
@@ -349,7 +349,7 @@
 "good": 23
 },
 "ticketmaster": {
-"good": 700
+"good": 702
 },
 "tivoli": {
 "good": 324
@@ -361,7 +361,8 @@
 "good": 113
 },
 "turbinenhalle": {
-"good": 36
+"good": 37,
+"since": "2026-12-09"
 },
 "v11": {
 "good": 16

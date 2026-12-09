@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 210
+"good": 211
 },
 "acu": {
 "good": 10
@@ -20,28 +20,28 @@
 "since": "2026-12-07"
 },
 "annabel": {
-"good": 6
+"good": 7
 },
 "baroeg": {
-"good": 32
+"good": 34
 },
 "bibelot": {
 "good": 67
 },
 "bird": {
-"good": 20
+"good": 21
 },
 "bitterzoet": {
 "good": 7
 },
 "boerderij": {
-"good": 62
+"good": 64
 },
 "bolwerk": {
 "good": 45
 },
 "bos": {
-"good": 20
+"good": 21
 },
 "bosuil": {
 "good": 57
@@ -53,7 +53,7 @@
 "good": 20
 },
 "burgerweeshuis": {
-"good": 50
+"good": 51
 },
 "cacao": {
 "good": 20
@@ -65,7 +65,7 @@
 "good": 14
 },
 "cinetol": {
-"good": 47
+"good": 49
 },
 "concertgebouw": {
 "good": 22
@@ -77,22 +77,22 @@
 "good": 54
 },
 "depot": {
-"good": 85
+"good": 92
 },
 "doornroosje": {
-"good": 183
+"good": 185
 },
 "druckluft": {
 "good": 19
 },
 "dynamo": {
-"good": 36
+"good": 39
 },
 "effenaar": {
-"good": 101
+"good": 102
 },
 "ekko": {
-"good": 57
+"good": 58
 },
 "engel": {
 "good": 89
@@ -212,7 +212,7 @@
 "good": 65
 },
 "hedon": {
-"good": 107
+"good": 109
 },
 "helling": {
 "good": 59
@@ -224,7 +224,7 @@
 "good": 19
 },
 "iduna": {
-"good": 38
+"good": 39
 },
 "kade": {
 "good": 11
@@ -251,10 +251,10 @@
 "good": 11
 },
 "lottoarena": {
-"good": 32
+"good": 33
 },
 "luxor": {
-"good": 119
+"good": 122
 },
 "maassilo": {
 "good": 0
@@ -269,13 +269,13 @@
 "good": 256
 },
 "metropool": {
-"good": 138
+"good": 140
 },
 "mezz": {
-"good": 137
+"good": 138
 },
 "musicon": {
-"good": 46
+"good": 49
 },
 "muziekgieterij": {
 "good": 84
@@ -285,14 +285,14 @@
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 88
+"good": 90
 },
 "nobel": {
-"good": 97
+"good": 99
 },
 "nor": {},
 "o13": {
-"good": 136
+"good": 137
 },
 "occii": {
 "good": 18
@@ -304,28 +304,28 @@
 "good": 56
 },
 "paard": {
-"good": 128
+"good": 130
 },
 "paradiso": {
-"good": 409
+"good": 418
 },
 "patronaat": {
-"good": 141
+"good": 143
 },
 "pul": {
-"good": 56
+"good": 58
 },
 "qfactory": {
-"good": 33
+"good": 34
 },
 "reflektor": {
-"good": 64
+"good": 66
 },
 "roma": {
-"good": 19
+"good": 20
 },
 "rotown": {
-"good": 117
+"good": 122
 },
 "rwa": {
 "good": 25
@@ -340,7 +340,7 @@
 "good": 24
 },
 "spot": {
-"good": 179
+"good": 182
 },
 "studiogonz": {
 "good": 15
@@ -373,7 +373,7 @@
 "good": 50
 },
 "victorie": {
-"good": 91
+"good": 93
 },
 "vierad": {
 "good": 14
@@ -385,7 +385,7 @@
 "good": 61
 },
 "vorstin": {
-"good": 64
+"good": 66
 },
 "w2": {
 "good": 19
@@ -394,6 +394,6 @@
 "good": 38
 },
 "worm": {
-"good": 5
+"good": 9
 }
 }

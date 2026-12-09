@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 212
+"good": 210
 },
 "acu": {
 "good": 10
@@ -29,7 +29,7 @@
 "good": 67
 },
 "bird": {
-"good": 21
+"good": 20
 },
 "bitterzoet": {
 "good": 7
@@ -65,7 +65,7 @@
 "good": 14
 },
 "cinetol": {
-"good": 48
+"good": 47
 },
 "concertgebouw": {
 "good": 22
@@ -77,10 +77,10 @@
 "good": 54
 },
 "depot": {
-"good": 86
+"good": 85
 },
 "doornroosje": {
-"good": 186
+"good": 183
 },
 "druckluft": {
 "good": 19
@@ -212,7 +212,7 @@
 "good": 65
 },
 "hedon": {
-"good": 108
+"good": 107
 },
 "helling": {
 "good": 59
@@ -221,7 +221,7 @@
 "good": 19
 },
 "hof": {
-"good": 20
+"good": 19
 },
 "iduna": {
 "good": 38
@@ -233,7 +233,7 @@
 "good": 10
 },
 "kreun": {
-"good": 53
+"good": 52
 },
 "kroepoek": {
 "good": 21
@@ -254,7 +254,7 @@
 "good": 32
 },
 "luxor": {
-"good": 120
+"good": 119
 },
 "maassilo": {
 "good": 0
@@ -266,7 +266,7 @@
 "good": 16
 },
 "melkweg": {
-"good": 252
+"good": 256
 },
 "metropool": {
 "good": 138
@@ -275,10 +275,10 @@
 "good": 137
 },
 "musicon": {
-"good": 47
+"good": 46
 },
 "muziekgieterij": {
-"good": 85
+"good": 84
 },
 "n9": {
 "good": 16,
@@ -288,14 +288,14 @@
 "good": 88
 },
 "nobel": {
-"good": 98
+"good": 97
 },
 "nor": {},
 "o13": {
-"good": 138
+"good": 136
 },
 "occii": {
-"good": 17
+"good": 18
 },
 "olt": {
 "good": 8
@@ -307,13 +307,13 @@
 "good": 128
 },
 "paradiso": {
-"good": 412
+"good": 409
 },
 "patronaat": {
 "good": 141
 },
 "pul": {
-"good": 57
+"good": 56
 },
 "qfactory": {
 "good": 33
@@ -322,10 +322,10 @@
 "good": 64
 },
 "roma": {
-"good": 20
+"good": 19
 },
 "rotown": {
-"good": 118
+"good": 117
 },
 "rwa": {
 "good": 25
@@ -340,7 +340,7 @@
 "good": 24
 },
 "spot": {
-"good": 181
+"good": 179
 },
 "studiogonz": {
 "good": 15
@@ -349,7 +349,7 @@
 "good": 23
 },
 "ticketmaster": {
-"good": 702
+"good": 701
 },
 "tivoli": {
 "good": 324
@@ -361,13 +361,13 @@
 "good": 116
 },
 "turbinenhalle": {
-"good": 38
+"good": 37
 },
 "v11": {
 "good": 16
 },
 "vanpolanen": {
-"good": 14
+"good": 13
 },
 "vera": {
 "good": 50
@@ -382,7 +382,7 @@
 "good": 24
 },
 "vorst": {
-"good": 62
+"good": 61
 },
 "vorstin": {
 "good": 64

@@ -65,6 +65,10 @@ def ld_events(htmltext):
             pass
     return out
 
+# kop van een cookiemelding in plaats van de concertnaam (OLT Rivierenhof, november 2026)
+BAD_TITLE = re.compile(r"gebruik(?:t|en)?\s+(?:\w+\s+)?cookies|uses?\s+cookies|cookie\s*(?:voorkeuren|instellingen|verklaring|settings|consent)", re.I)
+
+
 def ev(venue, d, title, url, time_="", room="", sold=False, club=False, extra=None):
     e = {"v": venue, "d": d, "n": clean(title), "u": url, "t": time_, "r": clean(room), "s": bool(sold), "c": bool(club)}
     return e

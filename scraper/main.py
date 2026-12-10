@@ -115,6 +115,8 @@ def main():
             got = [e for e in got if e["d"] >= today and e["d"] <= (date.today() + timedelta(days=600)).isoformat()]
             if len(got) < MIN_EVENTS.get(key, 3):
                 raise RuntimeError(f"only {len(got)} events")
+            if any(BAD_TITLE.search(e["n"]) for e in got):   # liever de vorige lijst en een melding dan onzin in de agenda
+                raise RuntimeError("cookiemelding in plaats van concertnamen")
             fresh[key] = got
             status[key] = {"ok": True, "count": len(got), "at": now}
             print(f"{key}: {len(got)}")
@@ -131,7 +133,7 @@ def main():
         for key, fn in failed:
             try:
                 got = [e for e in fn() if today <= e["d"] <= (date.today() + timedelta(days=600)).isoformat()]
-                if len(got) >= MIN_EVENTS.get(key, 3):
+                if len(got) >= MIN_EVENTS.get(key, 3) and not any(BAD_TITLE.search(e["n"]) for e in got):
                     fresh[key] = got
                     status[key] = {"ok": True, "count": len(got), "at": now}
                     print(f"{key}: {len(got)} (tweede poging)")

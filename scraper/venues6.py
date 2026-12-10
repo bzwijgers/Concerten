@@ -83,8 +83,9 @@ def url_date(url):
 
 
 def page_title(page, strip=""):
-    m = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', page) or re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
-    t = clean(re.sub(r"<[^>]+>", " ", m.group(1))) if m else ""
+    ms = re.findall(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', page)[:1] + re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+    ts = [clean(re.sub(r"<[^>]+>", " ", m)) for m in ms]
+    t = next((x for x in ts if not BAD_TITLE.search(x)), "")   # een cookiemelding staat soms als eerste kop op de pagina
     if strip:
         t = re.sub(r"\s*[-–—|]\s*(" + strip + r").*$", "", t, flags=re.I)
     return t.strip()
@@ -102,7 +103,7 @@ class Details:
     def get(self, url, strip="", budget=None):
         today = date.today().isoformat()
         x = self.c.get(url)
-        fresh = x and x.get("v") == 2 and x.get("d") and (x["d"] < today or x.get("at", "") >= (date.today() - timedelta(days=7)).isoformat())   # zonder datum: volgende run opnieuw
+        fresh = x and x.get("v") == 2 and x.get("d") and not BAD_TITLE.search(x.get("n") or "") and (x["d"] < today or x.get("at", "") >= (date.today() - timedelta(days=7)).isoformat())   # zonder datum: volgende run opnieuw
         if fresh or (budget is not None and budget[0] <= 0):
             return x
         if budget is not None: budget[0] -= 1

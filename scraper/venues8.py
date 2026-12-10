@@ -129,4 +129,19 @@ def vorst(): return _beat("vorst")
 
 
 def olt():   # Openluchttheater Rivierenhof, Antwerpen: zomerzaal, buiten het seizoen staat er niets op de agenda
-    return _site("olt")
+    out = []
+    for e in _site("olt"):
+        out.append(e)
+        try:
+            p = fetch(e["u"])
+        except Exception as ex:
+            print("olt: pagina mislukt", e["u"], ex); continue
+        i = p.find("event__title")
+        near = p[i:].split("events-soon")[0] if i >= 0 else ""   # zonder de gerelateerde concerten onderaan
+        near = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", near))
+        e["s"] = bool(re.search(r"wachtlijst", near, re.I))   # 'uitverkocht' staat ook in gewone teksten
+        # extra avonden staan op dezelfde pagina: elke dag apart in de agenda
+        for d in sorted(set(re.findall(r'"startDate"\s*:\s*"(\d{4}-\d\d-\d\d)', p)) - {e["d"]}):
+            out.append({**e, "d": d})
+        time.sleep(0.5)
+    return out

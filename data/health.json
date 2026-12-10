@@ -56,7 +56,7 @@
 "good": 53
 },
 "cacao": {
-"good": 20
+"good": 19
 },
 "capsloc": {
 "good": 12
@@ -301,7 +301,8 @@
 "good": 8
 },
 "p3": {
-"good": 56
+"good": 56,
+"since": "2026-12-10"
 },
 "paard": {
 "good": 127

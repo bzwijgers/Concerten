@@ -1,7 +1,7 @@
-@bzwijgers, ochtendcontrole 2026-12-09:
+@bzwijgers, ochtendcontrole 2026-12-10:
 
-- **Amare**: de website van Amare laat onze computer niet meer binnen; er staat nu een beveiligingscontrole ("Establishing a secure connection") voor de agenda. Die controle omzeil ik niet, dus ik heb niets aan de code veranderd. De laatst bekende concerten blijven in de agenda staan.
-- **N9**: de website van N9 (n9.be) geeft nu eerst een "Checking if you're human"-controle voor de agenda. Ook die omzeil ik niet, dus ik heb niets veranderd. De laatst bekende concerten blijven in de agenda staan. (Het adres n9.nl is een heel ander bedrijf.)
-- **Melkweg**: gewoon opgehaald (258 concerten) en doorgegeven aan de agenda.
+- **Melkweg**: opgehaald vanuit de ochtendcontrole (260 concerten) en in de agenda gezet.
+- **N9** (Eeklo): de site vraagt nu eerst een "ben je een mens"-controle (Anubis) voordat je de agenda ziet. Een script komt daar niet langs. Die controle ga ik niet omzeilen, dus ik heb niets aan de code veranderd. De laatst bekende concerten blijven staan.
+- **Amare** (Den Haag): de site weigert automatische bezoekers (fout 403 "verboden"). Ook dit ga ik niet omzeilen, dus de code is ongewijzigd. De laatst bekende concerten blijven staan.
 
-Twee zalen kan ik niet repareren omdat ze automatisch bezoek blokkeren; als je ze wilt houden, kun je de zaal vragen of ze onze ophaalcomputer willen toelaten, of ze via je eigen pc laten ophalen. Verder is alles in orde.
+Alles is niet in orde: N9 en Amare blokkeren automatische toegang en hebben alleen een oplossing nodig van de zalen zelf (of een andere toegestane bron) .

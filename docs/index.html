@@ -3022,7 +3022,7 @@ function openTrip() {
     f("Ook in de omgeving", '<select id="tr_r">' + [[25, "tot 25 km"], [50, "tot 50 km"], [100, "tot 100 km"], [200, "tot 200 km"]].map(function (x) { return '<option value="' + x[0] + '"' + (+(tr.r || 50) === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select>") +
     '<div class="acts" style="margin-top:14px"><button class="btn pri wide" data-tripsearch>🔎 Zoek concerten</button></div><div class="pstat" id="tr_st"></div>' +
     '</div><div id="tr_res"></div><div id="tr_out"></div></div>';
-  TRES = null; tripLoad(false);
+  TRES = null; tripInit();
   showSheet(); $("panel").scrollTop = 0; tripOut();
 }
 function tripOut() {
@@ -3032,7 +3032,7 @@ function tripOut() {
   var ec = encodeURIComponent(c), dd = function (k) { var d = parse(k); return d.getDate() + " " + MONL[d.getMonth()] + yr(k); };
   var when = fr ? (to && to !== fr ? dd(fr) + " – " + dd(to) : dd(fr)) : "";
   var mon = fr ? MONL[parse(fr).getMonth()] + " " + fr.slice(0, 4) : "";
-  if (TRES && !(TRES.vraag.c === c && TRES.vraag.f === fr && TRES.vraag.t === to)) { TRES = null; if ($("tr_res")) $("tr_res").innerHTML = ""; }
+  if (TRES && !tripSame(TRES.vraag, { c: c, f: fr, t: to })) { TRES = null; if ($("tr_res")) $("tr_res").innerHTML = ""; }
   var L = [["Google", "concerten in " + c + (when ? ", " + when : "") + "; meestal staat bovenaan een lijst met datums", "https://www.google.com/search?q=" + encodeURIComponent("concerts " + c + (fr ? " " + when.replace(" – ", " to ") : ""))],
     ["Songkick", "komende concerten in " + c + " (niet op datum gesorteerd)", "https://www.songkick.com/search?query=" + ec + "&type=upcoming"],
     ["Setlist.fm", "wie er onlangs speelde, en in welke zalen", "https://www.setlist.fm/search?query=" + encodeURIComponent('city:"' + c + '"')]];   /* Bandsintown en Ticketmaster gaven geen bruikbare uitkomst op een stadsnaam */
@@ -3050,22 +3050,51 @@ function tripOut() {
 ["input", "change", "keyup"].forEach(function (ev) { $("panel").addEventListener(ev, function (e) { if (/^tr_/.test(e.target.id || "")) tripOut(); }); });
 /* zoeken via je privé-opslag: de app zet reis/vraag.json neer, GitHub zoekt bij Ticketmaster (stad + straal + dagen) en zet reis/uitkomst.json terug */
 var TRES = null, TRPOLL = 0;
+function tripSame(q, tr) {   /* zelfde reis? hoofdletters, accenten en spaties tellen niet mee */
+  var k = function (x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, ""); };
+  return !!q && k(q.c) === k(tr.c) && q.f === tr.f && (q.t || q.f) === (tr.t || tr.f);
+}
+function tripInit() {   /* scherm geopend: laatste reis en uitkomst uit je privé-opslag erbij, ook als je die op een ander toestel invulde */
+  if (!SYNC || !SYNC.token) { $("tr_st").textContent = "Zoeken loopt via je privé-opslag: zet eerst Synchroniseren aan (menu ⋯)."; return; }
+  $("tr_st").textContent = "Laatste uitkomst ophalen…";
+  ghGet("reis/uitkomst.json").then(function (r) {
+    if (!$("tr_res")) return;
+    var u = r ? JSON.parse(r.txt) : null, q = u && u.vraag, tr = load("ca-trip", {}) || {};
+    $("tr_st").textContent = "";
+    if (q && (q.t || q.f) >= TODAY && (!tr.c || !tr.f || (tr.t || tr.f) < TODAY) && !$("tr_c").matches(":focus")) {
+      $("tr_c").value = q.c; $("tr_f").value = q.f; $("tr_t").value = q.t || q.f; $("tr_r").value = String(q.r || 50); tripOut(); tr = load("ca-trip", {}) || {};
+    }
+    var hit = tripSame(q, tr);
+    if (hit) { TRES = u; tripRender(); }
+    /* nog geen uitkomst voor deze reis, of een van meer dan een dag oud: vanzelf (opnieuw) zoeken */
+    if (tr.c && tr.f && (tr.t || tr.f) >= TODAY && (!hit || u.fout || Date.now() - new Date(u.at) > 864e5)) tripSearch();
+  }).catch(function (e) { if ($("tr_st")) $("tr_st").textContent = "Ophalen lukte niet: " + (e && e.message || e) + " Heb je internet? Probeer het met de knop opnieuw."; });
+}
 function tripSearch() {
   var tr = load("ca-trip", {}) || {}, stt = $("tr_st");
   if (!tr.c || !tr.f) { stt.textContent = "Vul eerst een stad en je eerste dag in."; return; }
   if (!SYNC || !SYNC.token) { stt.textContent = "Zoeken loopt via je privé-opslag: zet eerst Synchroniseren aan (menu ⋯)."; return; }
   var q = { c: tr.c, f: tr.f, t: tr.t || tr.f, r: tr.r || 50, at: new Date().toISOString() };
-  stt.textContent = "Bezig met zoeken… dit duurt meestal 1 à 2 minuten.";
-  ghGet("reis/vraag.json").catch(function () { return null; }).then(function (r) { return ghPut("reis/vraag.json", JSON.stringify(q), r && r.sha); })
-    .then(function () { clearInterval(TRPOLL); var n = 0; TRPOLL = setInterval(function () { n++; if (n > 24 || !$("tr_st")) { clearInterval(TRPOLL); if ($("tr_st") && !TRES) $("tr_st").textContent = "Nog geen antwoord. Open dit scherm straks opnieuw."; return; } tripLoad(q.at); }, 10000); })
-    .catch(function (e) { stt.textContent = "Zoeken lukte niet: " + (e && e.message || e); });
+  var say = function (x) { if ($("tr_st")) $("tr_st").textContent = x; };
+  say((TRES ? "Dit is de lijst van de vorige keer; hij wordt nu ververst" : "Bezig met zoeken") + "… dit duurt meestal 1 à 2 minuten.");
+  clearInterval(TRPOLL);
+  var put = function (n) {   /* tegelijk met het synchroniseren geeft GitHub 'conflict': dan nog eens */
+    return ghGet("reis/vraag.json").then(function (r) { return ghPut("reis/vraag.json", JSON.stringify(q), r && r.sha); }).then(function (x) {
+      if (x !== "conflict") return;
+      if (n >= 4) throw new Error("de opslag was bezet. Probeer het zo nog eens.");
+      return new Promise(function (ok) { setTimeout(ok, 1500 * (n + 1)); }).then(function () { return put(n + 1); });
+    });
+  };
+  put(0).then(function () { var n = 0; clearInterval(TRPOLL); TRPOLL = setInterval(function () { n++;
+      if (n > 24 || !$("tr_st")) { clearInterval(TRPOLL); say("Nog geen antwoord. Tik straks nog eens op Zoek concerten, of kijk via Google en Songkick hieronder."); return; } tripLoad(q.at); }, 10000); })
+    .catch(function (e) { say("Zoeken lukte niet: " + (e && e.message || e)); });
 }
 function tripLoad(at) {
-  if (!SYNC || !SYNC.token) return;
   ghGet("reis/uitkomst.json").then(function (r) {
-    if (!r || !$("tr_res")) return; var u = JSON.parse(r.txt), tr = load("ca-trip", {}) || {};
-    if (at ? u.vraag.at !== at : !(u.vraag.c === tr.c && u.vraag.f === tr.f && u.vraag.t === (tr.t || tr.f))) return;
-    clearInterval(TRPOLL); TRES = u; tripRender();
+    if (!r || !$("tr_res")) return; var u = JSON.parse(r.txt);
+    if (u.vraag.at !== at) return;
+    clearInterval(TRPOLL); if (!tripSame(u.vraag, load("ca-trip", {}) || {})) return;
+    TRES = u; tripRender();
   }).catch(function () {});
 }
 function tripRender() {

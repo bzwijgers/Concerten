@@ -7,7 +7,7 @@
 "good": 214
 },
 "acu": {
-"good": 9
+"good": 10
 },
 "afasdome": {
 "good": 30
@@ -23,10 +23,10 @@
 "good": 8
 },
 "baroeg": {
-"good": 35
+"good": 36
 },
 "bibelot": {
-"good": 66
+"good": 65
 },
 "bird": {
 "good": 20
@@ -233,19 +233,19 @@
 "good": 10
 },
 "kreun": {
-"good": 51
+"good": 50
 },
 "kroepoek": {
 "good": 20
 },
 "kulttempel": {
-"good": 53
+"good": 52
 },
 "lantaren": {
 "good": 67
 },
 "littledevil": {
-"good": 16
+"good": 17
 },
 "lockkeepers": {
 "good": 10
@@ -278,7 +278,7 @@
 "good": 46
 },
 "muziekgieterij": {
-"good": 86
+"good": 85
 },
 "n9": {
 "good": 16,
@@ -304,7 +304,7 @@
 "good": 55
 },
 "paard": {
-"good": 126
+"good": 125
 },
 "paradiso": {
 "good": 409
@@ -346,7 +346,7 @@
 "good": 20
 },
 "tbeest": {
-"good": 23
+"good": 24
 },
 "ticketmaster": {
 "good": 704
@@ -385,7 +385,7 @@
 "good": 59
 },
 "vorstin": {
-"good": 64
+"good": 63
 },
 "w2": {
 "good": 18

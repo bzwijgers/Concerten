@@ -1,7 +1,7 @@
-@bzwijgers, ochtendcontrole 2026-12-11:
+@bzwijgers, ochtendcontrole 2026-12-12:
 
-- **Melkweg**: vanochtend opnieuw opgehaald (262 concerten) en in de agenda gezet.
-- **Amare**: de website geeft een "403 Verboden" aan automatische bezoekers. Dit is een blokkade van de site zelf; omzeilen mag niet, dus de code is ongewijzigd. De laatst bekende concerten blijven staan.
-- **N9**: de website toont nu een "Human verification"-controle (Anubis) voordat de agenda zichtbaar is. Dat omzeil ik niet, dus de code is ongewijzigd. De laatst bekende concerten blijven staan.
+- **Amare**: de website laat alleen nog bezoekers door na een beveiligingscontrole tegen robots (foutmelding 403). Dat omzeil ik niet, dus ik heb niets aangepast. De oude concerten blijven in de agenda staan.
+- **N9**: de website toont nu een "Checking if you're human"-controle in plaats van de agenda, waardoor er 0 concerten binnenkomen. Ook dit omzeil ik niet; de scraper is ongewijzigd. De oude concerten blijven staan.
+- Melkweg is vanochtend gewoon opgehaald (259 concerten).
 
-Alles is verder in orde; alleen Amare en N9 kunnen niet worden bijgewerkt zolang hun sites automatische bezoekers blokkeren.
+Twee zalen kunnen niet automatisch worden bijgewerkt; als je wilt, kun je de zalen vragen om onze robot toe te laten.

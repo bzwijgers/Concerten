@@ -1,7 +1,7 @@
-@bzwijgers, ochtendcontrole 2026-12-12:
+@bzwijgers, ochtendcontrole 2026-12-13:
 
-- **Amare**: de website laat alleen nog bezoekers door na een beveiligingscontrole tegen robots (foutmelding 403). Dat omzeil ik niet, dus ik heb niets aangepast. De oude concerten blijven in de agenda staan.
-- **N9**: de website toont nu een "Checking if you're human"-controle in plaats van de agenda, waardoor er 0 concerten binnenkomen. Ook dit omzeil ik niet; de scraper is ongewijzigd. De oude concerten blijven staan.
-- Melkweg is vanochtend gewoon opgehaald (259 concerten).
+- **Amare**: de website toont nu een beveiligingscontrole ("Establishing a secure connection") in plaats van de agenda (fout 403). Dat is bescherming tegen bots; volgens jouw regels omzeil ik dat niet. Scraper niet aangepast, de laatst bekende concerten blijven staan.
+- **N9**: de website toont nu een controle "Checking if you're human" (Anubis) in plaats van de agenda. Ook dit omzeil ik niet. Scraper niet aangepast, de laatst bekende concerten blijven staan.
+- **Melkweg**: vanochtend gewoon opgehaald (257 concerten) en toegevoegd.
 
-Twee zalen kunnen niet automatisch worden bijgewerkt; als je wilt, kun je de zalen vragen om onze robot toe te laten.
+Alles in orde behalve Amare en N9: die kan ik niet herstellen zolang ze automatische bezoekers blokkeren.

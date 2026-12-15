@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 214
+"good": 212
 },
 "acu": {
 "good": 8
@@ -77,10 +77,10 @@
 "good": 52
 },
 "depot": {
-"good": 88
+"good": 87
 },
 "doornroosje": {
-"good": 175
+"good": 176
 },
 "druckluft": {
 "good": 18
@@ -212,7 +212,7 @@
 "good": 58
 },
 "hedon": {
-"good": 111
+"good": 110
 },
 "helling": {
 "good": 57
@@ -275,7 +275,7 @@
 "good": 129
 },
 "musicon": {
-"good": 43
+"good": 42
 },
 "muziekgieterij": {
 "good": 84
@@ -295,19 +295,20 @@
 "good": 133
 },
 "occii": {
-"good": 19
+"good": 20
 },
 "olt": {
 "good": 9
 },
 "p3": {
-"good": 54
+"good": 54,
+"since": "2026-12-15"
 },
 "paard": {
 "good": 124
 },
 "paradiso": {
-"good": 403
+"good": 401
 },
 "patronaat": {
 "good": 144
@@ -346,10 +347,10 @@
 "good": 19
 },
 "tbeest": {
-"good": 22
+"good": 24
 },
 "ticketmaster": {
-"good": 698
+"good": 699
 },
 "tivoli": {
 "good": 324

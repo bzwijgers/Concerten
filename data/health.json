@@ -1,7 +1,6 @@
 {
 "_last": [
 "amare",
-"littledevil",
 "n9"
 ],
 "ab": {
@@ -246,8 +245,7 @@
 "good": 65
 },
 "littledevil": {
-"good": 14,
-"since": "2026-12-15"
+"good": 9
 },
 "lockkeepers": {
 "good": 10
@@ -315,7 +313,7 @@
 "good": 147
 },
 "pul": {
-"good": 57
+"good": 56
 },
 "qfactory": {
 "good": 34

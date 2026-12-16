@@ -1,10 +1,11 @@
 {
 "_last": [
 "amare",
+"littledevil",
 "n9"
 ],
 "ab": {
-"good": 217
+"good": 215
 },
 "acu": {
 "good": 8
@@ -65,7 +66,7 @@
 "good": 12
 },
 "cinetol": {
-"good": 48
+"good": 47
 },
 "concertgebouw": {
 "good": 22
@@ -77,10 +78,10 @@
 "good": 55
 },
 "depot": {
-"good": 87
+"good": 86
 },
 "doornroosje": {
-"good": 177
+"good": 176
 },
 "druckluft": {
 "good": 18
@@ -293,7 +294,7 @@
 },
 "nor": {},
 "o13": {
-"good": 134
+"good": 133
 },
 "occii": {
 "good": 20
@@ -308,13 +309,13 @@
 "good": 130
 },
 "paradiso": {
-"good": 407
+"good": 403
 },
 "patronaat": {
 "good": 147
 },
 "pul": {
-"good": 56
+"good": 57
 },
 "qfactory": {
 "good": 34
@@ -338,7 +339,7 @@
 "good": 20
 },
 "sowhat": {
-"good": 23
+"good": 24
 },
 "spot": {
 "good": 180
@@ -350,7 +351,7 @@
 "good": 24
 },
 "ticketmaster": {
-"good": 704
+"good": 703
 },
 "tivoli": {
 "good": 324
@@ -359,7 +360,7 @@
 "good": 6
 },
 "trix": {
-"good": 109
+"good": 107
 },
 "turbinenhalle": {
 "good": 34
@@ -368,13 +369,13 @@
 "good": 16
 },
 "vanpolanen": {
-"good": 13
+"good": 14
 },
 "vera": {
 "good": 50
 },
 "victorie": {
-"good": 88
+"good": 87
 },
 "vierad": {
 "good": 15
@@ -383,7 +384,7 @@
 "good": 24
 },
 "vorst": {
-"good": 58
+"good": 57
 },
 "vorstin": {
 "good": 65
@@ -392,9 +393,9 @@
 "good": 18
 },
 "walhalla": {
-"good": 38
+"good": 37
 },
 "worm": {
-"good": 9
+"good": 8
 }
 }

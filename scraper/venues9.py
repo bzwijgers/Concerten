@@ -207,15 +207,15 @@ def acu():
 
 
 def littledevil():
-    """Little Devil (Tilburg): programmalijst met datum (d-m-jjjj), titel en '20u | genre | prijs'. Geen dansavond, sport, quiz of jamsessie."""
+    """Little Devil (Tilburg): programmalijst met datum (jjjj-m-d), titel en '20u | genre | prijs'. Geen dansavond, sport, quiz of jamsessie."""
     page, out = fetch("https://www.littledevil.nl/"), []
-    for m in re.finditer(r'<a href="([^"]+\.html)" class="programma-rij-link">.*?<time class="rij-datum" datetime="(\d{1,2})-(\d{1,2})-(\d{4})">.*?'
+    for m in re.finditer(r'<a href="([^"]+\.html)" class="programma-rij-link">.*?<time class="rij-datum" datetime="(\d{4})-(\d{1,2})-(\d{1,2})">.*?'
                          r'<h2 class="rij-titel">(.*?)</h2>\s*<div class="rij-info">(.*?)</div>', page, re.S):
         title, info = html.unescape(m.group(5)).strip(), html.unescape(m.group(6))
         if re.search(r"sports|formula|quiz|jamsessie|halloween party|bat ?cave|dansavond|goth los", title + " " + info, re.I): continue
         t = re.search(r"\b(\d{1,2})(?:[:.](\d\d))?\s*u\b|\b(\d{1,2})[:.](\d\d)\b", info)
         tm = (f"{int(t.group(1)):02d}:{t.group(2) or '00'}" if t.group(1) else f"{int(t.group(3)):02d}:{t.group(4)}") if t else ""
-        out.append(ev("littledevil", f"{m.group(4)}-{int(m.group(3)):02d}-{int(m.group(2)):02d}", title, "https://www.littledevil.nl/" + m.group(1).lstrip("/"), tm))
+        out.append(ev("littledevil", f"{m.group(2)}-{int(m.group(3)):02d}-{int(m.group(4)):02d}", title, "https://www.littledevil.nl/" + m.group(1).lstrip("/"), tm))
     return out
 
 

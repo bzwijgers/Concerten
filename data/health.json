@@ -26,7 +26,7 @@
 "good": 38
 },
 "bibelot": {
-"good": 65
+"good": 66
 },
 "bird": {
 "good": 19
@@ -35,8 +35,7 @@
 "good": 7
 },
 "boerderij": {
-"good": 64,
-"since": "2026-12-16"
+"good": 65
 },
 "bolwerk": {
 "good": 43
@@ -75,7 +74,7 @@
 "good": 25
 },
 "dbs": {
-"good": 57
+"good": 58
 },
 "depot": {
 "good": 89
@@ -87,8 +86,7 @@
 "good": 18
 },
 "dynamo": {
-"good": 36,
-"since": "2026-12-16"
+"good": 40
 },
 "effenaar": {
 "good": 110
@@ -313,22 +311,20 @@
 "good": 132
 },
 "paradiso": {
-"good": 410
+"good": 411
 },
 "patronaat": {
-"good": 147,
-"since": "2026-12-16"
+"good": 151
 },
 "pul": {
 "good": 56,
 "since": "2026-12-16"
 },
 "qfactory": {
-"good": 35
+"good": 36
 },
 "reflektor": {
-"good": 62,
-"since": "2026-12-16"
+"good": 63
 },
 "roma": {
 "good": 19
@@ -359,7 +355,7 @@
 "good": 25
 },
 "ticketmaster": {
-"good": 706
+"good": 707
 },
 "tivoli": {
 "good": 324
@@ -384,7 +380,7 @@
 "good": 50
 },
 "victorie": {
-"good": 88
+"good": 89
 },
 "vierad": {
 "good": 15

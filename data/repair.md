@@ -1,8 +1,7 @@
-@bzwijgers, ochtendcontrole 2026-12-16:
+@bzwijgers, ochtendcontrole 2026-12-17:
 
-- **Little Devil**: de website schrijft de datum nu anders (jaar-maand-dag), waardoor er geen concerten meer werden gevonden. Ik heb dat aangepast; de zaal levert nu 9 concerten. Een nieuwe update is gestart, dus ze staan vandaag nog in de agenda.
-- **N9**: de site zet een controle voor bezoekers (“Checking if you're human”) voor de agenda. Die omzeil ik niet, dus ik heb niets veranderd. De oude concerten blijven staan; dit lukt pas weer als N9 de controle weghaalt of een toegestane route biedt.
-- **Amare**: de site geeft “403 Verboden” bij automatische toegang. Ik heb niets veranderd; de oude concerten blijven staan.
-- Melkweg is vanochtend op de gewone manier opgehaald (260 concerten).
+- **Melkweg**: vanochtend opgehaald (267 concerten) en in de agenda gezet. Dat ging goed.
+- **Amare**: de site geeft een "403 Forbidden"; hun beveiliging (BunnyCDN Shield) weigert automatische bezoeken. Dat ga ik niet omzeilen, dus ik heb niets aan de code veranderd. De laatst bekende concerten blijven staan.
+- **N9**: de site vraagt nu een "menselijke controle" (Anubis) voordat de agenda te zien is. Ook dat omzeil ik niet, dus de code is ongewijzigd. De laatst bekende concerten blijven staan.
 
-Alles is in orde, behalve N9 en Amare die niet bereikbaar zijn voor automatische toegang.
+Niet alles is in orde: Amare en N9 blijven leeg tot die zalen hun blokkade weghalen. Eventueel kun je ze zelf vragen om de agenda toegankelijk te maken, of ze via je eigen pc laten ophalen.

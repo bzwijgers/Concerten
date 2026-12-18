@@ -7,7 +7,7 @@
 "good": 216
 },
 "acu": {
-"good": 8
+"good": 7
 },
 "afasdome": {
 "good": 31
@@ -41,19 +41,19 @@
 "good": 43
 },
 "bos": {
-"good": 11
+"good": 10
 },
 "bosuil": {
-"good": 55
+"good": 56
 },
 "botanique": {
-"good": 3
+"good": 1
 },
 "bridges": {
 "good": 17
 },
 "burgerweeshuis": {
-"good": 55
+"good": 54
 },
 "cacao": {
 "good": 18
@@ -62,25 +62,25 @@
 "good": 12
 },
 "casino": {
-"good": 21
+"good": 20
 },
 "cinetol": {
-"good": 50
+"good": 52
 },
 "concertgebouw": {
 "good": 23
 },
 "corneel": {
-"good": 25
+"good": 27
 },
 "dbs": {
-"good": 71
+"good": 73
 },
 "depot": {
 "good": 90
 },
 "doornroosje": {
-"good": 182
+"good": 181
 },
 "druckluft": {
 "good": 19
@@ -89,13 +89,13 @@
 "good": 39
 },
 "effenaar": {
-"good": 109
+"good": 111
 },
 "ekko": {
-"good": 55
+"good": 52
 },
 "engel": {
-"good": 90
+"good": 89
 },
 "fest_alcatraz": {
 "good": 1
@@ -194,28 +194,28 @@
 "good": 0
 },
 "fluor": {
-"good": 53
+"good": 51
 },
 "gashouder": {
 "good": 26
 },
 "gebouwt": {
-"good": 56
+"good": 55
 },
 "gigant": {
-"good": 32
+"good": 33
 },
 "grenswerk": {
 "good": 48
 },
 "ha": {
-"good": 63
+"good": 62
 },
 "hedon": {
-"good": 113
+"good": 111
 },
 "helling": {
-"good": 57
+"good": 59
 },
 "helvete": {
 "good": 19
@@ -224,7 +224,7 @@
 "good": 21
 },
 "iduna": {
-"good": 39
+"good": 38
 },
 "kade": {
 "good": 9
@@ -242,10 +242,10 @@
 "good": 56
 },
 "lantaren": {
-"good": 65
+"good": 67
 },
 "littledevil": {
-"good": 9
+"good": 8
 },
 "lockkeepers": {
 "good": 10
@@ -254,7 +254,7 @@
 "good": 36
 },
 "luxor": {
-"good": 117
+"good": 116
 },
 "maassilo": {
 "good": 0
@@ -269,30 +269,30 @@
 "good": 262
 },
 "metropool": {
-"good": 140
+"good": 139
 },
 "mezz": {
-"good": 138
+"good": 139
 },
 "musicon": {
-"good": 46
+"good": 45
 },
 "muziekgieterij": {
-"good": 85
+"good": 83
 },
 "n9": {
 "good": 16,
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 86
+"good": 87
 },
 "nobel": {
-"good": 98
+"good": 97
 },
 "nor": {},
 "o13": {
-"good": 133
+"good": 131
 },
 "occii": {
 "good": 21
@@ -310,22 +310,22 @@
 "good": 412
 },
 "patronaat": {
-"good": 153
+"good": 156
 },
 "pul": {
-"good": 57
+"good": 56
 },
 "qfactory": {
-"good": 37
+"good": 38
 },
 "reflektor": {
-"good": 63
+"good": 61
 },
 "roma": {
 "good": 19
 },
 "rotown": {
-"good": 120
+"good": 118
 },
 "rwa": {
 "good": 25
@@ -349,7 +349,7 @@
 "good": 25
 },
 "ticketmaster": {
-"good": 706
+"good": 703
 },
 "tivoli": {
 "good": 324
@@ -358,13 +358,13 @@
 "good": 6
 },
 "trix": {
-"good": 108
+"good": 107
 },
 "turbinenhalle": {
 "good": 34
 },
 "v11": {
-"good": 16
+"good": 15
 },
 "vanpolanen": {
 "good": 14
@@ -373,7 +373,7 @@
 "good": 50
 },
 "victorie": {
-"good": 88
+"good": 89
 },
 "vierad": {
 "good": 15
@@ -385,7 +385,7 @@
 "good": 57
 },
 "vorstin": {
-"good": 67
+"good": 66
 },
 "w2": {
 "good": 18

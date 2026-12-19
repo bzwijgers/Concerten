@@ -54,6 +54,13 @@ jobs:
             AUTH="$PCLOUD_AUTH"
           else
             AUTH=""
+            # Diagnose zonder iets prijs te geven: alleen vorm van de gegevens, nooit de waarde
+            U="$PCLOUD_USER"; W="$PCLOUD_PASS"
+            echo "Gebruikersnaam: ${#U} tekens, begint/eindigt met spatie of regeleinde: $([[ "$U" =~ ^[[:space:]]|[[:space:]]$ ]] && echo JA || echo nee), bevat @: $([[ "$U" == *@* ]] && echo ja || echo NEE)"
+            echo "Wachtwoord: ${#W} tekens, begint/eindigt met spatie of regeleinde: $([[ "$W" =~ ^[[:space:]]|[[:space:]]$ ]] && echo JA || echo nee), niet-ASCII-tekens: $(printf '%s' "$W" | LC_ALL=C grep -q '[^ -~]' && echo JA || echo nee)"
+            # Spaties en regeleinden aan de randen weghalen, e-mail in kleine letters
+            PCLOUD_USER=$(printf '%s' "$U" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | tr 'A-Z' 'a-z')
+            PCLOUD_PASS=$(printf '%s' "$W" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
             for A in "$API" https://eapi.pcloud.com https://api.pcloud.com; do
               R=$(curl -sS "$A/userinfo" \
                     --data-urlencode "getauth=1" \

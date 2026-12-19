@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # hele geschiedenis mee
+          persist-credentials: false   # geen inlogsleutel in de back-up laten belanden
       - name: Controleer dat de pCloud-gegevens zijn ingesteld
         env:
           PCLOUD_AUTH: ${{ secrets.PCLOUD_AUTH }}
@@ -39,6 +40,23 @@ jobs:
             -C "$GITHUB_WORKSPACE/.." "$(basename "$GITHUB_WORKSPACE")"
           # Daarnaast een los git-bundelbestand: handig om de repo later terug te zetten
           git bundle create "$RUNNER_TEMP/out/concerten-$D.bundle" --all
+          ls -lh "$RUNNER_TEMP/out"
+      - name: Je eigen gegevens ophalen (vinkjes, interesses, archief)
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          SYNC_REPO: ${{ vars.SYNC_REPO || 'bzwijgers/concerten-sync' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SYNC_TOKEN:-}" ]; then
+            echo "::warning::Geheim SYNC_TOKEN ontbreekt: je vinkjes en archief zitten dan NIET in deze back-up."
+            exit 0
+          fi
+          git clone --quiet "https://x-access-token:${SYNC_TOKEN}@github.com/${SYNC_REPO}.git" "$RUNNER_TEMP/gegevens" \
+            || { echo "::error::Kon de privé-opslag ${SYNC_REPO} niet ophalen. Controleer SYNC_TOKEN (leesrechten op die opslag)."; exit 1; }
+          git -C "$RUNNER_TEMP/gegevens" remote set-url origin "https://github.com/${SYNC_REPO}.git"   # sleutel niet meebewaren
+          ls "$RUNNER_TEMP/gegevens"
+          [ -f "$RUNNER_TEMP/gegevens/sync.json" ] || echo "::warning::sync.json staat niet in ${SYNC_REPO}; is de app al gekoppeld?"
+          tar -czf "$RUNNER_TEMP/out/concerten-gegevens-$D.tar.gz" -C "$RUNNER_TEMP" gegevens
           ls -lh "$RUNNER_TEMP/out"
       - name: Naar pCloud uploaden
         env:

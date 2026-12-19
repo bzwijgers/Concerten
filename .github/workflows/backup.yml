@@ -1,0 +1,78 @@
+name: backup
+# Elke zondag een volledige back-up van dit project (code, data en hele geschiedenis)
+# naar pCloud, in een nieuwe map "BackUp JJJJ-MM-DD".
+on:
+  schedule:
+    - cron: "23 3 * * 0"   # zondag 03:23 UTC (04:23 / 05:23 Nederlandse tijd)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # hele geschiedenis mee
+      - name: Controleer dat de pCloud-gegevens zijn ingesteld
+        env:
+          PCLOUD_AUTH: ${{ secrets.PCLOUD_AUTH }}
+          PCLOUD_USER: ${{ secrets.PCLOUD_USER }}
+          PCLOUD_PASS: ${{ secrets.PCLOUD_PASS }}
+        run: |
+          if [ -z "$PCLOUD_AUTH" ] && { [ -z "$PCLOUD_USER" ] || [ -z "$PCLOUD_PASS" ]; }; then
+            echo "::error::Geen pCloud-inloggegevens gevonden. Zet in GitHub onder Settings > Secrets and variables > Actions het geheim PCLOUD_AUTH (of PCLOUD_USER en PCLOUD_PASS)."
+            exit 1
+          fi
+      - name: Back-up maken
+        run: |
+          D=$(TZ=Europe/Amsterdam date +%F)
+          echo "D=$D" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/out"
+          # Alles inclusief .git (dus ook alle eerdere versies)
+          tar -czf "$RUNNER_TEMP/out/concerten-$D.tar.gz" \
+            -C "$GITHUB_WORKSPACE/.." "$(basename "$GITHUB_WORKSPACE")"
+          # Daarnaast een los git-bundelbestand: handig om de repo later terug te zetten
+          git bundle create "$RUNNER_TEMP/out/concerten-$D.bundle" --all
+          ls -lh "$RUNNER_TEMP/out"
+      - name: Naar pCloud uploaden
+        env:
+          PCLOUD_AUTH: ${{ secrets.PCLOUD_AUTH }}
+          PCLOUD_USER: ${{ secrets.PCLOUD_USER }}
+          PCLOUD_PASS: ${{ secrets.PCLOUD_PASS }}
+          PARENT: ${{ vars.PCLOUD_PARENT }}      # optioneel, bv. /Backups (standaard: hoofdmap)
+          API: ${{ vars.PCLOUD_API || 'https://eapi.pcloud.com' }}   # EU; VS: https://api.pcloud.com
+        run: |
+          set -euo pipefail
+          # Inloggen (wachtwoord gaat via POST, niet in de URL)
+          if [ -n "${PCLOUD_AUTH:-}" ]; then
+            AUTH="$PCLOUD_AUTH"
+          else
+            R=$(curl -sS --fail-with-body "$API/userinfo" \
+                  --data-urlencode "getauth=1" \
+                  --data-urlencode "username=$PCLOUD_USER" \
+                  --data-urlencode "password=$PCLOUD_PASS")
+            AUTH=$(printf '%s' "$R" | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d.get("auth","")); sys.stderr.write("" if d.get("result")==0 else "pCloud-login mislukt: %s\n" % d.get("error"))')
+            [ -n "$AUTH" ] || exit 1
+          fi
+          echo "::add-mask::$AUTH"
+          PARENT="${PARENT%/}"
+          FOLDER="$PARENT/BackUp $D"
+          # Nieuwe map "BackUp <datum>"
+          R=$(curl -sS --fail-with-body "$API/createfolderifnotexists" \
+                --data-urlencode "auth=$AUTH" --data-urlencode "path=$FOLDER")
+          FID=$(printf '%s' "$R" | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d["metadata"]["folderid"] if d.get("result")==0 else "")')
+          if [ -z "$FID" ]; then echo "::error::Map maken mislukt: $R"; exit 1; fi
+          echo "Map '$FOLDER' bestaat (folderid $FID)"
+          # Bestanden uploaden
+          for F in "$RUNNER_TEMP"/out/*; do
+            R=$(curl -sS --fail-with-body -F "file=@$F" \
+                  "$API/uploadfile?auth=$AUTH&folderid=$FID&nopartial=1")
+            printf '%s' "$R" | python3 -c 'import sys,json; d=json.load(sys.stdin); sys.exit(0 if d.get("result")==0 else (sys.stderr.write("Upload mislukt: %s\n" % d.get("error")) or 1))'
+            echo "Geüpload: $(basename "$F")"
+          done
+          echo "Klaar: back-up in pCloud-map '$FOLDER'"

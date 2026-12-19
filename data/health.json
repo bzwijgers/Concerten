@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 220
+"good": 223
 },
 "acu": {
 "good": 7
@@ -20,10 +20,10 @@
 "since": "2026-12-07"
 },
 "annabel": {
-"good": 7
+"good": 6
 },
 "baroeg": {
-"good": 40
+"good": 38
 },
 "bibelot": {
 "good": 67
@@ -35,7 +35,7 @@
 "good": 7
 },
 "boerderij": {
-"good": 69
+"good": 71
 },
 "bolwerk": {
 "good": 44
@@ -47,25 +47,25 @@
 "good": 57
 },
 "botanique": {
-"good": 3
+"good": 2
 },
 "bridges": {
 "good": 17
 },
 "burgerweeshuis": {
-"good": 54
+"good": 52
 },
 "cacao": {
-"good": 18
+"good": 17
 },
 "capsloc": {
 "good": 12
 },
 "casino": {
-"good": 21
+"good": 20
 },
 "cinetol": {
-"good": 52
+"good": 51
 },
 "concertgebouw": {
 "good": 23
@@ -74,28 +74,28 @@
 "good": 27
 },
 "dbs": {
-"good": 73
+"good": 72
 },
 "depot": {
-"good": 91
+"good": 89
 },
 "doornroosje": {
-"good": 182
+"good": 181
 },
 "druckluft": {
-"good": 19
+"good": 18
 },
 "dynamo": {
-"good": 39
+"good": 36
 },
 "effenaar": {
-"good": 112
+"good": 111
 },
 "ekko": {
-"good": 52
+"good": 50
 },
 "engel": {
-"good": 89
+"good": 88
 },
 "fest_alcatraz": {
 "good": 1
@@ -200,34 +200,34 @@
 "good": 26
 },
 "gebouwt": {
-"good": 56
+"good": 53
 },
 "gigant": {
-"good": 33
+"good": 32
 },
 "grenswerk": {
 "good": 48
 },
 "ha": {
-"good": 62
+"good": 60
 },
 "hedon": {
-"good": 112
+"good": 111
 },
 "helling": {
 "good": 60
 },
 "helvete": {
-"good": 19
+"good": 20
 },
 "hof": {
-"good": 22
+"good": 23
 },
 "iduna": {
-"good": 39
+"good": 38
 },
 "kade": {
-"good": 9
+"good": 8
 },
 "klokgebouw": {
 "good": 10
@@ -236,16 +236,16 @@
 "good": 66
 },
 "kroepoek": {
-"good": 21
+"good": 20
 },
 "kulttempel": {
-"good": 56
+"good": 55
 },
 "lantaren": {
-"good": 67
+"good": 65
 },
 "littledevil": {
-"good": 8
+"good": 7
 },
 "lockkeepers": {
 "good": 10
@@ -254,7 +254,7 @@
 "good": 38
 },
 "luxor": {
-"good": 117
+"good": 115
 },
 "maassilo": {
 "good": 0
@@ -269,13 +269,13 @@
 "good": 262
 },
 "metropool": {
-"good": 139
+"good": 137
 },
 "mezz": {
-"good": 140
+"good": 139
 },
 "musicon": {
-"good": 45
+"good": 44
 },
 "muziekgieterij": {
 "good": 84
@@ -285,48 +285,47 @@
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 87
+"good": 85
 },
 "nobel": {
-"good": 97
+"good": 94
 },
 "nor": {},
 "o13": {
-"good": 131
+"good": 130
 },
 "occii": {
-"good": 21
+"good": 22
 },
 "olt": {
 "good": 14
 },
 "p3": {
-"good": 56,
-"since": "2026-12-18"
+"good": 56
 },
 "paard": {
-"good": 132
+"good": 128
 },
 "paradiso": {
-"good": 415
+"good": 412
 },
 "patronaat": {
-"good": 156
+"good": 154
 },
 "pul": {
-"good": 58
+"good": 57
 },
 "qfactory": {
-"good": 38
+"good": 37
 },
 "reflektor": {
-"good": 61
+"good": 59
 },
 "roma": {
 "good": 19
 },
 "rotown": {
-"good": 118
+"good": 117
 },
 "rwa": {
 "good": 25
@@ -341,7 +340,7 @@
 "good": 24
 },
 "spot": {
-"good": 180
+"good": 178
 },
 "studiogonz": {
 "good": 21
@@ -356,13 +355,13 @@
 "good": 324
 },
 "tolhuistuin": {
-"good": 6
+"good": 5
 },
 "trix": {
-"good": 107
+"good": 108
 },
 "turbinenhalle": {
-"good": 34
+"good": 32
 },
 "v11": {
 "good": 15
@@ -374,7 +373,7 @@
 "good": 50
 },
 "victorie": {
-"good": 89
+"good": 88
 },
 "vierad": {
 "good": 15
@@ -383,10 +382,10 @@
 "good": 24
 },
 "vorst": {
-"good": 58
+"good": 56
 },
 "vorstin": {
-"good": 68
+"good": 66
 },
 "w2": {
 "good": 18

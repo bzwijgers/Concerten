@@ -73,6 +73,7 @@ jobs:
                 *) AUTH="$OUT"; API="$A"; echo "Ingelogd via $A"; break ;;
               esac
             done
+            case "$OUT" in *1022*) echo "::warning::pCloud vraagt om een verificatiecode (tweestapsverificatie). Haal eenmalig een toegangssleutel op en zet die als geheim PCLOUD_AUTH." ;; esac
             [ -n "$AUTH" ] || { echo "::error::Inloggen bij pCloud mislukt in beide regio's. Controleer e-mailadres en wachtwoord (en of tweestapsverificatie uit staat)."; exit 1; }
           fi
           echo "::add-mask::$AUTH"

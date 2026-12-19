@@ -44,16 +44,29 @@ jobs:
       - name: Je eigen gegevens ophalen (vinkjes, interesses, archief)
         env:
           SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          SYNC_DEPLOY_KEY: ${{ secrets.SYNC_DEPLOY_KEY }}
           SYNC_REPO: ${{ vars.SYNC_REPO || 'bzwijgers/concerten-sync' }}
         run: |
           set -euo pipefail
-          if [ -z "${SYNC_TOKEN:-}" ]; then
-            echo "::warning::Geheim SYNC_TOKEN ontbreekt: je vinkjes en archief zitten dan NIET in deze back-up."
+          if [ -n "${SYNC_DEPLOY_KEY:-}" ]; then
+            # Route 1: een alleen-lezen deploy key op de privé-opslag
+            install -m 700 -d ~/.ssh
+            printf '%s\n' "$SYNC_DEPLOY_KEY" > ~/.ssh/sync_key
+            chmod 600 ~/.ssh/sync_key
+            GIT_SSH_COMMAND="ssh -i $HOME/.ssh/sync_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git clone --quiet "git@github.com:${SYNC_REPO}.git" "$RUNNER_TEMP/gegevens" \
+              || { echo "::error::Kon ${SYNC_REPO} niet ophalen met de deploy key. Staat de sleutel als Deploy key in die opslag?"; exit 1; }
+            rm -f ~/.ssh/sync_key
+          elif [ -n "${SYNC_TOKEN:-}" ]; then
+            # Route 2: een toegangscode met leesrechten
+            git clone --quiet "https://x-access-token:${SYNC_TOKEN}@github.com/${SYNC_REPO}.git" "$RUNNER_TEMP/gegevens" \
+              || { echo "::error::Kon de privé-opslag ${SYNC_REPO} niet ophalen. Controleer SYNC_TOKEN (leesrechten op die opslag)."; exit 1; }
+            git -C "$RUNNER_TEMP/gegevens" remote set-url origin "https://github.com/${SYNC_REPO}.git"
+          else
+            echo "::warning::Geen SYNC_DEPLOY_KEY of SYNC_TOKEN: je vinkjes en archief zitten dan NIET in deze back-up."
             exit 0
           fi
-          git clone --quiet "https://x-access-token:${SYNC_TOKEN}@github.com/${SYNC_REPO}.git" "$RUNNER_TEMP/gegevens" \
-            || { echo "::error::Kon de privé-opslag ${SYNC_REPO} niet ophalen. Controleer SYNC_TOKEN (leesrechten op die opslag)."; exit 1; }
-          git -C "$RUNNER_TEMP/gegevens" remote set-url origin "https://github.com/${SYNC_REPO}.git"   # sleutel niet meebewaren
+          git -C "$RUNNER_TEMP/gegevens" remote set-url origin "https://github.com/${SYNC_REPO}.git"
           ls "$RUNNER_TEMP/gegevens"
           [ -f "$RUNNER_TEMP/gegevens/sync.json" ] || echo "::warning::sync.json staat niet in ${SYNC_REPO}; is de app al gekoppeld?"
           tar -czf "$RUNNER_TEMP/out/concerten-gegevens-$D.tar.gz" -C "$RUNNER_TEMP" gegevens

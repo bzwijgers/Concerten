@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 223
+"good": 220
 },
 "acu": {
 "good": 7
@@ -26,7 +26,7 @@
 "good": 38
 },
 "bibelot": {
-"good": 67
+"good": 65
 },
 "bird": {
 "good": 19
@@ -35,13 +35,13 @@
 "good": 7
 },
 "boerderij": {
-"good": 71
+"good": 70
 },
 "bolwerk": {
-"good": 44
+"good": 43
 },
 "bos": {
-"good": 10
+"good": 9
 },
 "bosuil": {
 "good": 57
@@ -50,52 +50,52 @@
 "good": 3
 },
 "bridges": {
-"good": 17
+"good": 16
 },
 "burgerweeshuis": {
-"good": 52
+"good": 50
 },
 "cacao": {
-"good": 17
+"good": 16
 },
 "capsloc": {
 "good": 12
 },
 "casino": {
-"good": 20
+"good": 18
 },
 "cinetol": {
-"good": 51
+"good": 50
 },
 "concertgebouw": {
 "good": 24
 },
 "corneel": {
-"good": 27
+"good": 26
 },
 "dbs": {
 "good": 72
 },
 "depot": {
-"good": 89
+"good": 88
 },
 "doornroosje": {
-"good": 181
+"good": 178
 },
 "druckluft": {
 "good": 18
 },
 "dynamo": {
-"good": 36
+"good": 33
 },
 "effenaar": {
-"good": 111
+"good": 109
 },
 "ekko": {
-"good": 50
+"good": 48
 },
 "engel": {
-"good": 88
+"good": 86
 },
 "fest_alcatraz": {
 "good": 1
@@ -194,13 +194,13 @@
 "good": 0
 },
 "fluor": {
-"good": 52
+"good": 51
 },
 "gashouder": {
-"good": 26
+"good": 25
 },
 "gebouwt": {
-"good": 55
+"good": 53
 },
 "gigant": {
 "good": 32
@@ -209,25 +209,25 @@
 "good": 48
 },
 "ha": {
-"good": 60
+"good": 59
 },
 "hedon": {
-"good": 111
+"good": 109
 },
 "helling": {
-"good": 60
+"good": 58
 },
 "helvete": {
-"good": 20
+"good": 19
 },
 "hof": {
-"good": 23
+"good": 22
 },
 "iduna": {
-"good": 38
+"good": 37
 },
 "kade": {
-"good": 8
+"good": 7
 },
 "klokgebouw": {
 "good": 10
@@ -236,13 +236,13 @@
 "good": 66
 },
 "kroepoek": {
-"good": 20
+"good": 19
 },
 "kulttempel": {
 "good": 55
 },
 "lantaren": {
-"good": 65
+"good": 64
 },
 "littledevil": {
 "good": 7
@@ -254,28 +254,28 @@
 "good": 38
 },
 "luxor": {
-"good": 115
+"good": 114
 },
 "maassilo": {
 "good": 0
 },
 "manifesto": {
-"good": 11
+"good": 10
 },
 "meester": {
-"good": 16
+"good": 15
 },
 "melkweg": {
 "good": 262
 },
 "metropool": {
-"good": 137
+"good": 131
 },
 "mezz": {
-"good": 139
+"good": 136
 },
 "musicon": {
-"good": 44
+"good": 43
 },
 "muziekgieterij": {
 "good": 84
@@ -285,71 +285,71 @@
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 85
+"good": 82
 },
 "nobel": {
-"good": 94
+"good": 92
 },
 "nor": {},
 "o13": {
-"good": 130
+"good": 129
 },
 "occii": {
-"good": 22
+"good": 21
 },
 "olt": {
 "good": 14
 },
 "p3": {
-"good": 56
+"good": 58
 },
 "paard": {
-"good": 128
+"good": 125
 },
 "paradiso": {
-"good": 412
+"good": 409
 },
 "patronaat": {
-"good": 154
+"good": 151
 },
 "pul": {
-"good": 57
+"good": 56
 },
 "qfactory": {
-"good": 37
+"good": 36
 },
 "reflektor": {
-"good": 59
+"good": 58
 },
 "roma": {
 "good": 19
 },
 "rotown": {
-"good": 117
+"good": 115
 },
 "rwa": {
 "good": 25
 },
 "simplon": {
-"good": 57
+"good": 56
 },
 "sounddog": {
-"good": 19
+"good": 18
 },
 "sowhat": {
-"good": 24
+"good": 23
 },
 "spot": {
 "good": 178
 },
 "studiogonz": {
-"good": 21
+"good": 20
 },
 "tbeest": {
-"good": 26
+"good": 25
 },
 "ticketmaster": {
-"good": 706
+"good": 702
 },
 "tivoli": {
 "good": 324
@@ -358,7 +358,7 @@
 "good": 5
 },
 "trix": {
-"good": 108
+"good": 107
 },
 "turbinenhalle": {
 "good": 32
@@ -370,10 +370,10 @@
 "good": 14
 },
 "vera": {
-"good": 50
+"good": 49
 },
 "victorie": {
-"good": 88
+"good": 86
 },
 "vierad": {
 "good": 15
@@ -382,10 +382,10 @@
 "good": 24
 },
 "vorst": {
-"good": 56
+"good": 55
 },
 "vorstin": {
-"good": 66
+"good": 64
 },
 "w2": {
 "good": 18

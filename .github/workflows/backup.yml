@@ -85,20 +85,17 @@ jobs:
           if [ -n "${PCLOUD_UPLOAD_CODE:-}" ]; then
             CODE=$(printf '%s' "$PCLOUD_UPLOAD_CODE" | sed 's/.*code=//' | tr -d '[:space:]')
             echo "::add-mask::$CODE"
-            OKCOUNT=0
-            for F in "$RUNNER_TEMP"/out/*; do
-              NAME="BackUp $D - $(basename "$F")"
-              DONE=0
-              for A in "$API" https://eapi.pcloud.com https://api.pcloud.com; do
-                R=$(curl -sS -F "file=@$F;filename=$NAME" "$A/uploadtolink?code=$CODE&names=GitHub-backup" || true)
-                RES=$(printf '%s' "$R" | jq -r '.result // "fout"' 2>/dev/null || echo fout)
-                if [ "$RES" = "0" ]; then echo "Geüpload via uploadlink: $NAME"; DONE=1; OKCOUNT=$((OKCOUNT+1)); break; fi
-                echo "Uploadlink via $A gaf: $(printf '%s' "$R" | jq -r '"\(.result): \(.error)"' 2>/dev/null || echo onbekend)"
-              done
-              [ "$DONE" = 1 ] || { echo "::error::Upload van $NAME naar de pCloud-uploadlink mislukt."; exit 1; }
+            # Alle bestanden in één keer: pCloud maakt per upload een map "Files from GitHub-backup on <datum>",
+            # zo komen de bestanden van één back-up samen in één map (los geüpload kreeg elk bestand een eigen map)
+            ARGS=(); N=0
+            for F in "$RUNNER_TEMP"/out/*; do ARGS+=(-F "file$N=@$F;filename=BackUp $D - $(basename "$F")"); N=$((N+1)); done
+            for A in "$API" https://eapi.pcloud.com https://api.pcloud.com; do
+              R=$(curl -sS "${ARGS[@]}" "$A/uploadtolink?code=$CODE&names=GitHub-backup" || true)
+              RES=$(printf '%s' "$R" | jq -r '.result // "fout"' 2>/dev/null || echo fout)
+              if [ "$RES" = "0" ]; then echo "Klaar: $N bestanden samen in één pCloud-map geüpload"; exit 0; fi
+              echo "Uploadlink via $A gaf: $(printf '%s' "$R" | jq -r '"\(.result): \(.error)"' 2>/dev/null || echo onbekend)"
             done
-            echo "Klaar: $OKCOUNT bestanden in je pCloud-map met de uploadlink"
-            exit 0
+            echo "::error::Upload naar de pCloud-uploadlink mislukt."; exit 1
           fi
           # Route 2: inloggen met een toegangssleutel of wachtwoord
           # Inloggen (wachtwoord gaat via POST, niet in de URL)

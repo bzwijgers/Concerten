@@ -303,7 +303,7 @@ def main():
         try:
             raw = ticketmaster.fetch_all(tm_key)
             have = [e for g in fresh.values() for e in g] + [e for e in events.values() if not e["v"].startswith("tm-") and e["v"] not in fresh]
-            got, info = ticketmaster.convert(raw, [e for e in have if e["d"] >= today])
+            got, info = ticketmaster.convert(raw, [e for e in have if e["d"] >= today], ticketmaster.own_skip(status))
             n = sum(len(g) for g in got.values())
             if n < 20:
                 raise RuntimeError(f"only {n} events")

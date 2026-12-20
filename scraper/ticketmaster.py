@@ -16,6 +16,16 @@ OWN = ["paradiso", "melkweg", "013", "tivolivredenburg", "tivoli", "effenaar", "
        "luxorlive", "willemtwee", "gigant", "fluor", "vorstin", "p3purmerend", "demeester", "occii", "cinetol", "groeneengel", "backstagebridges", "muziekgieterij", "poppodiumvolt", "dekade", "nieuwenor", "annabel", "halloffame", "hallfame", "qbus", "walhalla",
        "anciennebelgique", "concertgebouw", "maassilo", "bitterzoet", "kroepoekfabriek", "cacaofabriek", "corneel", "worm", "afasdome", "sportpaleis", "lottoarena", "vorstnationaal", "forestnational", "trix", "deroma", "hetdepot", "handelsbeurs", "dekreun", "4ad",
        "muziekclubn9", "decasino", "reflektor", "hetbos"]
+# eigen zaal die automatische bezoekers weigert (dec 2026): dan wat Ticketmaster van die zaal heeft als vangnet
+FALLBACK = {"amare": "amare", "n9": "muziekclubn9"}
+
+
+def own_skip(status):
+    """Namen om over te slaan: alle eigen zalen, behalve die waarvan het eigen ophalen nu mislukt."""
+    off = {FALLBACK[k] for k in FALLBACK if not (status.get(k) or {}).get("ok")}
+    return [o for o in OWN if o not in off]
+
+
 # horeca/arrangementen bij grote zalen: geen aparte zaal
 HOSPITALITY = re.compile(r"\b(loge|lounge|skybox|hospitality)\b|ziggo\s*dome\s*club", re.I)
 # geen klassiek, jazz of dance (zelfde regel als bij Tivoli)
@@ -93,7 +103,7 @@ def fetch_all(key, days=600):
     return raw
 
 
-def convert(raw, have):
+def convert(raw, have, skip=None):
     """raw: Ticketmaster-events; have: lijst van onze eigen events (alle zalen) om dubbelen te vermijden.
     Geeft (events per venue-key, venues-info)."""
     by_day = {}
@@ -126,7 +136,7 @@ def convert(raw, have):
         city = ((v.get("city") or {}).get("name") or "").strip()
         vn = norm(vname)
         if HOSPITALITY.search(vname): skipped["geen concert"] += 1; continue
-        if any(o in vn for o in OWN): skipped["eigen zaal"] += 1; continue
+        if any(o in vn for o in (OWN if skip is None else skip)): skipped["eigen zaal"] += 1; continue
         k = (vn, d, norm(name))
         if k in seen: continue
         seen.add(k)

@@ -23,7 +23,7 @@
 "good": 6
 },
 "baroeg": {
-"good": 38
+"good": 40
 },
 "bibelot": {
 "good": 64
@@ -71,16 +71,16 @@
 "good": 23
 },
 "corneel": {
-"good": 26
+"good": 27
 },
 "dbs": {
-"good": 71
+"good": 72
 },
 "depot": {
 "good": 87
 },
 "doornroosje": {
-"good": 177
+"good": 178
 },
 "druckluft": {
 "good": 18
@@ -164,7 +164,7 @@
 "good": 1
 },
 "fest_pukkelpop": {
-"good": 0
+"good": 1
 },
 "fest_roadburn": {
 "good": 1
@@ -269,13 +269,13 @@
 "good": 262
 },
 "metropool": {
-"good": 132
+"good": 133
 },
 "mezz": {
 "good": 134
 },
 "musicon": {
-"good": 42
+"good": 44
 },
 "muziekgieterij": {
 "good": 83
@@ -292,7 +292,7 @@
 },
 "nor": {},
 "o13": {
-"good": 129
+"good": 130
 },
 "occii": {
 "good": 21
@@ -310,16 +310,16 @@
 "good": 405
 },
 "patronaat": {
-"good": 149
+"good": 150
 },
 "pul": {
-"good": 56
+"good": 57
 },
 "qfactory": {
 "good": 35
 },
 "reflektor": {
-"good": 58
+"good": 59
 },
 "roma": {
 "good": 19
@@ -349,7 +349,7 @@
 "good": 25
 },
 "ticketmaster": {
-"good": 698
+"good": 699
 },
 "tivoli": {
 "good": 324

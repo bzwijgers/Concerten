@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 222
+"good": 221
 },
 "acu": {
 "good": 7
@@ -53,7 +53,7 @@
 "good": 16
 },
 "burgerweeshuis": {
-"good": 49
+"good": 50
 },
 "cacao": {
 "good": 16
@@ -74,7 +74,7 @@
 "good": 27
 },
 "dbs": {
-"good": 71
+"good": 72
 },
 "depot": {
 "good": 87
@@ -83,7 +83,7 @@
 "good": 178
 },
 "druckluft": {
-"good": 18
+"good": 19
 },
 "dynamo": {
 "good": 32
@@ -128,7 +128,8 @@
 "good": 0
 },
 "fest_groezrock": {
-"good": 0
+"good": 0,
+"since": "2026-12-22"
 },
 "fest_itg": {
 "good": 1
@@ -212,17 +213,16 @@
 "good": 59
 },
 "hedon": {
-"good": 109
+"good": 111
 },
 "helling": {
 "good": 59
 },
 "helvete": {
-"good": 19,
-"since": "2026-12-22"
+"good": 19
 },
 "hof": {
-"good": 22
+"good": 23
 },
 "iduna": {
 "good": 36
@@ -270,23 +270,23 @@
 "good": 262
 },
 "metropool": {
-"good": 133
+"good": 135
 },
 "mezz": {
 "good": 134
 },
 "musicon": {
-"good": 43
+"good": 44
 },
 "muziekgieterij": {
-"good": 83
+"good": 84
 },
 "n9": {
 "good": 16,
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 83
+"good": 84
 },
 "nobel": {
 "good": 92
@@ -302,8 +302,7 @@
 "good": 14
 },
 "p3": {
-"good": 58,
-"since": "2026-12-22"
+"good": 59
 },
 "paard": {
 "good": 125
@@ -312,13 +311,13 @@
 "good": 404
 },
 "patronaat": {
-"good": 150
+"good": 153
 },
 "pul": {
 "good": 57
 },
 "qfactory": {
-"good": 34
+"good": 35
 },
 "reflektor": {
 "good": 59
@@ -327,7 +326,7 @@
 "good": 18
 },
 "rotown": {
-"good": 117
+"good": 118
 },
 "rwa": {
 "good": 24
@@ -345,13 +344,13 @@
 "good": 177
 },
 "studiogonz": {
-"good": 20
+"good": 21
 },
 "tbeest": {
 "good": 25
 },
 "ticketmaster": {
-"good": 700
+"good": 701
 },
 "tivoli": {
 "good": 324
@@ -363,7 +362,7 @@
 "good": 107
 },
 "turbinenhalle": {
-"good": 31
+"good": 34
 },
 "v11": {
 "good": 14

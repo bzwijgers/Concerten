@@ -4,7 +4,7 @@
 "n9"
 ],
 "ab": {
-"good": 220
+"good": 222
 },
 "acu": {
 "good": 7
@@ -44,7 +44,7 @@
 "good": 9
 },
 "bosuil": {
-"good": 56
+"good": 57
 },
 "botanique": {
 "good": 3
@@ -65,7 +65,7 @@
 "good": 18
 },
 "cinetol": {
-"good": 49
+"good": 52
 },
 "concertgebouw": {
 "good": 23
@@ -74,7 +74,7 @@
 "good": 27
 },
 "dbs": {
-"good": 72
+"good": 71
 },
 "depot": {
 "good": 87
@@ -89,13 +89,13 @@
 "good": 32
 },
 "effenaar": {
-"good": 108
+"good": 111
 },
 "ekko": {
 "good": 47
 },
 "engel": {
-"good": 85
+"good": 84
 },
 "fest_alcatraz": {
 "good": 1
@@ -215,10 +215,11 @@
 "good": 109
 },
 "helling": {
-"good": 57
+"good": 59
 },
 "helvete": {
-"good": 19
+"good": 19,
+"since": "2026-12-22"
 },
 "hof": {
 "good": 22
@@ -239,13 +240,13 @@
 "good": 18
 },
 "kulttempel": {
-"good": 55
+"good": 54
 },
 "lantaren": {
 "good": 62
 },
 "littledevil": {
-"good": 7
+"good": 8
 },
 "lockkeepers": {
 "good": 10
@@ -275,7 +276,7 @@
 "good": 134
 },
 "musicon": {
-"good": 44
+"good": 43
 },
 "muziekgieterij": {
 "good": 83
@@ -285,10 +286,10 @@
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 82
+"good": 83
 },
 "nobel": {
-"good": 91
+"good": 92
 },
 "nor": {},
 "o13": {
@@ -301,13 +302,14 @@
 "good": 14
 },
 "p3": {
-"good": 58
+"good": 58,
+"since": "2026-12-22"
 },
 "paard": {
 "good": 125
 },
 "paradiso": {
-"good": 405
+"good": 404
 },
 "patronaat": {
 "good": 150
@@ -316,16 +318,16 @@
 "good": 57
 },
 "qfactory": {
-"good": 35
+"good": 34
 },
 "reflektor": {
 "good": 59
 },
 "roma": {
-"good": 19
+"good": 18
 },
 "rotown": {
-"good": 113
+"good": 117
 },
 "rwa": {
 "good": 24
@@ -349,7 +351,7 @@
 "good": 25
 },
 "ticketmaster": {
-"good": 699
+"good": 700
 },
 "tivoli": {
 "good": 324
@@ -385,7 +387,7 @@
 "good": 54
 },
 "vorstin": {
-"good": 63
+"good": 62
 },
 "w2": {
 "good": 18

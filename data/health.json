@@ -29,7 +29,7 @@
 "good": 65
 },
 "bird": {
-"good": 19
+"good": 20
 },
 "bitterzoet": {
 "good": 7
@@ -38,7 +38,7 @@
 "good": 70
 },
 "bolwerk": {
-"good": 44
+"good": 45
 },
 "bos": {
 "good": 10
@@ -53,7 +53,7 @@
 "good": 16
 },
 "burgerweeshuis": {
-"good": 50
+"good": 51
 },
 "cacao": {
 "good": 16
@@ -74,13 +74,13 @@
 "good": 27
 },
 "dbs": {
-"good": 75
+"good": 74
 },
 "depot": {
 "good": 87
 },
 "doornroosje": {
-"good": 177
+"good": 180
 },
 "druckluft": {
 "good": 19
@@ -224,7 +224,7 @@
 "good": 23
 },
 "iduna": {
-"good": 38
+"good": 39
 },
 "kade": {
 "good": 7
@@ -242,7 +242,7 @@
 "good": 54
 },
 "lantaren": {
-"good": 64
+"good": 65
 },
 "littledevil": {
 "good": 10
@@ -254,7 +254,7 @@
 "good": 38
 },
 "luxor": {
-"good": 112
+"good": 113
 },
 "maassilo": {
 "good": 0
@@ -272,7 +272,7 @@
 "good": 136
 },
 "mezz": {
-"good": 134
+"good": 135
 },
 "musicon": {
 "good": 44
@@ -288,13 +288,13 @@
 "good": 85
 },
 "nobel": {
-"good": 92
+"good": 93
 },
 "nor": {
 "since": "2026-12-23"
 },
 "o13": {
-"good": 131
+"good": 132
 },
 "occii": {
 "good": 21
@@ -306,10 +306,10 @@
 "good": 59
 },
 "paard": {
-"good": 125
+"good": 126
 },
 "paradiso": {
-"good": 403
+"good": 404
 },
 "patronaat": {
 "good": 152
@@ -342,7 +342,7 @@
 "good": 23
 },
 "spot": {
-"good": 175
+"good": 177
 },
 "studiogonz": {
 "good": 21
@@ -351,7 +351,7 @@
 "good": 25
 },
 "ticketmaster": {
-"good": 702
+"good": 703
 },
 "tivoli": {
 "good": 324,
@@ -376,7 +376,7 @@
 "good": 50
 },
 "victorie": {
-"good": 86
+"good": 87
 },
 "vierad": {
 "good": 15

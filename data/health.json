@@ -26,7 +26,7 @@
 "good": 40
 },
 "bibelot": {
-"good": 64
+"good": 65
 },
 "bird": {
 "good": 19
@@ -35,16 +35,16 @@
 "good": 7
 },
 "boerderij": {
-"good": 69
+"good": 70
 },
 "bolwerk": {
-"good": 43
+"good": 44
 },
 "bos": {
-"good": 9
+"good": 10
 },
 "bosuil": {
-"good": 57
+"good": 58
 },
 "botanique": {
 "good": 3
@@ -74,13 +74,13 @@
 "good": 27
 },
 "dbs": {
-"good": 72
+"good": 75
 },
 "depot": {
 "good": 87
 },
 "doornroosje": {
-"good": 178
+"good": 177
 },
 "druckluft": {
 "good": 19
@@ -89,7 +89,7 @@
 "good": 32
 },
 "effenaar": {
-"good": 111
+"good": 116
 },
 "ekko": {
 "good": 47
@@ -128,8 +128,7 @@
 "good": 0
 },
 "fest_groezrock": {
-"good": 0,
-"since": "2026-12-22"
+"good": 0
 },
 "fest_itg": {
 "good": 1
@@ -216,7 +215,7 @@
 "good": 111
 },
 "helling": {
-"good": 59
+"good": 60
 },
 "helvete": {
 "good": 19
@@ -225,7 +224,7 @@
 "good": 23
 },
 "iduna": {
-"good": 36
+"good": 38
 },
 "kade": {
 "good": 7
@@ -243,10 +242,10 @@
 "good": 54
 },
 "lantaren": {
-"good": 62
+"good": 64
 },
 "littledevil": {
-"good": 8
+"good": 10
 },
 "lockkeepers": {
 "good": 10
@@ -255,7 +254,7 @@
 "good": 38
 },
 "luxor": {
-"good": 111
+"good": 112
 },
 "maassilo": {
 "good": 0
@@ -270,7 +269,7 @@
 "good": 262
 },
 "metropool": {
-"good": 135
+"good": 136
 },
 "mezz": {
 "good": 134
@@ -279,21 +278,23 @@
 "good": 44
 },
 "muziekgieterij": {
-"good": 84
+"good": 85
 },
 "n9": {
 "good": 16,
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 84
+"good": 85
 },
 "nobel": {
 "good": 92
 },
-"nor": {},
+"nor": {
+"since": "2026-12-23"
+},
 "o13": {
-"good": 130
+"good": 131
 },
 "occii": {
 "good": 21
@@ -308,16 +309,16 @@
 "good": 125
 },
 "paradiso": {
-"good": 404
+"good": 403
 },
 "patronaat": {
-"good": 153
+"good": 152
 },
 "pul": {
 "good": 57
 },
 "qfactory": {
-"good": 35
+"good": 36
 },
 "reflektor": {
 "good": 59
@@ -326,7 +327,7 @@
 "good": 18
 },
 "rotown": {
-"good": 118
+"good": 114
 },
 "rwa": {
 "good": 24
@@ -341,7 +342,7 @@
 "good": 23
 },
 "spot": {
-"good": 177
+"good": 175
 },
 "studiogonz": {
 "good": 21
@@ -350,10 +351,11 @@
 "good": 25
 },
 "ticketmaster": {
-"good": 701
+"good": 702
 },
 "tivoli": {
-"good": 324
+"good": 324,
+"since": "2026-12-23"
 },
 "tolhuistuin": {
 "good": 5
@@ -362,7 +364,7 @@
 "good": 107
 },
 "turbinenhalle": {
-"good": 34
+"good": 35
 },
 "v11": {
 "good": 14
@@ -374,7 +376,7 @@
 "good": 50
 },
 "victorie": {
-"good": 85
+"good": 86
 },
 "vierad": {
 "good": 15
@@ -386,7 +388,7 @@
 "good": 54
 },
 "vorstin": {
-"good": 62
+"good": 63
 },
 "w2": {
 "good": 18

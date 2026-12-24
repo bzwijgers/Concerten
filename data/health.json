@@ -1,7 +1,9 @@
 {
 "_last": [
 "amare",
-"n9"
+"n9",
+"nor",
+"tivoli"
 ],
 "ab": {
 "good": 221
@@ -13,7 +15,7 @@
 "good": 33
 },
 "altenberg": {
-"good": 12
+"good": 10
 },
 "amare": {
 "good": 24,
@@ -35,10 +37,12 @@
 "good": 7
 },
 "boerderij": {
-"good": 70
+"good": 70,
+"since": "2026-12-24"
 },
 "bolwerk": {
-"good": 45
+"good": 45,
+"since": "2026-12-24"
 },
 "bos": {
 "good": 10
@@ -47,7 +51,7 @@
 "good": 58
 },
 "botanique": {
-"good": 3
+"good": 0
 },
 "bridges": {
 "good": 16
@@ -62,7 +66,8 @@
 "good": 12
 },
 "casino": {
-"good": 18
+"good": 18,
+"since": "2026-12-24"
 },
 "cinetol": {
 "good": 52
@@ -74,19 +79,20 @@
 "good": 27
 },
 "dbs": {
-"good": 74
+"good": 75
 },
 "depot": {
 "good": 87
 },
 "doornroosje": {
-"good": 180
+"good": 178
 },
 "druckluft": {
 "good": 19
 },
 "dynamo": {
-"good": 32
+"good": 32,
+"since": "2026-12-24"
 },
 "effenaar": {
 "good": 116
@@ -95,7 +101,7 @@
 "good": 47
 },
 "engel": {
-"good": 84
+"good": 82
 },
 "fest_alcatraz": {
 "good": 1
@@ -119,7 +125,7 @@
 "good": 0
 },
 "fest_dynamo": {
-"good": 1
+"good": 0
 },
 "fest_esns": {
 "good": 1
@@ -131,7 +137,7 @@
 "good": 0
 },
 "fest_itg": {
-"good": 1
+"good": 0
 },
 "fest_itgwo": {
 "good": 1
@@ -146,19 +152,23 @@
 "good": 0
 },
 "fest_lotd": {
-"good": 1
+"good": 1,
+"since": "2026-12-24"
 },
 "fest_lowlands": {
-"good": 1
+"good": 1,
+"since": "2026-12-24"
 },
 "fest_motel": {
-"good": 1
+"good": 1,
+"since": "2026-12-24"
 },
 "fest_paaspop": {
 "good": 1
 },
 "fest_pinkpop": {
-"good": 1
+"good": 1,
+"since": "2026-12-24"
 },
 "fest_pitfest": {
 "good": 1
@@ -170,7 +180,7 @@
 "good": 1
 },
 "fest_soh": {
-"good": 1
+"good": 0
 },
 "fest_suikerrock": {
 "good": 1
@@ -194,7 +204,8 @@
 "good": 0
 },
 "fluor": {
-"good": 49
+"good": 49,
+"since": "2026-12-24"
 },
 "gashouder": {
 "good": 25
@@ -203,7 +214,7 @@
 "good": 54
 },
 "gigant": {
-"good": 31
+"good": 32
 },
 "grenswerk": {
 "good": 48
@@ -212,13 +223,14 @@
 "good": 59
 },
 "hedon": {
-"good": 111
+"good": 112
 },
 "helling": {
-"good": 60
+"good": 59
 },
 "helvete": {
-"good": 19
+"good": 19,
+"since": "2026-12-24"
 },
 "hof": {
 "good": 23
@@ -236,16 +248,16 @@
 "good": 66
 },
 "kroepoek": {
-"good": 18
+"good": 17
 },
 "kulttempel": {
-"good": 54
+"good": 55
 },
 "lantaren": {
-"good": 65
+"good": 64
 },
 "littledevil": {
-"good": 10
+"good": 9
 },
 "lockkeepers": {
 "good": 10
@@ -272,7 +284,7 @@
 "good": 136
 },
 "mezz": {
-"good": 135
+"good": 137
 },
 "musicon": {
 "good": 44
@@ -288,13 +300,13 @@
 "good": 85
 },
 "nobel": {
-"good": 93
+"good": 94
 },
 "nor": {
 "since": "2026-12-23"
 },
 "o13": {
-"good": 132
+"good": 131
 },
 "occii": {
 "good": 21
@@ -312,7 +324,8 @@
 "good": 404
 },
 "patronaat": {
-"good": 152
+"good": 152,
+"since": "2026-12-24"
 },
 "pul": {
 "good": 57
@@ -321,16 +334,18 @@
 "good": 36
 },
 "reflektor": {
-"good": 59
+"good": 59,
+"since": "2026-12-24"
 },
 "roma": {
-"good": 18
+"good": 18,
+"since": "2026-12-24"
 },
 "rotown": {
-"good": 114
+"good": 113
 },
 "rwa": {
-"good": 24
+"good": 23
 },
 "simplon": {
 "good": 56
@@ -339,19 +354,20 @@
 "good": 18
 },
 "sowhat": {
-"good": 23
+"good": 22
 },
 "spot": {
 "good": 177
 },
 "studiogonz": {
-"good": 21
+"good": 21,
+"since": "2026-12-24"
 },
 "tbeest": {
-"good": 25
+"good": 26
 },
 "ticketmaster": {
-"good": 703
+"good": 701
 },
 "tivoli": {
 "good": 324,
@@ -361,10 +377,11 @@
 "good": 5
 },
 "trix": {
-"good": 107
+"good": 107,
+"since": "2026-12-24"
 },
 "turbinenhalle": {
-"good": 35
+"good": 39
 },
 "v11": {
 "good": 14
@@ -382,7 +399,8 @@
 "good": 15
 },
 "volt": {
-"good": 24
+"good": 24,
+"since": "2026-12-24"
 },
 "vorst": {
 "good": 54
@@ -394,7 +412,8 @@
 "good": 18
 },
 "walhalla": {
-"good": 37
+"good": 37,
+"since": "2026-12-24"
 },
 "worm": {
 "good": 8

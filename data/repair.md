@@ -1,6 +1,6 @@
 @bzwijgers, ochtendcontrole 2026-12-24:
 
-- De ochtendupdate van vandaag is na ruim 90 minuten wachten nog niet klaar (er is nog geen 'Update concerten 2026-12-24' van de bot). Ik heb daarom niets kunnen controleren of repareren.
-- Graag even kijken of de update op GitHub (Actions) is vastgelopen of mislukt.
+- Rechtzetting: mijn vorige bericht van vanochtend (dat de update niet klaar zou zijn) klopte niet meer. De update van vandaag is om 04:20 UTC wél afgerond; ik had hem net gemist.
+- Nieuwe Nor en TivoliVredenburg: je pc heeft sinds 15 december geen nieuwe lijst gestuurd. Dit kan ik niet vanaf hier oplossen: graag de pc aanzetten zodat hij de lijsten weer verstuurt. De laatst bekende concerten blijven intussen in de agenda staan.
 
-Alles is dus nog niet in orde: de controle is niet uitgevoerd.
+Verder is alles in orde: er hoefde geen enkele zaal gerepareerd te worden.

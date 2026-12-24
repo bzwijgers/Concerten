@@ -1,7 +1,6 @@
-@bzwijgers, ochtendcontrole 2026-12-20:
+@bzwijgers, ochtendcontrole 2026-12-24:
 
-- **Amare**: de site laat alleen echte bezoekers binnen (een beveiligingscontrole van de website, foutmelding 403). Dat omzeil ik niet, dus ik heb niets aan de code veranderd. De laatst bekende concerten blijven in de agenda staan.
-- **N9**: de site toont nu een "Checking if you're human"-scherm (Anubis-beveiliging), waardoor er 0 concerten binnenkomen. Dat omzeil ik niet, dus ik heb niets veranderd. De laatst bekende concerten blijven staan.
-- **Melkweg**: vanochtend opgehaald via de ochtendcontrole (265 concerten).
+- De ochtendupdate van vandaag is na ruim 90 minuten wachten nog niet klaar (er is nog geen 'Update concerten 2026-12-24' van de bot). Ik heb daarom niets kunnen controleren of repareren.
+- Graag even kijken of de update op GitHub (Actions) is vastgelopen of mislukt.
 
-Niet alles is in orde: Amare en N9 blokkeren geautomatiseerde toegang en kunnen alleen met toestemming van de zaal zelf weer in de agenda komen.
+Alles is dus nog niet in orde: de controle is niet uitgevoerd.

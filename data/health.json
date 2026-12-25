@@ -28,7 +28,8 @@
 "good": 40
 },
 "bibelot": {
-"good": 65
+"good": 65,
+"since": "2026-12-25"
 },
 "bird": {
 "good": 21
@@ -43,7 +44,7 @@
 "good": 46
 },
 "bos": {
-"good": 10
+"good": 11
 },
 "bosuil": {
 "good": 58
@@ -73,7 +74,7 @@
 "good": 23
 },
 "corneel": {
-"good": 27
+"good": 28
 },
 "dbs": {
 "good": 75
@@ -82,10 +83,10 @@
 "good": 87
 },
 "doornroosje": {
-"good": 180
+"good": 181
 },
 "druckluft": {
-"good": 19
+"good": 18
 },
 "dynamo": {
 "good": 32
@@ -94,7 +95,7 @@
 "good": 116
 },
 "ekko": {
-"good": 48
+"good": 47
 },
 "engel": {
 "good": 82
@@ -229,7 +230,7 @@
 "good": 39
 },
 "kade": {
-"good": 7
+"good": 6
 },
 "klokgebouw": {
 "good": 10
@@ -244,7 +245,7 @@
 "good": 55
 },
 "lantaren": {
-"good": 64
+"good": 63
 },
 "littledevil": {
 "good": 9
@@ -253,7 +254,7 @@
 "good": 10
 },
 "lottoarena": {
-"good": 38
+"good": 40
 },
 "luxor": {
 "good": 114
@@ -271,7 +272,7 @@
 "good": 262
 },
 "metropool": {
-"good": 137
+"good": 136
 },
 "mezz": {
 "good": 139
@@ -287,7 +288,7 @@
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 86
+"good": 83
 },
 "nobel": {
 "good": 95
@@ -296,25 +297,25 @@
 "since": "2026-12-23"
 },
 "o13": {
-"good": 131
+"good": 130
 },
 "occii": {
-"good": 21
+"good": 22
 },
 "olt": {
 "good": 14
 },
 "p3": {
-"good": 59
+"good": 58
 },
 "paard": {
-"good": 126
+"good": 125
 },
 "paradiso": {
 "good": 404
 },
 "patronaat": {
-"good": 152
+"good": 151
 },
 "pul": {
 "good": 57
@@ -329,7 +330,7 @@
 "good": 18
 },
 "rotown": {
-"good": 113
+"good": 112
 },
 "rwa": {
 "good": 23
@@ -353,7 +354,7 @@
 "good": 26
 },
 "ticketmaster": {
-"good": 703
+"good": 704
 },
 "tivoli": {
 "good": 324,
@@ -378,7 +379,7 @@
 "good": 50
 },
 "victorie": {
-"good": 88
+"good": 87
 },
 "vierad": {
 "good": 15

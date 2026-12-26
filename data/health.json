@@ -1,6 +1,7 @@
 {
 "_last": [
 "amare",
+"bibelot",
 "n9",
 "nor",
 "tivoli"
@@ -68,7 +69,7 @@
 "good": 18
 },
 "cinetol": {
-"good": 52
+"good": 51
 },
 "concertgebouw": {
 "good": 23
@@ -257,7 +258,7 @@
 "good": 40
 },
 "luxor": {
-"good": 114
+"good": 113
 },
 "maassilo": {
 "good": 0
@@ -272,7 +273,7 @@
 "good": 262
 },
 "metropool": {
-"good": 136
+"good": 135
 },
 "mezz": {
 "good": 139
@@ -309,10 +310,10 @@
 "good": 58
 },
 "paard": {
-"good": 125
+"good": 124
 },
 "paradiso": {
-"good": 404
+"good": 403
 },
 "patronaat": {
 "good": 151
@@ -321,7 +322,7 @@
 "good": 57
 },
 "qfactory": {
-"good": 37
+"good": 36
 },
 "reflektor": {
 "good": 59
@@ -367,7 +368,7 @@
 "good": 107
 },
 "turbinenhalle": {
-"good": 39
+"good": 38
 },
 "v11": {
 "good": 14

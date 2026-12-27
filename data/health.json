@@ -33,7 +33,7 @@
 "since": "2026-12-25"
 },
 "bird": {
-"good": 21
+"good": 20
 },
 "bitterzoet": {
 "good": 7
@@ -57,10 +57,10 @@
 "good": 16
 },
 "burgerweeshuis": {
-"good": 51
+"good": 50
 },
 "cacao": {
-"good": 16
+"good": 15
 },
 "capsloc": {
 "good": 12
@@ -84,7 +84,7 @@
 "good": 87
 },
 "doornroosje": {
-"good": 181
+"good": 179
 },
 "druckluft": {
 "good": 18
@@ -93,13 +93,13 @@
 "good": 32
 },
 "effenaar": {
-"good": 116
+"good": 115
 },
 "ekko": {
 "good": 47
 },
 "engel": {
-"good": 82
+"good": 81
 },
 "fest_alcatraz": {
 "good": 1
@@ -219,7 +219,7 @@
 "good": 112
 },
 "helling": {
-"good": 59
+"good": 58
 },
 "helvete": {
 "good": 20
@@ -249,7 +249,7 @@
 "good": 63
 },
 "littledevil": {
-"good": 9
+"good": 8
 },
 "lockkeepers": {
 "good": 10
@@ -258,7 +258,7 @@
 "good": 40
 },
 "luxor": {
-"good": 113
+"good": 111
 },
 "maassilo": {
 "good": 0
@@ -289,7 +289,7 @@
 "since": "2026-12-03"
 },
 "neushoorn": {
-"good": 83
+"good": 82
 },
 "nobel": {
 "good": 95
@@ -307,14 +307,13 @@
 "good": 14
 },
 "p3": {
-"good": 58,
-"since": "2026-12-26"
+"good": 58
 },
 "paard": {
-"good": 124
+"good": 123
 },
 "paradiso": {
-"good": 403
+"good": 402
 },
 "patronaat": {
 "good": 151
@@ -332,7 +331,7 @@
 "good": 18
 },
 "rotown": {
-"good": 112
+"good": 110
 },
 "rwa": {
 "good": 23
@@ -356,7 +355,7 @@
 "good": 26
 },
 "ticketmaster": {
-"good": 704
+"good": 703
 },
 "tivoli": {
 "good": 324,
@@ -375,13 +374,13 @@
 "good": 14
 },
 "vanpolanen": {
-"good": 15
+"good": 16
 },
 "vera": {
 "good": 50
 },
 "victorie": {
-"good": 87
+"good": 86
 },
 "vierad": {
 "good": 15

@@ -22,12 +22,9 @@ jobs:
                   return e.code, dict(e.headers), e.read().decode("utf-8", "replace")
               except Exception as e:
                   return "FOUT", {}, str(e)
-          for u in ["https://www.n9.be/agenda/", "https://www.amare.nl/nl/agenda"]:
-              s_, h, b = get(u, UA2)
-              print("=====", u, "met eerlijke naam zonder Mozilla:", s_, len(b))
+          for u in ["https://www.bitterzoet.com/", "https://www.bitterzoet.com/agenda/", "https://www.bitterzoet.com/robots.txt", "https://www.bitterzoet.com/sitemap.xml"]:
+              s_, h, b = get(u, UA)
+              print("=====", u, s_, len(b), "| server:", h.get("Server"))
               print("titel:", re.findall(r"<title>(.*?)</title>", b, re.S)[:1])
-              if "n9.be" in u:
-                  links = sorted(set(re.findall(r'href="([^"#]*?/agenda/[^"#]*)"', b)))
-                  print("agenda-links:", len(links)); print("\n".join(links[:15]))
-              else:
-                  print("kaarten:", len(re.findall(r"data-entry-id=", b)))
+              if "robots" in u or "sitemap" in u: print(re.sub(r"\s+", " ", b[:700]))
+              else: print("links met agenda/event:", len(set(re.findall(r'href="([^"#]*(?:agenda|event|concert)[^"#]*)"', b))), "| begin:", re.sub(r"\s+", " ", b[:300]))

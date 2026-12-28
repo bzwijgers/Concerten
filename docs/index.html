@@ -878,6 +878,25 @@ function dayCards() {
       (fil.length ? "" : '<button class="btn" data-dopen="' + esc(c.id) + '">🎟 Kaartje toevoegen</button>') + "</div>" + tourSet(c.id) + "</div>";
   }).join("");
 }
+/* zalen waarvan de eigen site de agenda weigert (of waarvan de pc-lijst oud is): de lijst kan dan onvolledig zijn */
+function partialVenues() {
+  var out = [], t4 = new Date(), t30 = new Date(); t4.setDate(t4.getDate() - 4); t30.setDate(t30.getDate() - 30);
+  Object.keys(STATUS).forEach(function (k) {
+    var s = STATUS[k], v = VENUES[k]; if (!s || !v || v.fest) return;
+    var failing = s.ok === false && s.count > 0;
+    var old = s.manual && s.checked && s.checked < iso(k === "bitterzoet" ? t30 : t4);
+    if (failing || old) out.push(k);
+  });
+  return out.sort(function (a, b) { return VENUES[a].label.localeCompare(VENUES[b].label); });
+}
+function partialBanner() {
+  var list = partialVenues(), sn = load("ca-partsnooze", "");
+  if (!list.length || (sn && sn >= TODAY)) return "";
+  return '<div class="since"><div class="bn" style="cursor:default"><b>ℹ️ Lijst mogelijk onvolledig</b><span style="display:block;-webkit-line-clamp:unset">' +
+    "De site van deze zaal laat de agenda niet binnen, dus nieuwe concerten kunnen later of niet verschijnen. Kijk bij deze zalen ook zelf: " +
+    list.map(function (k) { return '<a href="' + esc(VENUES[k].home) + '" target="_blank" rel="noopener" style="color:var(--fg);text-decoration:underline">' + esc(VENUES[k].label) + " ↗</a>"; }).join(" · ") +
+    '</span></div><button class="x" data-partoff aria-label="Verberg 3 dagen">✕</button></div>';
+}
 /* Bitterzoet laat de app niet binnen: eens per maand zelf de agenda kopiëren (op de pc), de pc-taak leest het in */
 function bzReminder() {
   var s = STATUS.bitterzoet, d0 = new Date(); d0.setDate(d0.getDate() - 30);
@@ -906,7 +925,7 @@ function renderAgenda() {
   var shown = 0;
   if (newVer) html += '<div class="since"><button data-newver><b>↻ Nieuwe versie van de agenda</b><span>Tik om te verversen; je blijft op dezelfde plek.</span></button></div>';
   if (SYNC && SYNC.token && SYNC.err) html += '<div class="since"><button data-syncfix style="border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)"><b style="color:var(--red)">⚠ Synchroniseren werkt niet meer</b><span>' + esc(SYNC.err) + " Tik om het te herstellen.</span></button></div>";
-  if (!anyFilter()) html += bzReminder() + apkBanner();
+  if (!anyFilter()) html += partialBanner() + bzReminder() + apkBanner();
   if (!st.q.trim()) html += dayCards();
   var bn = bandNews(); if (st.q.trim() || st.venue || st.city) bn = [];   /* altijd rekenen: dit geeft ook je bands door aan de telefoon */
   if (bn.length) html += '<div class="since"><button data-bandnews class="bn"><b>🎸 Nieuw van jouw artiesten · ' + bn.length + "</b><span>" +
@@ -2737,6 +2756,7 @@ $("main").addEventListener("click", function (e) {
   var hb_ = t.closest("[data-hbar]");
   if (hb_) { var bx = hb_.parentNode; [].forEach.call(bx.querySelectorAll(".hb.on"), function (x) { x.classList.remove("on"); }); hb_.classList.add("on");
     var rd = bx.nextElementSibling; if (rd && rd.hasAttribute("data-hread")) rd.textContent = hb_.getAttribute("data-hbar"); return; }
+  if (t.closest("[data-partoff]")) { var dp = new Date(); dp.setDate(dp.getDate() + 3); save("ca-partsnooze", iso(dp)); render(); return; }
   if (t.closest("[data-bzinfo]")) { st.bzopen = !st.bzopen; var yb_ = scrollY; render(); window.scrollTo(0, yb_); return; }
   if (t.closest("[data-bzdone]")) { var dz = new Date(); dz.setDate(dz.getDate() + 3); save("ca-bzsnooze", iso(dz)); st.bzopen = false; render(); return; }   /* de pc heeft even nodig */
   if (t.closest("[data-pmiss]")) { st.pmiss = !st.pmiss; var yp_ = scrollY; render(); window.scrollTo(0, yp_); return; }   /* welke concerten nog zonder prijs */

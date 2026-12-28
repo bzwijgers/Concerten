@@ -234,7 +234,8 @@ def main():
     spare = {"o13": o13_events()}
     sys.path.insert(0, os.path.join(repo, "scraper"))
     for key, mod, fn in (("bolwerk", "venues5", "bolwerk"), ("bibelot", "venues4", "bibelot"), ("nor", "venues7", "nor"), ("kade", "venues7", "kade"),
-                         ("melkweg", "venues1", "melkweg")):
+                         ("melkweg", "venues1", "melkweg"),
+                         ("amare", "venues5", "amare"), ("n9", "venues8", "n9")):   # Amare en N9 weigeren GitHub; een gewone thuisverbinding wel (bij een controle stopt het, er wordt niets omzeild)
         try:
             spare[key] = getattr(__import__(mod), fn)()
             print(f"{key}: {len(spare[key])} concerten (reserve)")
@@ -246,7 +247,7 @@ def main():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         json.dump(bundle, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         for k, evs in spare.items():
-            if evs and len(evs) >= 10:
+            if evs and len(evs) >= (3 if k == "n9" else 10):   # N9 is een kleine zaal
                 json.dump({"format": 2, "fetched": bundle["fetched"], "events": evs},
                           open(os.path.join(repo, "data", "inbox", k + ".json"), "w", encoding="utf-8"),
                           ensure_ascii=False, separators=(",", ":"))
@@ -259,7 +260,8 @@ def main():
     for attempt in range(4):
         sync(repo); write()          # telkens op de nieuwste stand van GitHub, dan pas ons bestand erbij
         for f in ("data/inbox/tivoli.json", "data/inbox/o13.json", "data/inbox/bolwerk.json", "data/bolwerk_cache.json",
-                  "data/inbox/bibelot.json", "data/inbox/nor.json", "data/inbox/kade.json", "data/inbox/melkweg.json", "data/inbox/bitterzoet.json"):
+                  "data/inbox/bibelot.json", "data/inbox/nor.json", "data/inbox/kade.json", "data/inbox/melkweg.json", "data/inbox/bitterzoet.json",
+                  "data/inbox/amare.json", "data/inbox/n9.json"):
             if os.path.exists(os.path.join(repo, f)):
                 git(repo, "add", f)
         git(repo, "-c", "user.name=Barry (pc)", "-c", "user.email=bot@users.noreply.github.com",

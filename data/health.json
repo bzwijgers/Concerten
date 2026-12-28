@@ -46,8 +46,7 @@
 "since": "2026-12-28"
 },
 "bos": {
-"good": 11,
-"since": "2026-12-28"
+"good": 12
 },
 "bosuil": {
 "good": 57
@@ -256,8 +255,7 @@
 "good": 18
 },
 "kulttempel": {
-"good": 54,
-"since": "2026-12-28"
+"good": 55
 },
 "lantaren": {
 "good": 62
@@ -266,7 +264,8 @@
 "good": 8
 },
 "lockkeepers": {
-"good": 10
+"good": 10,
+"since": "2026-12-28"
 },
 "lottoarena": {
 "good": 41
@@ -330,8 +329,7 @@
 "good": 400
 },
 "patronaat": {
-"good": 149,
-"since": "2026-12-28"
+"good": 150
 },
 "pul": {
 "good": 57
@@ -394,7 +392,7 @@
 "good": 14
 },
 "vanpolanen": {
-"good": 17
+"good": 15
 },
 "vera": {
 "good": 50

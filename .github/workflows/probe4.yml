@@ -1,0 +1,36 @@
+name: probe4
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: n9 en amare bekijken
+        run: |
+          cd scraper
+          python3 - <<'PY'
+          import re, urllib.request, urllib.error
+          from common import UA
+          def get(u):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "nl,en;q=0.8"}), timeout=40)
+                  return r.status, dict(r.headers), r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, dict(e.headers), e.read().decode("utf-8", "replace")
+              except Exception as e:
+                  return "FOUT", {}, str(e)
+          for u in ["https://www.n9.be/robots.txt", "https://www.n9.be/agenda/", "https://www.n9.be/", "https://www.amare.nl/robots.txt", "https://www.amare.nl/nl/agenda"]:
+              s, h, b = get(u)
+              print("=====", u, s, len(b))
+              print("server:", h.get("Server"), "| cf-ray:", h.get("CF-RAY"), "| content-type:", h.get("Content-Type"), "| location:", h.get("Location"))
+              if "robots" in u: print(b[:1200])
+              elif u.endswith("n9.be/agenda/"):
+                  links = sorted(set(re.findall(r'href="([^"#]*?/agenda/[^"#]*)"', b)))
+                  print("agenda-links:", len(links)); print("\n".join(links[:25]))
+                  print("titel:", re.findall(r"<title>(.*?)</title>", b, re.S)[:1])
+                  print("begin pagina:", re.sub(r"\s+", " ", b[:600]))
+              else:
+                  print("begin pagina:", re.sub(r"\s+", " ", b[:500]))
+          PY

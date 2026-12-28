@@ -201,7 +201,7 @@ def main():
             if not m or m["venue"] in fresh: continue
             if m["venue"] != "tivoli" and (m.get("checked") or "") < (date.today() - timedelta(days=45 if m["venue"] == "bitterzoet" else 10)).isoformat():   # Bitterzoet: maandelijks met de hand   # pc een week uit (vakantie): lijst blijft bruikbaar
                 continue   # reservelijst van de pc te oud: dan liever de laatst bekende lijst laten staan
-            got = [e for e in m["events"] if e["d"] >= today]
+            got = [e for e in m["events"] if today <= e["d"] <= (date.today() + timedelta(days=600)).isoformat()]   # geen jaartal-fouten als 2065
             fresh[m["venue"]] = got
             status[m["venue"]] = {"ok": True, "manual": True, "count": len(got), "at": now, "checked": m.get("checked"), "note": m.get("note")}
             print(f"{m['venue']}: {len(got)} (handmatig)")

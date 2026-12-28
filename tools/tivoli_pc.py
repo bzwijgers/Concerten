@@ -158,7 +158,17 @@ def sync(repo):
     git(repo, "fetch", "-q", "origin")
     git(repo, "checkout", "-q", "-f", "main")
     r = git(repo, "reset", "-q", "--hard", "origin/main")
-    if r.returncode: print("git reset mislukt:", r.stderr.strip())
+    if r.returncode or "broken ref" in (r.stderr or ""):
+        # Kapotte verwijzing naar GitHub (refs/remotes/origin/main): weggooien en vers ophalen.
+        print("git reset mislukt, ik herstel de verwijzing:", (r.stderr or "").strip())
+        for f in (os.path.join(repo, ".git", "refs", "remotes", "origin", "main"),):
+            try: os.remove(f)
+            except OSError: pass
+        git(repo, "update-ref", "-d", "refs/remotes/origin/main")
+        r = git(repo, "fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+        if r.returncode: print("git fetch mislukt:", (r.stderr or "").strip())
+        r = git(repo, "reset", "-q", "--hard", "origin/main")
+        if r.returncode: print("git reset mislukt:", (r.stderr or "").strip())
 
 
 def main():

@@ -151,7 +151,7 @@ def main():
                 status[key] = {"ok": True, "count": len(got), "at": now, "healed": True}
         except Exception as ex:
             print(f"{key}: zelfherstel mislukt", ex)
-    for _k in ("o13", "bolwerk", "bibelot", "nor", "kade", "melkweg", "bitterzoet"): merge_pc_inbox(_k)
+    for _k in ("o13", "bolwerk", "bibelot", "nor", "kade", "melkweg", "bitterzoet", "amare", "n9"): merge_pc_inbox(_k)
     merge_tivoli_inbox()
     # Tivoli komt van de eigen pc (data/manual/tivoli.json); is die lijst ouder dan 3 dagen, dan de oude feed
     tv = load(os.path.join(DATA, "manual", "tivoli.json"), {}) or {}

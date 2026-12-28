@@ -45,33 +45,28 @@ jobs:
         if: steps.gate.outputs.run == '1'
         run: |
           git config user.name "concert-agenda-bot"; git config user.email "bot@users.noreply.github.com"
-          git add -A data docs/data docs/thumbs docs/logos
-          git diff --cached --quiet || git commit -m "Update concerten $(date -u +%F)"
-          # kwamen er tijdens deze run nieuwe commits bij (pc-lijst, app-wijziging): daarbovenop zetten.
-          # Gegevens van deze run winnen; een nieuwe pc-lijst in data/inbox blijft staan voor de volgende run.
-          for i in 1 2 3 4; do
-            git push -q && exit 0
+          # Deze run duurt een halfuur; ondertussen kunnen de pc of een app-wijziging nieuwe commits pushen.
+          # Samenvoegen gaf elke keer ruzie (vooral bij docs/thumbs), dus: resultaat van deze run apart zetten,
+          # steeds opnieuw beginnen vanaf de nieuwste stand op GitHub, resultaat erover heen leggen en pushen.
+          # Gegevens van deze run winnen; data/inbox (pc-lijsten) blijft altijd zoals het op GitHub staat.
+          rm -rf /tmp/uitkomst; mkdir -p /tmp/uitkomst/data /tmp/uitkomst/docs-data /tmp/uitkomst/thumbs /tmp/uitkomst/logos
+          cp -a data/. /tmp/uitkomst/data/; rm -rf /tmp/uitkomst/data/inbox
+          cp -a docs/data/. /tmp/uitkomst/docs-data/
+          [ -d docs/thumbs ] && cp -a docs/thumbs/. /tmp/uitkomst/thumbs/ || true
+          [ -d docs/logos ] && cp -a docs/logos/. /tmp/uitkomst/logos/ || true
+          for i in 1 2 3 4 5 6; do
             git fetch -q origin main
-            if ! git rebase -q -X theirs origin/main; then
-              git diff --name-only --diff-filter=U | while read -r f; do
-                if [[ "$f" == data/inbox/* ]] && git cat-file -e "origin/main:$f" 2>/dev/null; then git checkout origin/main -- "$f"
-                elif [ -e "$f" ]; then git add "$f"; else git rm -q --cached "$f" 2>/dev/null || true; fi
-              done || true
-              GIT_EDITOR=true git rebase --continue || { git rebase --abort; sleep 5; }
-            fi
-          done
-          # lukt bovenop zetten niet: samenvoegen (merge); ook dan winnen de gegevens van deze run en blijven pc-lijsten in data/inbox staan
-          for i in 1 2 3; do
-            git fetch -q origin main
-            if ! git merge -q -X ours --no-edit origin/main; then
-              git diff --name-only --diff-filter=U | while read -r f; do
-                if [[ "$f" == data/inbox/* ]] && git cat-file -e "origin/main:$f" 2>/dev/null; then git checkout origin/main -- "$f"
-                elif [ -e "$f" ]; then git checkout --ours -- "$f" 2>/dev/null; git add "$f"; else git rm -q --cached "$f" 2>/dev/null || true; fi
-              done || true
-              git commit -q --no-edit || { git merge --abort; sleep 10; continue; }
-            fi
+            git reset -q --hard origin/main
+            mkdir -p data docs/data docs/thumbs docs/logos
+            cp -a /tmp/uitkomst/data/. data/
+            cp -a /tmp/uitkomst/docs-data/. docs/data/
+            rm -rf docs/thumbs; mkdir -p docs/thumbs; cp -a /tmp/uitkomst/thumbs/. docs/thumbs/
+            cp -a /tmp/uitkomst/logos/. docs/logos/
+            git add -A data docs/data docs/thumbs docs/logos
+            if git diff --cached --quiet; then echo "niets nieuws"; exit 0; fi
+            git commit -q -m "Update concerten $(date -u +%F)"
             git push -q && exit 0
-            sleep 10
+            echo "push mislukt (poging $i), opnieuw"; sleep $((i*5))
           done
           exit 1
       - name: Melding bij problemen met zalen

@@ -26,7 +26,7 @@
 "good": 6
 },
 "baroeg": {
-"good": 40
+"good": 39
 },
 "bibelot": {
 "good": 65,
@@ -48,7 +48,7 @@
 "good": 11
 },
 "bosuil": {
-"good": 58
+"good": 57
 },
 "botanique": {
 "good": 3
@@ -57,7 +57,7 @@
 "good": 16
 },
 "burgerweeshuis": {
-"good": 50
+"good": 49
 },
 "cacao": {
 "good": 15
@@ -75,10 +75,10 @@
 "good": 23
 },
 "corneel": {
-"good": 28
+"good": 27
 },
 "dbs": {
-"good": 75
+"good": 74
 },
 "depot": {
 "good": 87
@@ -93,13 +93,13 @@
 "good": 32
 },
 "effenaar": {
-"good": 115
+"good": 114
 },
 "ekko": {
-"good": 47
+"good": 46
 },
 "engel": {
-"good": 81
+"good": 80
 },
 "fest_alcatraz": {
 "good": 1
@@ -207,7 +207,7 @@
 "good": 54
 },
 "gigant": {
-"good": 33
+"good": 32
 },
 "grenswerk": {
 "good": 48
@@ -216,13 +216,13 @@
 "good": 59
 },
 "hedon": {
-"good": 112
+"good": 111
 },
 "helling": {
 "good": 58
 },
 "helvete": {
-"good": 20
+"good": 18
 },
 "hof": {
 "good": 23
@@ -243,10 +243,10 @@
 "good": 18
 },
 "kulttempel": {
-"good": 55
+"good": 54
 },
 "lantaren": {
-"good": 63
+"good": 62
 },
 "littledevil": {
 "good": 8
@@ -258,7 +258,7 @@
 "good": 40
 },
 "luxor": {
-"good": 111
+"good": 109
 },
 "maassilo": {
 "good": 0
@@ -276,13 +276,13 @@
 "good": 136
 },
 "mezz": {
-"good": 139
+"good": 137
 },
 "musicon": {
 "good": 44
 },
 "muziekgieterij": {
-"good": 86
+"good": 85
 },
 "n9": {
 "good": 16,
@@ -292,13 +292,13 @@
 "good": 82
 },
 "nobel": {
-"good": 95
+"good": 94
 },
 "nor": {
 "since": "2026-12-23"
 },
 "o13": {
-"good": 130
+"good": 128
 },
 "occii": {
 "good": 22
@@ -307,16 +307,16 @@
 "good": 14
 },
 "p3": {
-"good": 58
+"good": 57
 },
 "paard": {
-"good": 123
+"good": 121
 },
 "paradiso": {
-"good": 402
+"good": 400
 },
 "patronaat": {
-"good": 151
+"good": 149
 },
 "pul": {
 "good": 57
@@ -331,7 +331,7 @@
 "good": 18
 },
 "rotown": {
-"good": 110
+"good": 108
 },
 "rwa": {
 "good": 23
@@ -346,7 +346,7 @@
 "good": 22
 },
 "spot": {
-"good": 178
+"good": 175
 },
 "studiogonz": {
 "good": 22
@@ -355,7 +355,7 @@
 "good": 26
 },
 "ticketmaster": {
-"good": 703
+"good": 701
 },
 "tivoli": {
 "good": 324,
@@ -374,7 +374,7 @@
 "good": 14
 },
 "vanpolanen": {
-"good": 14
+"good": 16
 },
 "vera": {
 "good": 50
@@ -392,7 +392,7 @@
 "good": 54
 },
 "vorstin": {
-"good": 63
+"good": 62
 },
 "w2": {
 "good": 18

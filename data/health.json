@@ -29,7 +29,7 @@
 "good": 66
 },
 "bird": {
-"good": 20
+"good": 21
 },
 "bitterzoet": {
 "good": 7
@@ -89,7 +89,7 @@
 "good": 32
 },
 "effenaar": {
-"good": 114
+"good": 113
 },
 "ekko": {
 "good": 46
@@ -254,7 +254,7 @@
 "good": 41
 },
 "luxor": {
-"good": 109
+"good": 110
 },
 "maassilo": {
 "good": 0
@@ -301,7 +301,8 @@
 "good": 14
 },
 "p3": {
-"good": 57
+"good": 57,
+"since": "2026-12-29"
 },
 "paard": {
 "good": 120
@@ -349,7 +350,7 @@
 "good": 26
 },
 "ticketmaster": {
-"good": 701
+"good": 700
 },
 "tivoli": {
 "good": 324
@@ -367,7 +368,7 @@
 "good": 14
 },
 "vanpolanen": {
-"good": 18
+"good": 17
 },
 "vera": {
 "good": 50

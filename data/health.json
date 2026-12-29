@@ -281,13 +281,13 @@
 "good": 16
 },
 "melkweg": {
-"good": 264
+"good": 263
 },
 "metropool": {
-"good": 136
+"good": 135
 },
 "mezz": {
-"good": 137
+"good": 136
 },
 "musicon": {
 "good": 44
@@ -303,7 +303,7 @@
 "good": 82
 },
 "nobel": {
-"good": 96
+"good": 95
 },
 "nor": {},
 "o13": {
@@ -319,10 +319,10 @@
 "good": 57
 },
 "paard": {
-"good": 121
+"good": 120
 },
 "paradiso": {
-"good": 400
+"good": 398
 },
 "patronaat": {
 "good": 149,
@@ -335,12 +335,10 @@
 "good": 36
 },
 "reflektor": {
-"good": 59,
-"since": "2026-12-29"
+"good": 59
 },
 "roma": {
-"good": 18,
-"since": "2026-12-29"
+"good": 18
 },
 "rotown": {
 "good": 108,
@@ -354,7 +352,7 @@
 "since": "2026-12-29"
 },
 "sounddog": {
-"good": 18
+"good": 20
 },
 "sowhat": {
 "good": 24
@@ -379,11 +377,11 @@
 "good": 5
 },
 "trix": {
-"good": 107,
-"since": "2026-12-29"
+"good": 107
 },
 "turbinenhalle": {
-"good": 38
+"good": 38,
+"since": "2026-12-29"
 },
 "v11": {
 "good": 14
@@ -408,7 +406,7 @@
 "good": 54
 },
 "vorstin": {
-"good": 62
+"good": 61
 },
 "w2": {
 "good": 18

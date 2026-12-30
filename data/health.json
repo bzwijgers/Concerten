@@ -38,7 +38,7 @@
 "good": 70
 },
 "bolwerk": {
-"good": 47
+"good": 48
 },
 "bos": {
 "good": 17
@@ -50,7 +50,8 @@
 "good": 3
 },
 "bridges": {
-"good": 16
+"good": 16,
+"since": "2026-12-30"
 },
 "burgerweeshuis": {
 "good": 49
@@ -89,10 +90,10 @@
 "good": 32
 },
 "effenaar": {
-"good": 113
+"good": 114
 },
 "ekko": {
-"good": 46
+"good": 47
 },
 "engel": {
 "good": 78
@@ -245,7 +246,7 @@
 "good": 62
 },
 "littledevil": {
-"good": 11
+"good": 15
 },
 "lockkeepers": {
 "good": 10
@@ -272,7 +273,7 @@
 "good": 136
 },
 "mezz": {
-"good": 136
+"good": 137
 },
 "musicon": {
 "good": 44
@@ -349,7 +350,7 @@
 "good": 26
 },
 "ticketmaster": {
-"good": 700
+"good": 702
 },
 "tivoli": {
 "good": 324
@@ -373,7 +374,7 @@
 "good": 50
 },
 "victorie": {
-"good": 86
+"good": 87
 },
 "vierad": {
 "good": 15

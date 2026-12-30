@@ -80,7 +80,7 @@
 "good": 87
 },
 "doornroosje": {
-"good": 179
+"good": 177
 },
 "druckluft": {
 "good": 18
@@ -95,7 +95,7 @@
 "good": 46
 },
 "engel": {
-"good": 79
+"good": 78
 },
 "fest_alcatraz": {
 "good": 1
@@ -272,7 +272,7 @@
 "good": 136
 },
 "mezz": {
-"good": 137
+"good": 136
 },
 "musicon": {
 "good": 44
@@ -292,7 +292,7 @@
 },
 "nor": {},
 "o13": {
-"good": 127
+"good": 126
 },
 "occii": {
 "good": 22
@@ -301,14 +301,13 @@
 "good": 14
 },
 "p3": {
-"good": 57,
-"since": "2026-12-29"
+"good": 57
 },
 "paard": {
 "good": 120
 },
 "paradiso": {
-"good": 398
+"good": 396
 },
 "patronaat": {
 "good": 150
@@ -326,7 +325,7 @@
 "good": 18
 },
 "rotown": {
-"good": 108
+"good": 107
 },
 "rwa": {
 "good": 23
@@ -335,13 +334,13 @@
 "good": 56
 },
 "sounddog": {
-"good": 20
+"good": 24
 },
 "sowhat": {
 "good": 24
 },
 "spot": {
-"good": 177
+"good": 174
 },
 "studiogonz": {
 "good": 22
@@ -365,10 +364,10 @@
 "good": 38
 },
 "v11": {
-"good": 14
+"good": 13
 },
 "vanpolanen": {
-"good": 17
+"good": 18
 },
 "vera": {
 "good": 50

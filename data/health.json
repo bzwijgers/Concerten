@@ -20,13 +20,14 @@
 "since": "2026-12-07"
 },
 "annabel": {
-"good": 6
+"good": 6,
+"since": "2026-12-31"
 },
 "baroeg": {
 "good": 39
 },
 "bibelot": {
-"good": 66
+"good": 67
 },
 "bird": {
 "good": 21
@@ -42,16 +43,18 @@
 "good": 48
 },
 "bos": {
-"good": 17
+"good": 17,
+"since": "2026-12-31"
 },
 "bosuil": {
 "good": 57
 },
 "botanique": {
-"good": 3
+"good": 0
 },
 "bridges": {
-"good": 16
+"good": 16,
+"since": "2026-12-31"
 },
 "burgerweeshuis": {
 "good": 49
@@ -63,7 +66,8 @@
 "good": 12
 },
 "casino": {
-"good": 18
+"good": 18,
+"since": "2026-12-31"
 },
 "cinetol": {
 "good": 51
@@ -81,7 +85,7 @@
 "good": 87
 },
 "doornroosje": {
-"good": 176
+"good": 175
 },
 "druckluft": {
 "good": 18
@@ -148,14 +152,16 @@
 "good": 0
 },
 "fest_lotd": {
-"good": 1
+"good": 1,
+"since": "2026-12-31"
 },
 "fest_lowlands": {
 "good": 1,
 "since": "2026-12-31"
 },
 "fest_motel": {
-"good": 1
+"good": 1,
+"since": "2026-12-31"
 },
 "fest_paaspop": {
 "good": 1
@@ -171,7 +177,8 @@
 "good": 1
 },
 "fest_roadburn": {
-"good": 1
+"good": 1,
+"since": "2026-12-31"
 },
 "fest_soh": {
 "good": 0
@@ -214,7 +221,8 @@
 "good": 48
 },
 "ha": {
-"good": 59
+"good": 59,
+"since": "2026-12-31"
 },
 "hedon": {
 "good": 111
@@ -245,7 +253,8 @@
 "good": 18
 },
 "kulttempel": {
-"good": 54
+"good": 54,
+"since": "2026-12-31"
 },
 "lantaren": {
 "good": 61
@@ -257,7 +266,7 @@
 "good": 10
 },
 "lottoarena": {
-"good": 41
+"good": 43
 },
 "luxor": {
 "good": 110
@@ -294,11 +303,11 @@
 "good": 82
 },
 "nobel": {
-"good": 96
+"good": 97
 },
 "nor": {},
 "o13": {
-"good": 124
+"good": 123
 },
 "occii": {
 "good": 22
@@ -310,10 +319,10 @@
 "good": 61
 },
 "paard": {
-"good": 120
+"good": 121
 },
 "paradiso": {
-"good": 394
+"good": 395
 },
 "patronaat": {
 "good": 150,
@@ -326,19 +335,23 @@
 "good": 35
 },
 "reflektor": {
-"good": 59
+"good": 59,
+"since": "2026-12-31"
 },
 "roma": {
-"good": 18
+"good": 18,
+"since": "2026-12-31"
 },
 "rotown": {
-"good": 105
+"good": 105,
+"since": "2026-12-31"
 },
 "rwa": {
 "good": 23
 },
 "simplon": {
-"good": 56
+"good": 56,
+"since": "2026-12-31"
 },
 "sounddog": {
 "good": 24
@@ -357,7 +370,7 @@
 "good": 26
 },
 "ticketmaster": {
-"good": 704
+"good": 708
 },
 "tivoli": {
 "good": 324
@@ -366,7 +379,8 @@
 "good": 5
 },
 "trix": {
-"good": 107
+"good": 107,
+"since": "2026-12-31"
 },
 "turbinenhalle": {
 "good": 38
@@ -404,6 +418,7 @@
 "since": "2026-12-31"
 },
 "worm": {
-"good": 8
+"good": 8,
+"since": "2026-12-31"
 }
 }

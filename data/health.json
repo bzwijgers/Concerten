@@ -44,7 +44,7 @@
 "good": 17
 },
 "bosuil": {
-"good": 57
+"good": 56
 },
 "botanique": {
 "good": 3
@@ -74,25 +74,26 @@
 "good": 27
 },
 "dbs": {
-"good": 75
+"good": 74
 },
 "depot": {
 "good": 87
 },
 "doornroosje": {
-"good": 175
+"good": 174
 },
 "druckluft": {
 "good": 18
 },
 "dynamo": {
-"good": 32
+"good": 32,
+"since": "2027-01-01"
 },
 "effenaar": {
-"good": 114
+"good": 113
 },
 "ekko": {
-"good": 47
+"good": 46
 },
 "engel": {
 "good": 77
@@ -203,7 +204,7 @@
 "good": 53
 },
 "gigant": {
-"good": 32
+"good": 31
 },
 "grenswerk": {
 "good": 48
@@ -212,10 +213,10 @@
 "good": 59
 },
 "hedon": {
-"good": 111
+"good": 110
 },
 "helling": {
-"good": 58
+"good": 57
 },
 "helvete": {
 "good": 21
@@ -236,7 +237,7 @@
 "good": 66
 },
 "kroepoek": {
-"good": 18
+"good": 17
 },
 "kulttempel": {
 "good": 54
@@ -245,7 +246,7 @@
 "good": 61
 },
 "littledevil": {
-"good": 15
+"good": 14
 },
 "lockkeepers": {
 "good": 10
@@ -254,7 +255,7 @@
 "good": 43
 },
 "luxor": {
-"good": 110
+"good": 109
 },
 "maassilo": {
 "good": 0
@@ -272,7 +273,7 @@
 "good": 136
 },
 "mezz": {
-"good": 137
+"good": 136
 },
 "musicon": {
 "good": 44
@@ -288,7 +289,7 @@
 "good": 82
 },
 "nobel": {
-"good": 97
+"good": 96
 },
 "nor": {},
 "o13": {
@@ -304,22 +305,22 @@
 "good": 61
 },
 "paard": {
-"good": 121
+"good": 120
 },
 "paradiso": {
-"good": 395
+"good": 392
 },
 "patronaat": {
-"good": 150
+"good": 149
 },
 "pul": {
 "good": 57
 },
 "qfactory": {
-"good": 35
+"good": 34
 },
 "reflektor": {
-"good": 59
+"good": 57
 },
 "roma": {
 "good": 18
@@ -355,7 +356,7 @@
 "good": 324
 },
 "tolhuistuin": {
-"good": 5
+"good": 4
 },
 "trix": {
 "good": 107
@@ -373,7 +374,7 @@
 "good": 50
 },
 "victorie": {
-"good": 87
+"good": 86
 },
 "vierad": {
 "good": 15
@@ -382,13 +383,13 @@
 "good": 24
 },
 "vorst": {
-"good": 54
+"good": 53
 },
 "vorstin": {
 "good": 59
 },
 "w2": {
-"good": 19
+"good": 18
 },
 "walhalla": {
 "good": 37

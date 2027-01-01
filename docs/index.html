@@ -1358,7 +1358,7 @@ function splitFest(L) {
     if (!bands.length) {
       /* concert met meer acts (voorprogramma, co-headliner): elke act een eigen regel; de avond (cijfer, posters, kaartjes) blijft bij de eerste hoofdact */
       var acts_ = e.acts.filter(function (a) { return String(a[0] || "").trim(); }), main_ = acts_.filter(function (a) { return a[1] !== "V"; })[0] || acts_[0];
-      if (fest || e.src === "a" || e.mid || acts_.length < 2) { out.push(e); return; }
+      if (fest || e.src === "a" || acts_.length < 2) { out.push(e); return; }   /* ook avonden die je in de app met kaartje hebt (e.mid): het voorprogramma krijgt zijn eigen regel */
       var eid_ = histId(e); out.push(Object.assign({}, e, { acts: [main_], solo: 1 }));
       acts_.filter(function (a) { return a !== main_; }).forEach(function (a) { var rid = eid_ + "|" + a[0], bm = marks[rid];
         out.push({ d: e.d, loc: e.loc, city: e.city, cc: e.cc, acts: [[a[0], "H"]], src: "x", band: a[0], eid: eid_, rid: rid, vp: (a[1] === "V" ? "voorprogramma van " : "met ") + main_[0], r: bm && bm.rv ? bm.rv.r : undefined }); });
@@ -1417,7 +1417,7 @@ function listRow(e, grouped, ttl, sub) {   /* ttl/sub: bij Artiesten een voorpro
     return appRow({ id: fid, s: { n: e.fn, d: e.d, v: venueKeyFor(e.loc, e.city) || "", u: "" }, rv: (fm && fm.rv) || {} }, e.acts, e.loc, e.fn, festSub(e)); }
   if (!e.mid && e.src !== "a") { var hid = histId(e), hm = marks[hid];
     return appRow({ id: hid, s: { n: (e.acts[0] || [e.loc])[0], d: e.d, v: venueKeyFor(e.loc, e.city) || "", u: "" }, rv: (hm && hm.rv) || {} }, e.d >= "2026" ? null : e.acts, e.loc, ttl || ((e.fn || e.acts.some(function (x) { return x[1] === "F"; })) ? festLabel(e) || e.loc : ""), sub); }
-  if (e.mid && marks[e.mid]) return appRow({ id: e.mid, s: marks[e.mid].s, rv: marks[e.mid].rv || {} }, e.d >= "2026" ? null : e.acts, e.loc, ttl, sub);   /* ook in je eigen lijst: beoordelen kan, artiesten uit je lijst */
+  if (e.mid && marks[e.mid]) return appRow({ id: e.mid, s: marks[e.mid].s, rv: marks[e.mid].rv || {} }, e.d >= "2026" ? null : e.acts, e.loc, ttl, sub, e.solo);   /* ook in je eigen lijst: beoordelen kan, artiesten uit je lijst */
   return histRow(e);
 }
 var FRANGE = {}, FPARTS = {};
@@ -1566,7 +1566,7 @@ function openHistCity(ct) {
   $("panel").innerHTML = '<div class="pb" style="margin-top:0;padding-top:22px"><h2>' + esc(ct) + '</h2><p style="color:var(--muted);margin:2px 0 10px">' + list.length + " keer geweest</p>" + list.map(histRow).join("") + "</div>";
   showSheet();
 }
-function appRow(a, xacts, xloc, xtitle, xsub) { if (!xacts && !xloc && isFestMark(marks[a.id] || { s: a.s })) return festRow(a);
+function appRow(a, xacts, xloc, xtitle, xsub, xsolo) { if (!xacts && !xloc && isFestMark(marks[a.id] || { s: a.s })) return festRow(a);
   var d = parse(a.s.d), v = mVen(a.s), r = a.rv.r;
       var open = st.aopen === a.id, stars = "", m0 = marks[a.id] || { s: a.s, acts: DEFACTS[a.id] }, al = actsOf(m0), sa0 = xacts ? xacts.map(function (x) { return [x[0], x[1], true]; }) : al.filter(function (x) { return x[2] && x[0]; });
       var hs = sa0.filter(function (x) { return x[1] !== "V"; }), vs = sa0.filter(function (x) { return x[1] === "V"; });
@@ -1577,7 +1577,7 @@ function appRow(a, xacts, xloc, xtitle, xsub) { if (!xacts && !xloc && isFestMar
         stars += '<button class="rs ' + f + '" data-rate="' + i + '" aria-label="' + i + ' van 10"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>'; }
       return '<div class="arow' + (open ? " open" : "") + '" data-aid="' + esc(a.id) + '"><div class="ev" data-aopen>' + lg({ v: a.s.v, n: a.s.n, th: "" }) + '<div class="b"><div class="n">' + esc(xtitle || (hs.length ? hs.map(function (x) { return x[0]; }).join(" & ") : nice(a.s.n))) + '</div><div class="s">' + (fa.length ? '<span class="bd fe">festival</span>' : "") + ((marks[a.id] || {}).club ? '<span class="bd club">clubkaart</span>' : "") + (xsub ? esc(xsub) : d.getDate() + " " + MONL[d.getMonth()] + " " + d.getFullYear() + " · " + esc(xloc || v.label) + flag(v.cc)) + "</div>" +
         (fa.length ? '<div class="s">' + fa.length + (fa.length === 1 ? " band" : " bands") + " gezien</div>" : "") +
-        (vs.filter(function (x) { return nice(x[0]) !== xtitle; }).length ? '<div class="s">met: ' + esc(vs.filter(function (x) { return nice(x[0]) !== xtitle; }).map(function (x) { return x[0]; }).join(", ")) + "</div>" : "") +
+        (!xsolo && vs.filter(function (x) { return nice(x[0]) !== xtitle; }).length ? '<div class="s">met: ' + esc(vs.filter(function (x) { return nice(x[0]) !== xtitle; }).map(function (x) { return x[0]; }).join(", ")) + "</div>" : "") +
         (a.rv.txt && !open ? '<div class="s" style="white-space:normal;font-style:italic">“' + esc(a.rv.txt) + "”</div>" : "") + '</div><div class="tm" style="color:var(--gold)">' + scoreHtml(r, RPOS[a.id] || RPOS[a.s.d + "|" + (xloc || v.label)], a.s.d.slice(0, 4)) + "</div></div>" +
         (open ? '<div class="aedit"><div class="rate">' + stars + '<button class="rz' + (r === 0 ? " on" : "") + '" data-rate="0">0</button></div>' + festPartsHtml(a.id) + prevSeenHtml(sa0.map(function (x) { return x[0]; }), a.s.d, FRANGE[a.id]) +
           (xacts ? '<p style="color:var(--faint);font-size:12.5px;margin:8px 0 0">Artiesten komen uit je eigen lijst.</p>' : '<div class="hl" style="margin:12px 0 4px">Wie zag je?</div>' + al.map(function (x, i) {

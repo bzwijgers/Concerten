@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 import json
+import time
 import re
 
 from .common import download_page_retry, normalize_url
@@ -647,10 +648,19 @@ def scrape_venue(name, maximum=500):
     # Recovery is URL-exact and only allowed for still-future concerts.
     previous = previous_published_venue_events(name) if name=="Metropool" else {}
     def read(url):
-        event_html=download_page_retry(url,attempts=3 if name=="Metropool" else 2)
+        if name=="Bibelot":
+            time.sleep(0.6)   # Bibelot antwoordt met 429 (te veel verzoeken) als we te snel gaan: rustig aan
+        try:
+            event_html=download_page_retry(url,attempts=3 if name=="Metropool" else 2)
+        except Exception as error:
+            if name=="Bibelot" and "429" in str(error):
+                time.sleep(20)   # even wachten en nog een keer, zoals de site vraagt
+                event_html=download_page_retry(url,attempts=2)
+            else:
+                raise
         return parse_event(event_html,url,name,city)
     # Fewer parallel requests reduce HTTP 500s from Metropool's backend.
-    workers = 3 if name=="Metropool" else 7
+    workers = 3 if name=="Metropool" else 2 if name=="Bibelot" else 7
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futures={ex.submit(read,url):url for url in found}
         for future in as_completed(futures):

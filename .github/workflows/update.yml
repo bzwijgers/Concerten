@@ -30,9 +30,19 @@ jobs:
         id: gate
         run: |
           H=$(TZ=Europe/Amsterdam date +%H); D=$(TZ=Europe/Amsterdam date +%F)
-          if [ "${{ github.event_name }}" != "schedule" ]; then echo run=1 >> $GITHUB_OUTPUT
-          elif [ "$H" -ge 6 ] && [ "$(cat data/lastsched.txt 2>/dev/null)" != "$D" ]; then echo "$D" > data/lastsched.txt; echo run=1 >> $GITHUB_OUTPUT
-          else echo run=0 >> $GITHUB_OUTPUT; fi
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo run=1 >> $GITHUB_OUTPUT; exit 0; fi
+          if [ "$H" -lt 6 ]; then echo run=0 >> $GITHUB_OUTPUT; exit 0; fi
+          # GitHub stelt geplande taken uren uit en start er dan meerdere kort na elkaar. Wie als eerste
+          # 'vandaag' op GitHub zet (meteen gepusht, dus niet pas na een halfuur scrapen) mag draaien; de rest stopt.
+          git config user.name "concert-agenda-bot"; git config user.email "bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            if [ "$(cat data/lastsched.txt 2>/dev/null)" = "$D" ]; then echo "vandaag al gestart door een andere run"; echo run=0 >> $GITHUB_OUTPUT; exit 0; fi
+            echo "$D" > data/lastsched.txt; git add data/lastsched.txt; git commit -q -m "Update van $D gestart"
+            if git push -q; then echo run=1 >> $GITHUB_OUTPUT; exit 0; fi
+            sleep $((i*3))
+          done
+          echo run=0 >> $GITHUB_OUTPUT
       - name: Scrape
         if: steps.gate.outputs.run == '1'
         run: python scraper/main.py
@@ -69,6 +79,16 @@ jobs:
             echo "push mislukt (poging $i), opnieuw"; sleep $((i*5))
           done
           exit 1
+      - name: Mislukt? Dan mag vandaag opnieuw worden geprobeerd
+        if: failure() && github.event_name == 'schedule'
+        continue-on-error: true
+        run: |
+          git config user.name "concert-agenda-bot"; git config user.email "bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            echo "mislukt" > data/lastsched.txt; git add data/lastsched.txt; git commit -q -m "Update mislukt: opnieuw proberen toegestaan"
+            git push -q && exit 0; sleep 5
+          done
       - name: Melding bij problemen met zalen
         continue-on-error: true
         if: steps.gate.outputs.run == '1'

@@ -1,0 +1,32 @@
+name: probe6
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install beautifulsoup4 lxml
+      - name: dynamo en p3 bekijken
+        run: |
+          cd scraper
+          python3 - <<'PY'
+          import re, urllib.request, urllib.error
+          from common import UA
+          def get(u):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "nl,en;q=0.8"}), timeout=40)
+                  return r.status, r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8", "replace")
+              except Exception as e:
+                  return "FOUT", str(e)
+          for u in ["https://www.dynamo-eindhoven.nl/evenementen/", "https://www.dynamo-eindhoven.nl/", "https://www.p3purmerend.nl/programma/"]:
+              s, b = get(u)
+              print("=====", u, s, len(b), re.findall(r"<title>(.*?)</title>", b, re.S)[:1])
+              print("evenement-links:", len(set(re.findall(r'href="([^"]*/evenement/[^"]*)"', b))), "| h3:", len(re.findall(r"<h3", b)))
+              print(re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", b, flags=re.S))[:500])
+          PY

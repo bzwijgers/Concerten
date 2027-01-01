@@ -24,9 +24,13 @@ jobs:
                   return e.code, e.read().decode("utf-8", "replace")
               except Exception as e:
                   return "FOUT", str(e)
-          for u in ["https://www.dynamo-eindhoven.nl/evenementen/", "https://www.dynamo-eindhoven.nl/", "https://www.p3purmerend.nl/programma/"]:
-              s, b = get(u)
-              print("=====", u, s, len(b), re.findall(r"<title>(.*?)</title>", b, re.S)[:1])
-              print("evenement-links:", len(set(re.findall(r'href="([^"]*/evenement/[^"]*)"', b))), "| h3:", len(re.findall(r"<h3", b)))
-              print(re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", b, flags=re.S))[:500])
+          s, b = get("https://www.dynamo-eindhoven.nl/evenementen/")
+          print("PAGINATIE:", sorted(set(re.findall(r'href="([^"]*(?:page|paged|pagina|maand|month|offset)[^"]*)"', b)))[:15])
+          print("ajax/data:", sorted(set(re.findall(r'(?:data-(?:url|href|endpoint|load|action)[a-z-]*|admin-ajax[^"\']*|wp-json[^"\']*)=?"?([^" >]{0,80})', b)))[:15])
+          print("WP-JSON types:", get("https://www.dynamo-eindhoven.nl/wp-json/wp/v2/types")[1][:300])
+          for m in re.finditer(r'/evenement/', b):
+              print("CTX:", re.sub(r"\s+", " ", b[max(0, m.start()-150):m.start()+250])); break
+          print("h3:", [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x))[:80] for x in re.findall(r"<h3.*?</h3>", b, re.S)][:6])
+          i = b.find("evenement")
+          print("eerste 'evenement' tokens:", sorted(set(re.findall(r'[\w/.:-]*evenement[\w/.:-]*', b)))[:25])
           PY

@@ -2048,11 +2048,13 @@ function yearPoster(list, label, full, ver) {
   var art = {}; list.forEach(function (e) { var fe = isFest(e), had = {};
     e.acts.forEach(function (x) { var nm = String(x[0] || "").trim(), k = normA(nm); if (!nm || !k || had[k]) return; had[k] = 1;
       var o = art[k] = art[k] || { n: nice(nm), c: 0, h: false, big: !!headl[k], r: 0, k: 1e4 }; o.c++;
-      var rk_ = RANKS && RANKS[e.d + "|" + k]; if (rk_ && rk_ < o.k) o.k = rk_;
+      var rk_ = rankOf(e.d, k); if (rk_ && rk_ < o.k) o.k = rk_;
       if (x[1] !== "V" && !fe) { o.h = true; if (typeof e.r === "number" && e.r > o.r) o.r = e.r; } }); });
   var names = Object.keys(art).map(function (k) { return art[k]; });
-  var bigs = names.filter(function (o) { return o.h || o.big; }).sort(function (a, b) { return b.r - a.r || a.k - b.k || b.c - a.c || a.n.localeCompare(b.n, "nl"); });
-  var smalls = names.filter(function (o) { return !(o.h || o.big); }).sort(function (a, b) { return b.c - a.c || a.n.localeCompare(b.n, "nl"); });
+  /* jaar met ranglijst: de volgorde (en dus de grootte) van de namen volgt je ranglijst, #1 bovenaan; anders je cijfers */
+  var ry = list.length && list.every(function (e) { return e.d.slice(0, 4) === list[0].d.slice(0, 4); }) && RCNT[list[0].d.slice(0, 4)] ? 1 : 0;
+  var bigs = names.filter(function (o) { return o.h || o.big; }).sort(function (a, b) { return ry ? a.k - b.k || b.r - a.r || b.c - a.c || a.n.localeCompare(b.n, "nl") : b.r - a.r || a.k - b.k || b.c - a.c || a.n.localeCompare(b.n, "nl"); });
+  var smalls = names.filter(function (o) { return !(o.h || o.big); }).sort(function (a, b) { return ry ? a.k - b.k || b.c - a.c || a.n.localeCompare(b.n, "nl") : b.c - a.c || a.n.localeCompare(b.n, "nl"); });
   var top0 = 90 + ts * .98 + ys * .95 + 50, bottom = H - 205, room = bottom - top0, maxW = W - 110;
   var rowsOf = function (k, nb, ns) {
     var it_ = bigs.slice(0, nb).map(function (o, i) { return { o: o, t: i < 3 ? 0 : i < 10 ? 1 : 2 }; }).concat(smalls.slice(0, ns).map(function (o) { return { o: o, t: 3 }; }));

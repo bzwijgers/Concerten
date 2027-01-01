@@ -1183,13 +1183,42 @@ function histFromRows(rows) {   /* rijen [artiest, H/V/F, locatie, plaats, datum
     .sort(function (a, b) { return a.d < b.d ? 1 : -1; });   /* hoofdact(s) eerst, voorprogramma daarna */
   return { v: 2, at: new Date().toISOString(), rows: n, ev: list };
 }
+/* een ingelezen lijst met hooguit twee jaren (bv. alleen 2026) vervangt in je archief alleen die jaren; cijfers en reviews van avonden die onder een iets andere spelling terugkomen gaan mee */
+var DEEL_INFO = {};
+function deel_txt(k) { var i = DEEL_INFO; return i.jaren + " bijgewerkt: " + i.nieuw + " avonden uit je lijst (" + i.regels + " regels), " + i.weg + " eerdere avonden van dat jaar vervangen. Je andere jaren zijn niet aangeraakt." + (i.mee ? "\n" + i.mee + " cijfers/notities meegenomen naar de nieuwe schrijfwijze." : ""); }
+function mergeYears(h) {
+  if (!(HIST && HIST.ev && HIST.ev.length)) return "";
+  var yrs = {}; h.ev.forEach(function (e) { yrs[e.d.slice(0, 4)] = 1; });
+  var ys = Object.keys(yrs).sort(); if (ys.length > 2) return "";
+  var oud = HIST.ev.filter(function (e) { return yrs[e.d.slice(0, 4)]; }), houd = HIST.ev.filter(function (e) { return !yrs[e.d.slice(0, 4)]; });
+  var oudIds = {}; oud.forEach(function (e) { oudIds[histId(e)] = e; });
+  var nieuwIds = {}; h.ev.forEach(function (e) { nieuwIds[histId(e)] = e; });
+  /* cijfers en reviews: zelfde avond onder een andere spelling (zelfde dag, één oude met markering tegenover één nieuwe zonder treffer) */
+  var mee = 0, perDag = {};
+  oud.forEach(function (e) { var id = histId(e); if (nieuwIds[id]) return; var heeft = Object.keys(marks).some(function (k) { return k === id || k.indexOf(id + "||") === 0; }); if (heeft) (perDag[e.d] = perDag[e.d] || { o: [], n: [] }).o.push(e); });
+  h.ev.forEach(function (e) { if (oudIds[histId(e)]) return; if (perDag[e.d]) perDag[e.d].n.push(e); });
+  Object.keys(perDag).forEach(function (d) { var g = perDag[d]; if (g.o.length !== 1 || g.n.length !== 1) return;
+    var oid = histId(g.o[0]), nid = histId(g.n[0]);
+    Object.keys(marks).forEach(function (k) { if (k !== oid && k.indexOf(oid + "||") !== 0) return; var nk = nid + k.slice(oid.length); if (marks[nk]) return;
+      marks[nk] = marks[k]; delete marks[k]; if (marks[nk].s) { marks[nk].s.loc = g.n[0].loc; marks[nk].s.city = g.n[0].city; } mee++; }); });
+  var regelsOud = oud.reduce(function (a, e) { return a + e.acts.length; }, 0);
+  h.ev = houd.concat(h.ev).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+  var nieuw = Object.keys(nieuwIds).length, regels = h.ev.reduce(function (a, e) { return a + e.acts.length; }, 0) - houd.reduce(function (a, e) { return a + e.acts.length; }, 0);
+  h.rows = (HIST.rows || 0) - regelsOud + regels; HIST = h;
+  DEEL_INFO = { jaren: ys.join(" en "), nieuw: nieuw, regels: regels, weg: oud.length, mee: mee };
+  return ys.join(",");
+}
 function importHist(file) {   /* Excel of CSV inlezen op dit apparaat; er gaat niets naar internet */
   var fail = function (e) { alert("Inlezen lukte niet (" + (file && file.name) + "): " + (e && e.message || e) + ". Probeer het opnieuw, of sla de lijst op als CSV."); };
   var done = function (rows) {
     try { var h = histFromRows(rows); } catch (e) { fail(e); return; }
     if (!h.ev.length) { alert("In dit bestand vond ik geen concerten. Verwacht: artiest, H/V/F, locatie, plaats, datum, land."); return; }
-    HIST = h; festPrep(h.ev); try { buildSeen(); } catch (e) {} try { localStorage.setItem("ca-hist", JSON.stringify(h)); syncSoon(); } catch (e) { alert("Bewaren lukte niet (te weinig opslagruimte)."); return; }
-    st.ayear = "arch"; render();
+    var deel = "";
+    try { deel = mergeYears(h); } catch (e) { deel = ""; }   /* lijst van een of twee jaren: alleen die jaren vervangen, de rest van je archief blijft */
+    if (!deel) HIST = h;
+    festPrep(h.ev); try { buildSeen(); } catch (e) {} try { localStorage.setItem("ca-hist", JSON.stringify(h)); syncSoon(); } catch (e) { alert("Bewaren lukte niet (te weinig opslagruimte)."); return; }
+    if (deel) { try { save("ca-marks", marks); } catch (e) {} st.ayear = deel.split(",")[0]; alert(deel_txt(deel)); } else st.ayear = "arch";
+    render();
   };
   var rd = new FileReader();
   if (/\.csv$|\.txt$/i.test(file.name)) {

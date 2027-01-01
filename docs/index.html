@@ -404,7 +404,8 @@ function supportOf(acts) { var h = acts.filter(function (x) { return x[1] !== "V
   return h.length ? "voorprogramma van " + h.join(" & ") : "voorprogramma"; }
 function buildSeen() {
   SEEN = {};
-  var add = function (n, d, w) { var k = akaA(normA(n)); if (k.length < 2) return; var o = SEEN[k] = SEEN[k] || { n: 0, last: "", x: [] }; o.n++; o.x.push([d, w]); if (d > o.last) o.last = d; };
+  var add = function (n, d, w) { var k = akaA(normA(n)); if (k.length < 2) return; var o = SEEN[k] = SEEN[k] || { n: 0, last: "", x: [] }; if (o.x.some(function (y) { return y[0] === d; })) return;   /* dezelfde band op dezelfde dag is één keer (staat soms in je lijst én als kaartje) */
+    o.n++; o.x.push([d, w]); if (d > o.last) o.last = d; };
   ((HIST && HIST.ev) || []).forEach(function (e) { e.acts.forEach(function (a) { add(a[0], e.d, (e.fn ? e.fn + " · " : "") + e.loc + " · " + e.city + (a[1] === "V" ? " (" + supportOf(e.acts) + ")" : "")); }); });
   Object.keys(marks).forEach(function (id) { var m = marks[id]; if (m.t && m.s && m.s.d < TODAY) { var v = mVen(m.s);
     var sa = seenActs(m); sa.forEach(function (a) { add(a[0], m.s.d, v.label + (v.city ? " · " + v.city : "") + (a[1] === "V" ? " (" + supportOf(sa) + ")" : "")); }); } });
@@ -495,6 +496,12 @@ function restoreBackup(file) {
   rd.readAsText(file);
 }
 /* wie zag je bij een concert uit de app: [naam, H/V, gezien]; standaard uit de titel, voorprogramma niet aangevinkt */
+function nearName(a, b) {   /* "Lttl Mort" ~ "Littl Mort", "Daufødt" ~ "Daufoldt": bijna dezelfde naam */
+  if (a === b) return true; var L = Math.max(a.length, b.length); if (L < 5 || a.charAt(0) !== b.charAt(0) || Math.abs(a.length - b.length) > 2) return false;
+  var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+  for (i = 1; i <= a.length; i++) { var q = [i]; for (j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); p = q; }
+  return p[b.length] <= (L >= 6 ? 2 : 1);
+}
 function isFestMark(m) { return !!(m && m.s && (VENUES[m.s.v] || {}).fest); }
 function festDays(m) {   /* alle dagen van het festival (einddatum uit het kaartje of de agenda; anders 3 dagen) */
   var e = m.s.e || (ALL.filter(function (c) { return c.v === m.s.v && c.d === m.s.d; })[0] || {}).e || "", out = [], d = parse(m.s.d);
@@ -1260,6 +1267,7 @@ function dateWords(iso) {
     d + " " + ml + " " + y, d + " " + ms + " " + y, ml + " " + y, m + "-" + y, mm + "-" + y, "'" + y.slice(2)].join(" ");
 }
 function histEvenings() {
+  refreshRanks();
   if (HIST && !histFixed && Object.keys(COORD).length) { histFixed = true; HIST.ev.forEach(function (e) { e.city = canonCity(e.city);
     if (e.city === "Deurne" && /rivierenhof|lotto|sportpaleis|arenberg/i.test(e.loc)) { e.city = "Antwerpen"; e.cc = "BE"; }
     if (e.cc === "BE" && NLCITY[e.city.toLowerCase()]) e.cc = "NL"; }); festPrep(HIST.ev); }   /* archief + (bij 'Alles') de concerten uit de app, in één vorm */
@@ -1268,7 +1276,21 @@ function histEvenings() {
     return { r: hm && hm.rv ? hm.rv.r : undefined, d: e.d, loc: e.loc, city: e.city, cc: e.cc, acts: acts, fn: e.fn, src: "x" }; });
   var seen = {}; out.forEach(function (e) { seen[e.d + "|" + e.city.toLowerCase()] = 1; });
   Object.keys(marks).forEach(function (id) { var m = marks[id]; if (!(m.t && m.s && m.s.d < TODAY)) return; var v = mVen(m.s);
-    var dup = seen[m.s.d + "|" + (v.city || "").toLowerCase()];
+    var dup = seen[m.s.d + "|" + (v.city || "").toLowerCase()], fdays = [0, 1, 2, 3, 4].map(function (n) { var dd = parse(m.s.d); dd.setDate(dd.getDate() + n); return iso(dd); });
+    if (dup && (isFestMark(m) || seenActs(m).some(function (x) { return x[1] === "F"; }))) {
+      /* festival met kaartje: de festivalavonden uit je lijst (per zaal en dag) gaan op in dit ene festival; bands uit je lijst die hier nog niet bij stonden komen erbij */
+      var cty = (v.city || "").toLowerCase(), eat = out.filter(function (e) { return e.src === "x" && !e.mid && e.city.toLowerCase() === cty && fdays.indexOf(e.d) >= 0 && (e.fn || e.acts.some(function (x) { return x[1] === "F"; })) && (isFestMark(m) || fdays.indexOf(e.d) < 3); });   /* festivalavonden (alleen F-bands) op de dag zelf en de twee dagen erna */
+      if (eat.length) {
+        var cur = actsOf(m).map(function (x) { return x.slice(); }), have = {}; cur.forEach(function (x) { have[normA(x[0])] = x; });
+        eat.forEach(function (e) { e.acts.forEach(function (x) { var k = normA(x[0]); if (!k || k === normA(m.s.n)) return;
+          var hit = have[k] || cur.filter(function (y) { return (!y[3] || y[3] === e.d) && nearName(normA(y[0]), k); })[0];
+          if (hit) { if (!hit[3]) { hit[3] = e.d; hit[4] = e.loc; }   /* dag en zaal uit je lijst */
+            if (RANKS && RANKS[e.d + "|" + k] && !RANKS[e.d + "|" + normA(hit[0])]) RANKS[e.d + "|" + normA(hit[0])] = RANKS[e.d + "|" + k]; return; }   /* zelfde band, iets andere schrijfwijze: het cijfer uit je lijst hoort ook bij die naam */
+          var ny = [x[0], "F", true, e.d, e.loc]; have[k] = ny; cur.push(ny); }); });
+        m.acts = cur; out = out.filter(function (e) { return eat.indexOf(e) < 0; }); dup = false;
+        eat.forEach(function (e) { var kk = e.d + "|" + e.city.toLowerCase(); if (!out.some(function (o) { return o.d + "|" + o.city.toLowerCase() === kk; })) delete seen[kk]; });
+      }
+    }
     if (dup) { out.forEach(function (e) { if (e.d === m.s.d && e.city.toLowerCase() === (v.city || "").toLowerCase() && !e.mid) { e.mid = id; if (typeof (m.rv || {}).r === "number") e.r = m.rv.r;
         if (e.d >= "2026") { if (!(m.acts && m.acts.length)) m.acts = defActs(e.acts); var fe = !!e.fn || e.acts.some(function (x) { return x[1] === "F"; }); var sa_ = seenActs(m); if (sa_.length) e.acts = sa_.map(function (x) { return [x[0], fe ? "F" : x[1]]; }); } } }); return; }   /* staat al in je eigen lijst */
     if (isFestMark(m)) {   /* per dag en zaal een eigen avond, met de festivalnaam */

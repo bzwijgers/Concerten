@@ -1162,7 +1162,7 @@ function artName(a) {
 }
 var NLCITY = { amsterdam: 1, rotterdam: 1, "den haag": 1, utrecht: 1, tilburg: 1, eindhoven: 1, nijmegen: 1, groningen: 1, haarlem: 1, leiden: 1, breda: 1, zwolle: 1, arnhem: 1, delft: 1, dordrecht: 1, schiedam: 1 };
 function histFromRows(rows) {   /* rijen [artiest, H/V/F, locatie, plaats, datum, land] -> avonden */
-  var ev = {}, n = 0;
+  var ev = {}, n = 0, seq = [];
   rows.forEach(function (r) {
     var art = String(r[0] || "").trim(); if (!art || /^artiest$/i.test(art)) return;
     var t = (String(r[1] || "").toUpperCase().match(/[HVF]/) || ["H"])[0];
@@ -1177,15 +1177,21 @@ function histFromRows(rows) {   /* rijen [artiest, H/V/F, locatie, plaats, datum
     city = canonCity(city);
     var key = d + "|" + loc.toLowerCase() + "|" + city.toLowerCase();
     var e = ev[key] = ev[key] || { d: d, loc: loc, city: city, cc: cc, acts: [] };
-    e.acts.push([artName(art), t]); n++;
+    e.acts.push([artName(art), t]); n++; seq.push([d, artName(art)]);
   });
   var list = Object.keys(ev).map(function (k) { var e = ev[k]; e.acts.sort(function (a, b) { return (a[1] === "V") - (b[1] === "V"); }); return e; })
     .sort(function (a, b) { return a.d < b.d ? 1 : -1; });   /* hoofdact(s) eerst, voorprogramma daarna */
-  return { v: 2, at: new Date().toISOString(), rows: n, ev: list };
+  /* staat een lijst van één of twee jaren niet op datum, dan is de volgorde je eigen ranglijst van dat jaar (bovenaan = beste) */
+  var yy = {}; seq.forEach(function (x) { yy[x[0].slice(0, 4)] = 1; });
+  var asc = seq.every(function (x, i) { return !i || seq[i - 1][0] <= x[0]; }), desc = seq.every(function (x, i) { return !i || seq[i - 1][0] >= x[0]; }), rk = null;
+  if (Object.keys(yy).length <= 2 && seq.length >= 10 && !asc && !desc) { rk = {}; var pos = {};
+    seq.forEach(function (x) { var y = x[0].slice(0, 4); pos[y] = (pos[y] || 0) + 1; var k = x[0] + "|" + normA(x[1]); if (!rk[k]) rk[k] = pos[y]; }); }
+  var res = { v: 2, at: new Date().toISOString(), rows: n, ev: list }; if (rk) res.rk = rk;
+  return res;
 }
 /* een ingelezen lijst met hooguit twee jaren (bv. alleen 2026) vervangt in je archief alleen die jaren; cijfers en reviews van avonden die onder een iets andere spelling terugkomen gaan mee */
 var DEEL_INFO = {};
-function deel_txt(k) { var i = DEEL_INFO; return i.jaren + " bijgewerkt: " + i.nieuw + " avonden uit je lijst (" + i.regels + " regels), " + i.weg + " eerdere avonden van dat jaar vervangen. Je andere jaren zijn niet aangeraakt." + (i.mee ? "\n" + i.mee + " cijfers/notities meegenomen naar de nieuwe schrijfwijze." : ""); }
+function deel_txt(k) { var i = DEEL_INFO; return i.jaren + " bijgewerkt: " + i.nieuw + " avonden uit je lijst (" + i.regels + " regels), " + i.weg + " eerdere avonden van dat jaar vervangen. Je andere jaren zijn niet aangeraakt." + (i.rk ? "\nDe volgorde van je lijst is overgenomen als je ranglijst (#1 tot en met #" + i.rk + ")." : "") + (i.mee ? "\n" + i.mee + " cijfers/notities meegenomen naar de nieuwe schrijfwijze." : ""); }
 function mergeYears(h) {
   if (!(HIST && HIST.ev && HIST.ev.length)) return "";
   var yrs = {}; h.ev.forEach(function (e) { yrs[e.d.slice(0, 4)] = 1; });
@@ -1204,8 +1210,11 @@ function mergeYears(h) {
   var regelsOud = oud.reduce(function (a, e) { return a + e.acts.length; }, 0);
   h.ev = houd.concat(h.ev).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
   var nieuw = Object.keys(nieuwIds).length, regels = h.ev.reduce(function (a, e) { return a + e.acts.length; }, 0) - houd.reduce(function (a, e) { return a + e.acts.length; }, 0);
+  var rk = {}; Object.keys(HIST.rk || {}).forEach(function (k) { if (!yrs[k.slice(0, 4)]) rk[k] = HIST.rk[k]; });
+  var nrk = h.rk ? Object.keys(h.rk).length : 0; if (h.rk) Object.keys(h.rk).forEach(function (k) { rk[k] = h.rk[k]; });
+  if (Object.keys(rk).length) h.rk = rk; else delete h.rk;
   h.rows = (HIST.rows || 0) - regelsOud + regels; HIST = h;
-  DEEL_INFO = { jaren: ys.join(" en "), nieuw: nieuw, regels: regels, weg: oud.length, mee: mee };
+  DEEL_INFO = { jaren: ys.join(" en "), nieuw: nieuw, regels: regels, weg: oud.length, mee: mee, rk: nrk };
   return ys.join(",");
 }
 function importHist(file) {   /* Excel of CSV inlezen op dit apparaat; er gaat niets naar internet */
@@ -1767,11 +1776,17 @@ function festRow(a) {   /* festival uit de app: één regel; open = bands per da
         : '<button class="lnk" data-aask>Verwijderen uit archief</button>') + "</div>" : "") + "</div>";
 }
 /* jouw ranglijst per jaar (2013-2025, uit je eigen jaarlijsten: bovenaan = beste), uit je privé-opslag: ranks.json */
-var RANKS = null, RANKat = 0, RPOS = {}, RCNT = {};
+var RANKS = null, RANKSR = null, RANKkey = null, RANKat = 0, RPOS = {}, RCNT = {};
+function refreshRanks() {   /* jaarlijsten uit ranks.json (privé-opslag) plus de ranglijst die je met je archief hebt ingelezen (HIST.rk) */
+  var loc = HIST && HIST.rk || null; if (RANKkey && RANKkey[0] === RANKSR && RANKkey[1] === loc) return; RANKkey = [RANKSR, loc];
+  if (!RANKSR && !loc) { RANKS = null; return; }
+  var m = {}; [RANKSR, loc].forEach(function (o) { if (o) Object.keys(o).forEach(function (k) { m[k] = o[k]; }); }); RANKS = m;
+}
 function loadRanks() {
-  if (!SYNC || !SYNC.token || (RANKS && Date.now() - RANKat < 3600000)) return;
+  refreshRanks();
+  if (!SYNC || !SYNC.token || (RANKSR && Date.now() - RANKat < 3600000)) return;
   RANKat = Date.now();
-  ghGet("ranks.json").then(function (r) { RANKS = r ? JSON.parse(r.txt).ranks || {} : {}; if (st.tab === "a") { var y = scrollY; render(); window.scrollTo(0, y); } }).catch(function () { RANKS = RANKS || {}; });
+  ghGet("ranks.json").then(function (r) { RANKSR = r ? JSON.parse(r.txt).ranks || {} : {}; refreshRanks(); if (st.tab === "a") { var y = scrollY; render(); window.scrollTo(0, y); } }).catch(function () { RANKSR = RANKSR || {}; refreshRanks(); });
 }
 function eveRank(e) { if (e.parts) return e.parts.reduce(function (b, p) { var r = eveRank(p); return r && (!b || r < b) ? r : b; }, 0); var b = 0; if (RANKS) (e.fn ? e.acts.concat([[e.fn]]) : e.acts).forEach(function (a) {   /* festival zonder bandnamen: op festivalnaam */ var r = RANKS[e.d + "|" + normA(String(a[0] || ""))]; if (r && (!b || r < b)) b = r; }); return b; }
 /* plaats van elke avond in de ranglijst van zijn jaar (1 = beste), voor de regels, sortering 'Top' en de samenvatting */

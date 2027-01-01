@@ -1416,7 +1416,7 @@ function listRow(e, grouped, ttl, sub) {   /* ttl/sub: bij Artiesten een voorpro
   if (e.parts) { var fid = histId(e), fm = marks[fid];
     return appRow({ id: fid, s: { n: e.fn, d: e.d, v: venueKeyFor(e.loc, e.city) || "", u: "" }, rv: (fm && fm.rv) || {} }, e.acts, e.loc, e.fn, festSub(e)); }
   if (!e.mid && e.src !== "a") { var hid = histId(e), hm = marks[hid];
-    return appRow({ id: hid, s: { n: (e.acts[0] || [e.loc])[0], d: e.d, v: venueKeyFor(e.loc, e.city) || "", u: "" }, rv: (hm && hm.rv) || {} }, e.d >= "2026" ? null : e.acts, e.loc, ttl || ((e.fn || e.acts.some(function (x) { return x[1] === "F"; })) ? festLabel(e) || e.loc : ""), sub); }
+    return appRow({ id: hid, s: { n: (e.acts[0] || [e.loc])[0], d: e.d, v: venueKeyFor(e.loc, e.city) || "", u: "" }, rv: (hm && hm.rv) || {} }, e.d >= "2026" ? null : e.acts, e.loc, ttl || ((e.fn || e.acts.some(function (x) { return x[1] === "F"; })) ? festLabel(e) || e.loc : ""), sub, e.solo); }
   if (e.mid && marks[e.mid]) return appRow({ id: e.mid, s: marks[e.mid].s, rv: marks[e.mid].rv || {} }, e.d >= "2026" ? null : e.acts, e.loc, ttl, sub, e.solo);   /* ook in je eigen lijst: beoordelen kan, artiesten uit je lijst */
   return histRow(e);
 }

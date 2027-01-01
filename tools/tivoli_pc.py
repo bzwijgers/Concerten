@@ -251,7 +251,11 @@ def main():
                 json.dump({"format": 2, "fetched": bundle["fetched"], "events": evs},
                           open(os.path.join(repo, "data", "inbox", k + ".json"), "w", encoding="utf-8"),
                           ensure_ascii=False, separators=(",", ":"))
-        if len(bz) >= 5:   # 'fetched' = de dag dat Barry de agenda kopieerde: zo weet de app wanneer het weer tijd is
+        try:   # staat er op GitHub al een nieuwere Bitterzoet-lijst dan het tekstbestand op deze pc? Dan die laten staan.
+            newer = json.load(open(os.path.join(repo, "data", "inbox", "bitterzoet.json"), encoding="utf-8")).get("fetched", "") > bz_saved
+        except Exception:
+            newer = False
+        if len(bz) >= 5 and not newer:   # 'fetched' = de dag dat Barry de agenda kopieerde: zo weet de app wanneer het weer tijd is
             json.dump({"format": 2, "fetched": bz_saved, "events": bz}, open(os.path.join(repo, "data", "inbox", "bitterzoet.json"), "w", encoding="utf-8"),
                       ensure_ascii=False, separators=(",", ":"))
     if dry:

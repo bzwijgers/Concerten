@@ -20,13 +20,14 @@
 "since": "2026-12-07"
 },
 "annabel": {
-"good": 6
+"good": 6,
+"since": "2027-01-02"
 },
 "baroeg": {
 "good": 39
 },
 "bibelot": {
-"good": 65
+"good": 67
 },
 "bird": {
 "good": 21
@@ -41,13 +42,14 @@
 "good": 48
 },
 "bos": {
-"good": 17
+"good": 17,
+"since": "2027-01-02"
 },
 "bosuil": {
 "good": 56
 },
 "botanique": {
-"good": 3
+"good": 0
 },
 "bridges": {
 "good": 16
@@ -62,7 +64,8 @@
 "good": 12
 },
 "casino": {
-"good": 18
+"good": 18,
+"since": "2027-01-02"
 },
 "cinetol": {
 "good": 51
@@ -86,8 +89,7 @@
 "good": 18
 },
 "dynamo": {
-"good": 32,
-"since": "2027-01-01"
+"good": 32
 },
 "effenaar": {
 "good": 113
@@ -147,19 +149,23 @@
 "good": 0
 },
 "fest_lotd": {
-"good": 1
+"good": 1,
+"since": "2027-01-02"
 },
 "fest_lowlands": {
-"good": 1
+"good": 1,
+"since": "2027-01-02"
 },
 "fest_motel": {
-"good": 1
+"good": 1,
+"since": "2027-01-02"
 },
 "fest_paaspop": {
 "good": 1
 },
 "fest_pinkpop": {
-"good": 1
+"good": 1,
+"since": "2027-01-02"
 },
 "fest_pitfest": {
 "good": 1
@@ -168,7 +174,8 @@
 "good": 1
 },
 "fest_roadburn": {
-"good": 1
+"good": 1,
+"since": "2027-01-02"
 },
 "fest_soh": {
 "good": 1
@@ -210,7 +217,8 @@
 "good": 49
 },
 "ha": {
-"good": 59
+"good": 59,
+"since": "2027-01-02"
 },
 "hedon": {
 "good": 110
@@ -219,7 +227,7 @@
 "good": 57
 },
 "helvete": {
-"good": 21
+"good": 20
 },
 "hof": {
 "good": 22
@@ -240,13 +248,13 @@
 "good": 17
 },
 "kulttempel": {
-"good": 54
+"good": 53
 },
 "lantaren": {
 "good": 61
 },
 "littledevil": {
-"good": 14
+"good": 13
 },
 "lockkeepers": {
 "good": 10
@@ -267,7 +275,7 @@
 "good": 16
 },
 "melkweg": {
-"good": 263
+"good": 262
 },
 "metropool": {
 "good": 136
@@ -311,7 +319,7 @@
 "good": 393
 },
 "patronaat": {
-"good": 149
+"good": 148
 },
 "pul": {
 "good": 57
@@ -326,19 +334,21 @@
 "good": 18
 },
 "rotown": {
-"good": 105
+"good": 105,
+"since": "2027-01-02"
 },
 "rwa": {
 "good": 23
 },
 "simplon": {
-"good": 56
+"good": 56,
+"since": "2027-01-02"
 },
 "sounddog": {
 "good": 24
 },
 "sowhat": {
-"good": 24
+"good": 23
 },
 "spot": {
 "good": 174
@@ -380,7 +390,8 @@
 "good": 15
 },
 "volt": {
-"good": 24
+"good": 24,
+"since": "2027-01-02"
 },
 "vorst": {
 "good": 53
@@ -395,6 +406,7 @@
 "good": 37
 },
 "worm": {
-"good": 8
+"good": 8,
+"since": "2027-01-02"
 }
 }
